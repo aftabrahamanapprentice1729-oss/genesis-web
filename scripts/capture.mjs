@@ -16,7 +16,10 @@ for(const [name,path,width,height,colorScheme] of [
     await page.getByRole('button',{name:'Present observations'}).click();
     await page.getByRole('button',{name:'Generate plans'}).click();
     await page.getByRole('heading',{name:'What the learned models predict'}).waitFor();
+    await page.getByRole('button',{name:'Execute selected branch'}).click();
+    await page.getByText(/Goal (reached|missed) · Actual object/).waitFor();
   }
+  await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:`docs/screenshots/${name}.png`,fullPage:name==='workbench-obsidian'});
   await page.close();
 }

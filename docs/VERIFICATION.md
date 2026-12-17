@@ -2,6 +2,7 @@
 
 | Check | Result |
 |---|---|
+| Clean source archive | Frozen-lockfile install, verified public asset manifest, production build and all 10 Chromium cases passed in a fresh git archive |
 | Website scientific tests | 12 passed. Nine cross-runtime relay cases and three bounded scientific/data checks |
 | Chromium production suite | 10 cases, including the loopback original Python checks, two appearance themes, accessibility rules, errors and cancellation |
 | Frozen cognition regression after quarantine | 36 passed, 0 skipped, 12.750 seconds |
@@ -10,6 +11,8 @@
 | Production test path | HTTP 200 at `/genesis-web/`, with refresh-safe hash links and separate worker paths |
 | Static candidate inventory | 55 enumerated files with exact hashes, 16,794,162 bytes |
 | Accessibility | Automated WCAG 2.0/2.1 A/AA checks reported no violations for Overview and Think in both themes. This is scoped automated coverage |
+
+The validated checkpoint export reproduced the exact relay, evaluator and parity-fixture fingerprints.
 
 The archived regression used every documented run variable in the research `RELEASE_VALIDATION.md` and the original Python 3.14.10 / NumPy 2.5.5 environment. The tests consumed archived runs. They did not write historical outputs.
 
