@@ -1,0 +1,2583 @@
+{
+  "schema_version": "1.0",
+  "benchmark": {
+    "name": "GENESIS Cognition Benchmark v1.0",
+    "id": "GCB-1",
+    "development_seeds": [
+      96101,
+      96102
+    ],
+    "validation_seeds": [
+      96201,
+      96202
+    ],
+    "evaluation_seeds": [
+      96301,
+      96302
+    ],
+    "memory_cases_per_seed": 96,
+    "perception_cases_per_seed": 96,
+    "algebra_cases_per_seed": 36,
+    "memory_capacity": 4,
+    "replay_updates": 24,
+    "initiative_opportunities": 24,
+    "initiative_limit": 12,
+    "initiative_trigger_support": 20,
+    "initiative_comparison_seed_offset": 7000,
+    "workbenches": [
+      {
+        "world_seed": 94021,
+        "training_seed": 94121,
+        "fixture_seed": 94221,
+        "validation_seed": 94321,
+        "dream_seed": 94421
+      },
+      {
+        "world_seed": 94032,
+        "training_seed": 94132,
+        "fixture_seed": 94232,
+        "validation_seed": 94332,
+        "dream_seed": 94432
+      }
+    ],
+    "acceptance": {
+      "memory_min": 0.65,
+      "perception_medium_min": 0.7,
+      "imagination_endpoint_min": 0.75,
+      "thinking_unseen_min": 0.75,
+      "dream_gain_over_real_replay": 0.05,
+      "initiative_gain_over_periodic": 0.05,
+      "adaptation_new_min": 0.75,
+      "adaptation_old_min": 0.75
+    },
+    "primary_reference": "Learned graph/explicit memory plus frozen GENESIS encoders where applicable",
+    "confirmatory_policy": "Train on development seeds, select on validation, freeze, score fixed evaluation seeds once. Historical replays are separate.",
+    "budget_seconds": 900
+  },
+  "definition_source": {
+    "path": "benchmarks/gcb1/definition.json",
+    "sha256": "ddb090b987ec062f9278492175d612b0bc4aefef6fa091e2b3ad312ec645f294"
+  },
+  "categories": {
+    "MEM": {
+      "label": "Memory",
+      "classification": "Partial",
+      "limitation": "Prior-trained rank improves repeated-key retrieval, but loses to FIFO under uniform queries."
+    },
+    "PER": {
+      "label": "Perception",
+      "classification": "Scoped pass",
+      "limitation": "Requires repeated observations from characterized channels. Erasure and unanchored remapping force abstention."
+    },
+    "IMG": {
+      "label": "Imagination",
+      "classification": "Scoped pass",
+      "limitation": "Bounded prediction over learned transitions. All persistent hybrids tie conventional controls."
+    },
+    "THK": {
+      "label": "Thinking",
+      "classification": "Scoped pass",
+      "limitation": "External scoring and bounded search solve familiar-format held-out compositions. Native-only models make errors."
+    },
+    "DRM": {
+      "label": "Dream-assisted learning",
+      "classification": "Failed improvement criterion",
+      "limitation": "Generated experience gives no reliable gain over matched real replay and sometimes hurts."
+    },
+    "INI": {
+      "label": "Cognitive initiative",
+      "classification": "Partial",
+      "limitation": "An internal trigger ties the external schedule using the same selector."
+    },
+    "LRN": {
+      "label": "Learning and adaptation",
+      "classification": "Partial",
+      "limitation": "Context bank retains old rules with a supplied regime cue. Changed-rule accuracy requires enough new observations."
+    },
+    "EFF": {
+      "label": "Efficiency",
+      "classification": "Measured",
+      "limitation": "CPU timings and RSS are historical run measurements. No accuracy criterion."
+    }
+  },
+  "cohorts": [
+    {
+      "run": "20261217-141356-197218",
+      "data": "data/gcb-1.json",
+      "peak_rss_kib": 299172,
+      "elapsed_seconds": 22.68573519599886,
+      "logged_rows": 48853
+    },
+    {
+      "run": "20261217-141600-548886",
+      "data": "data/gcb-2.json",
+      "peak_rss_kib": 299172,
+      "elapsed_seconds": 31.048991431001923,
+      "logged_rows": 48853
+    },
+    {
+      "run": "20261217-141600-577556",
+      "data": "data/gcb-3.json",
+      "peak_rss_kib": 299172,
+      "elapsed_seconds": 31.688213622997864,
+      "logged_rows": 48853
+    }
+  ],
+  "individuals": [
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_native",
+      "successes": 23,
+      "n": 48,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "94021": [
+          14,
+          24
+        ],
+        "94032": [
+          9,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native",
+      "successes": 7,
+      "n": 18,
+      "accuracy": 0.3888888888888889,
+      "task_seed_successes": {
+        "94021": [
+          5,
+          9
+        ],
+        "94032": [
+          2,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native_receding",
+      "successes": 7,
+      "n": 18,
+      "accuracy": 0.3888888888888889,
+      "task_seed_successes": {
+        "94021": [
+          5,
+          9
+        ],
+        "94032": [
+          2,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "switch_native",
+      "successes": 3,
+      "n": 6,
+      "accuracy": 0.5,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          0,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 172,
+      "checkpoint_sha256": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "run": "20261217-141356-197218",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_native",
+      "successes": 28,
+      "n": 48,
+      "accuracy": 0.5833333333333334,
+      "task_seed_successes": {
+        "94021": [
+          20,
+          24
+        ],
+        "94032": [
+          8,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native",
+      "successes": 10,
+      "n": 18,
+      "accuracy": 0.5555555555555556,
+      "task_seed_successes": {
+        "94021": [
+          5,
+          9
+        ],
+        "94032": [
+          5,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native_receding",
+      "successes": 15,
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "switch_native",
+      "successes": 3,
+      "n": 6,
+      "accuracy": 0.5,
+      "task_seed_successes": {
+        "94021": [
+          2,
+          3
+        ],
+        "94032": [
+          1,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 46,
+      "checkpoint_sha256": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "run": "20261217-141356-197218",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_native",
+      "successes": 33,
+      "n": 48,
+      "accuracy": 0.6875,
+      "task_seed_successes": {
+        "94021": [
+          16,
+          24
+        ],
+        "94032": [
+          17,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native",
+      "successes": 13,
+      "n": 18,
+      "accuracy": 0.7222222222222222,
+      "task_seed_successes": {
+        "94021": [
+          7,
+          9
+        ],
+        "94032": [
+          6,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_native_receding",
+      "successes": 16,
+      "n": 18,
+      "accuracy": 0.8888888888888888,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          8,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "switch_native",
+      "successes": 4,
+      "n": 6,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          1,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 46,
+      "checkpoint_sha256": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "run": "20261217-141356-197218",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_native",
+      "successes": 23,
+      "n": 48,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "94021": [
+          14,
+          24
+        ],
+        "94032": [
+          9,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native",
+      "successes": 11,
+      "n": 18,
+      "accuracy": 0.6111111111111112,
+      "task_seed_successes": {
+        "94021": [
+          7,
+          9
+        ],
+        "94032": [
+          4,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native_receding",
+      "successes": 15,
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "switch_native",
+      "successes": 4,
+      "n": 6,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          1,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 173,
+      "checkpoint_sha256": "1fc9dc79371ef1a3a3d2d31bfc19b4ac69c08c2285e7fe318bb874cca10f8b35",
+      "run": "20261217-141600-548886",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_native",
+      "successes": 34,
+      "n": 48,
+      "accuracy": 0.7083333333333334,
+      "task_seed_successes": {
+        "94021": [
+          16,
+          24
+        ],
+        "94032": [
+          18,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native",
+      "successes": 11,
+      "n": 18,
+      "accuracy": 0.6111111111111112,
+      "task_seed_successes": {
+        "94021": [
+          4,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native_receding",
+      "successes": 16,
+      "n": 18,
+      "accuracy": 0.8888888888888888,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          8,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "switch_native",
+      "successes": 2,
+      "n": 6,
+      "accuracy": 0.3333333333333333,
+      "task_seed_successes": {
+        "94021": [
+          0,
+          3
+        ],
+        "94032": [
+          2,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 42,
+      "checkpoint_sha256": "ce4e8a97948754ec8b482a180531c31790ac3ca7c9efe1d2f188321b28ec713d",
+      "run": "20261217-141600-548886",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_native",
+      "successes": 34,
+      "n": 48,
+      "accuracy": 0.7083333333333334,
+      "task_seed_successes": {
+        "94021": [
+          16,
+          24
+        ],
+        "94032": [
+          18,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native",
+      "successes": 12,
+      "n": 18,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          5,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_native_receding",
+      "successes": 16,
+      "n": 18,
+      "accuracy": 0.8888888888888888,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          8,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "switch_native",
+      "successes": 2,
+      "n": 6,
+      "accuracy": 0.3333333333333333,
+      "task_seed_successes": {
+        "94021": [
+          0,
+          3
+        ],
+        "94032": [
+          2,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 42,
+      "checkpoint_sha256": "3079067cb0c12abe8fad0749c5a60659184375ab50deb6df1001bd70bb0b9708",
+      "run": "20261217-141600-548886",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_native",
+      "successes": 35,
+      "n": 48,
+      "accuracy": 0.7291666666666666,
+      "task_seed_successes": {
+        "94021": [
+          19,
+          24
+        ],
+        "94032": [
+          16,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native",
+      "successes": 12,
+      "n": 18,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          7,
+          9
+        ],
+        "94032": [
+          5,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native_receding",
+      "successes": 15,
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "switch_native",
+      "successes": 4,
+      "n": 6,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          2,
+          3
+        ],
+        "94032": [
+          2,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "brain_seed": 174,
+      "checkpoint_sha256": "f991f526811c983b479b1c2228a2fd405ca5c08a2ac95aa08a1ee85823fe0635",
+      "run": "20261217-141600-577556",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_native",
+      "successes": 33,
+      "n": 48,
+      "accuracy": 0.6875,
+      "task_seed_successes": {
+        "94021": [
+          14,
+          24
+        ],
+        "94032": [
+          19,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native",
+      "successes": 10,
+      "n": 18,
+      "accuracy": 0.5555555555555556,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native_receding",
+      "successes": 15,
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "task_seed_successes": {
+        "94021": [
+          7,
+          9
+        ],
+        "94032": [
+          8,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "switch_native",
+      "successes": 2,
+      "n": 6,
+      "accuracy": 0.3333333333333333,
+      "task_seed_successes": {
+        "94021": [
+          0,
+          3
+        ],
+        "94032": [
+          2,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "brain_seed": 43,
+      "checkpoint_sha256": "dcddfbe3320a3fa8535c681d1152e305a11fda29a8c31768f0cc562e6fa6cdcd",
+      "run": "20261217-141600-577556",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_repeat",
+      "successes": 85,
+      "n": 96,
+      "accuracy": 0.8854166666666666,
+      "task_seed_successes": {
+        "96301": [
+          41,
+          48
+        ],
+        "96302": [
+          44,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "memory_learned_uniform",
+      "successes": 46,
+      "n": 96,
+      "accuracy": 0.4791666666666667,
+      "task_seed_successes": {
+        "96301": [
+          22,
+          48
+        ],
+        "96302": [
+          24,
+          48
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "perception_active_medium",
+      "successes": 163,
+      "n": 192,
+      "accuracy": 0.8489583333333334,
+      "task_seed_successes": {
+        "96301": [
+          79,
+          96
+        ],
+        "96302": [
+          84,
+          96
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_native",
+      "successes": 30,
+      "n": 48,
+      "accuracy": 0.625,
+      "task_seed_successes": {
+        "94021": [
+          12,
+          24
+        ],
+        "94032": [
+          18,
+          24
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "imagination_persistent",
+      "successes": 48,
+      "n": 48,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          24,
+          24
+        ],
+        "94032": [
+          24,
+          24
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native",
+      "successes": 12,
+      "n": 18,
+      "accuracy": 0.6666666666666666,
+      "task_seed_successes": {
+        "94021": [
+          5,
+          9
+        ],
+        "94032": [
+          7,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_native_receding",
+      "successes": 16,
+      "n": 18,
+      "accuracy": 0.8888888888888888,
+      "task_seed_successes": {
+        "94021": [
+          8,
+          9
+        ],
+        "94032": [
+          8,
+          9
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "thinking_persistent_receding",
+      "successes": 18,
+      "n": 18,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          9,
+          9
+        ],
+        "94032": [
+          9,
+          9
+        ]
+      },
+      "delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "switch_native",
+      "successes": 3,
+      "n": 6,
+      "accuracy": 0.5,
+      "task_seed_successes": {
+        "94021": [
+          0,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "brain_seed": 43,
+      "checkpoint_sha256": "f7846ab763e6721c19db1ec076cb889d9cda406d0c98ac6c88d327e72dc6f707",
+      "run": "20261217-141600-577556",
+      "metric": "switch_persistent",
+      "successes": 6,
+      "n": 6,
+      "accuracy": 1.0,
+      "task_seed_successes": {
+        "94021": [
+          3,
+          3
+        ],
+        "94032": [
+          3,
+          3
+        ]
+      },
+      "delta_relational": 0.0
+    }
+  ],
+  "architecture_summaries": [
+    {
+      "candidate": "AEON",
+      "metric": "imagination_native",
+      "brain_individuals": 3,
+      "mean": 0.6597222222222222,
+      "sample_sd": 0.06696979695133996,
+      "minimum": 0.5833333333333334,
+      "maximum": 0.7083333333333334,
+      "failures": 49,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "imagination_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "metric": "memory_learned_repeat",
+      "brain_individuals": 3,
+      "mean": 0.8854166666666666,
+      "sample_sd": 0.0,
+      "minimum": 0.8854166666666666,
+      "maximum": 0.8854166666666666,
+      "failures": 33,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "memory_learned_uniform",
+      "brain_individuals": 3,
+      "mean": 0.4791666666666667,
+      "sample_sd": 0.0,
+      "minimum": 0.4791666666666667,
+      "maximum": 0.4791666666666667,
+      "failures": 150,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "perception_active_medium",
+      "brain_individuals": 3,
+      "mean": 0.8489583333333334,
+      "sample_sd": 0.0,
+      "minimum": 0.8489583333333334,
+      "maximum": 0.8489583333333334,
+      "failures": 87,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "switch_native",
+      "brain_individuals": 3,
+      "mean": 0.3888888888888889,
+      "sample_sd": 0.09622504486493764,
+      "minimum": 0.3333333333333333,
+      "maximum": 0.5,
+      "failures": 11,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "switch_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "metric": "thinking_native",
+      "brain_individuals": 3,
+      "mean": 0.5740740740740741,
+      "sample_sd": 0.03207501495497923,
+      "minimum": 0.5555555555555556,
+      "maximum": 0.6111111111111112,
+      "failures": 23,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "thinking_native_receding",
+      "brain_individuals": 3,
+      "mean": 0.8518518518518519,
+      "sample_sd": 0.03207501495497916,
+      "minimum": 0.8333333333333334,
+      "maximum": 0.8888888888888888,
+      "failures": 8,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON",
+      "metric": "thinking_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON",
+      "metric": "thinking_persistent_receding",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "imagination_native",
+      "brain_individuals": 3,
+      "mean": 0.6736111111111112,
+      "sample_sd": 0.04336804165554445,
+      "minimum": 0.625,
+      "maximum": 0.7083333333333334,
+      "failures": 47,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "imagination_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "memory_learned_repeat",
+      "brain_individuals": 3,
+      "mean": 0.8854166666666666,
+      "sample_sd": 0.0,
+      "minimum": 0.8854166666666666,
+      "maximum": 0.8854166666666666,
+      "failures": 33,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "memory_learned_uniform",
+      "brain_individuals": 3,
+      "mean": 0.4791666666666667,
+      "sample_sd": 0.0,
+      "minimum": 0.4791666666666667,
+      "maximum": 0.4791666666666667,
+      "failures": 150,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "perception_active_medium",
+      "brain_individuals": 3,
+      "mean": 0.8489583333333334,
+      "sample_sd": 0.0,
+      "minimum": 0.8489583333333334,
+      "maximum": 0.8489583333333334,
+      "failures": 87,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "switch_native",
+      "brain_individuals": 3,
+      "mean": 0.5,
+      "sample_sd": 0.16666666666666666,
+      "minimum": 0.3333333333333333,
+      "maximum": 0.6666666666666666,
+      "failures": 9,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "switch_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "thinking_native",
+      "brain_individuals": 3,
+      "mean": 0.6851851851851851,
+      "sample_sd": 0.03207501495497923,
+      "minimum": 0.6666666666666666,
+      "maximum": 0.7222222222222222,
+      "failures": 17,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "thinking_native_receding",
+      "brain_individuals": 3,
+      "mean": 0.8888888888888888,
+      "sample_sd": 0.0,
+      "minimum": 0.8888888888888888,
+      "maximum": 0.8888888888888888,
+      "failures": 6,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "thinking_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "AEON-S2-K1",
+      "metric": "thinking_persistent_receding",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "imagination_native",
+      "brain_individuals": 3,
+      "mean": 0.5625,
+      "sample_sd": 0.1443375672974064,
+      "minimum": 0.4791666666666667,
+      "maximum": 0.7291666666666666,
+      "failures": 63,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "imagination_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "memory_learned_repeat",
+      "brain_individuals": 3,
+      "mean": 0.8854166666666666,
+      "sample_sd": 0.0,
+      "minimum": 0.8854166666666666,
+      "maximum": 0.8854166666666666,
+      "failures": 33,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "memory_learned_uniform",
+      "brain_individuals": 3,
+      "mean": 0.4791666666666667,
+      "sample_sd": 0.0,
+      "minimum": 0.4791666666666667,
+      "maximum": 0.4791666666666667,
+      "failures": 150,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "perception_active_medium",
+      "brain_individuals": 3,
+      "mean": 0.8489583333333334,
+      "sample_sd": 0.0,
+      "minimum": 0.8489583333333334,
+      "maximum": 0.8489583333333334,
+      "failures": 87,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "switch_native",
+      "brain_individuals": 3,
+      "mean": 0.611111111111111,
+      "sample_sd": 0.0962250448649376,
+      "minimum": 0.5,
+      "maximum": 0.6666666666666666,
+      "failures": 7,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "switch_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "thinking_native",
+      "brain_individuals": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.1469861839480328,
+      "minimum": 0.3888888888888889,
+      "maximum": 0.6666666666666666,
+      "failures": 24,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "thinking_native_receding",
+      "brain_individuals": 3,
+      "mean": 0.6851851851851852,
+      "sample_sd": 0.2566001196398337,
+      "minimum": 0.3888888888888889,
+      "maximum": 0.8333333333333334,
+      "failures": 17,
+      "mean_delta_relational": null
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "thinking_persistent",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    },
+    {
+      "candidate": "TRINITY-S",
+      "metric": "thinking_persistent_receding",
+      "brain_individuals": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "failures": 0,
+      "mean_delta_relational": 0.0
+    }
+  ],
+  "replication_sources": [
+    {
+      "path": "experiments/COGNITION-0006/results/replication-v1/replication.csv",
+      "sha256": "3faa298bc502dbb61b083de01f0fb2c2f8f86d826fdd58990e29e97d50222b8a"
+    },
+    {
+      "path": "experiments/COGNITION-0006/results/replication-v1/replication_summary.csv",
+      "sha256": "2ae5f795a0b709fa8413d90525c167d996a41c68304d57eb4b74b54bbdf73c2a"
+    }
+  ],
+  "independence": "Nine binaries, three per architecture. Task seeds and rows repeat conditions within individuals. Resource n counts records, not successful trials. Shared conventional results are repeated across cohorts. No population confidence intervals."
+}

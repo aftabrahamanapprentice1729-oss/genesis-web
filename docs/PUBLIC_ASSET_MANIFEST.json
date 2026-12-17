@@ -1,0 +1,1319 @@
+{
+  "state": "candidate-awaiting-owner-approval",
+  "files": [
+    {
+      "path": "public/assets/genesis.svg",
+      "bytes": 362,
+      "sha256": "b7dc9386043587ecf6fc88cf02c6be5d773862ac9d037dfaa37b35be00317b89",
+      "source": "original procedural GENESIS mark"
+    },
+    {
+      "path": "public/assets/icon.png",
+      "bytes": 4947,
+      "sha256": "e3be12bcff250d37278eea753033ec249dae114a5722aefa3e59c8c9f01c888e",
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ],
+      "source": "original GENESIS browser composition"
+    },
+    {
+      "path": "public/assets/social.png",
+      "bytes": 259327,
+      "sha256": "8808398754222d11284bbfa28678de19b50209dddadf51588ba1c505c35f348f",
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ],
+      "source": "original GENESIS browser composition"
+    },
+    {
+      "path": "public/data/ARCHITECTURE_INDEX.json",
+      "bytes": 3213,
+      "sha256": "878615962dc7077a02a7a632b57d462b8ad0e9094977413e8d217aeb3d4dd9fb",
+      "shape": {
+        "objects": 13,
+        "arrays": 3,
+        "strings": 68
+      },
+      "top_level_fields": [
+        "control_families",
+        "equal_access_candidates",
+        "flagship",
+        "items",
+        "schema_version"
+      ],
+      "source": "website-handoff/ARCHITECTURE_INDEX.json"
+    },
+    {
+      "path": "public/data/BENCHMARK_SUMMARY.json",
+      "bytes": 63119,
+      "sha256": "257d4ea41f3d43afa3d0736a21af38a20552a0339661634a5b7c7cd932e643af",
+      "shape": {
+        "objects": 251,
+        "strings": 504,
+        "arrays": 206,
+        "numeric_or_boolean": 1081,
+        "nulls": 84
+      },
+      "top_level_fields": [
+        "architecture_summaries",
+        "benchmark",
+        "categories",
+        "cohorts",
+        "definition_source",
+        "independence",
+        "individuals",
+        "replication_sources",
+        "schema_version"
+      ],
+      "source": "website-handoff/BENCHMARK_SUMMARY.json"
+    },
+    {
+      "path": "public/data/EXPERIMENT_INDEX.json",
+      "bytes": 60805,
+      "sha256": "9f9d321375e5be578f497016ce292c37faa673310fee20362dde4cb71ca6e672",
+      "shape": {
+        "objects": 85,
+        "arrays": 169,
+        "strings": 823,
+        "nulls": 101,
+        "numeric_or_boolean": 84
+      },
+      "top_level_fields": [
+        "items",
+        "schema_version"
+      ],
+      "source": "website-handoff/EXPERIMENT_INDEX.json"
+    },
+    {
+      "path": "public/data/RELEASE_MANIFEST.json",
+      "bytes": 9196,
+      "sha256": "41a917ac104e303719913f12a4fefffe5affe9255150fded55dab0fe58295902",
+      "shape": {
+        "objects": 34,
+        "strings": 122,
+        "arrays": 9,
+        "numeric_or_boolean": 13
+      },
+      "top_level_fields": [
+        "asset_policy",
+        "authority",
+        "benchmark",
+        "benchmark_implementation",
+        "candidates",
+        "checkpoints",
+        "dependencies",
+        "evidence",
+        "execution",
+        "experimental_exclusions",
+        "experiments",
+        "limits",
+        "preview",
+        "release",
+        "release_id",
+        "resolved_primary_run",
+        "schema_version",
+        "version"
+      ],
+      "source": "website-handoff/RELEASE_MANIFEST.json"
+    },
+    {
+      "path": "public/data/TRACE_INDEX.json",
+      "bytes": 31256,
+      "sha256": "07610f9ec8ada56b2f82bffc52be50599f301e3b6900da3e5f10676770f95a09",
+      "shape": {
+        "objects": 103,
+        "arrays": 10,
+        "strings": 467,
+        "nulls": 112,
+        "numeric_or_boolean": 2
+      },
+      "top_level_fields": [
+        "assets",
+        "datasets",
+        "schema_version"
+      ],
+      "source": "website-handoff/TRACE_INDEX.json"
+    },
+    {
+      "path": "public/data/adam-neural-snapshot.json",
+      "bytes": 1276,
+      "sha256": "d5d2cfcc7da1a983d1122dd8e1136a923cb5c00f897237afa0361ff4ff526441",
+      "shape": {
+        "objects": 4,
+        "numeric_or_boolean": 49,
+        "arrays": 3,
+        "strings": 16,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/adam-neural-snapshot.json"
+    },
+    {
+      "path": "public/data/adam-training.json",
+      "bytes": 17808,
+      "sha256": "63f7b90c64715dbd75c1a09e700b5d62164d53f372a4c67869fb363d05279510",
+      "shape": {
+        "objects": 4,
+        "arrays": 43,
+        "numeric_or_boolean": 1440,
+        "strings": 16,
+        "nulls": 2
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/adam-training.json"
+    },
+    {
+      "path": "public/data/aeon-s-serial.json",
+      "bytes": 59119,
+      "sha256": "509f6ff3636ace69dc25144438d01b212bc81cf4e5efbbc225568d70634f0362",
+      "shape": {
+        "objects": 412,
+        "arrays": 1,
+        "numeric_or_boolean": 1541,
+        "strings": 830,
+        "nulls": 514
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "original_rows",
+        "sampling",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/aeon-s-serial.json"
+    },
+    {
+      "path": "public/data/aeon-s2-probes.json",
+      "bytes": 58887,
+      "sha256": "834f90acb4fbdac468ec2b492004b103e57671c83dc54bb3dec1a410f52f54aa",
+      "shape": {
+        "objects": 502,
+        "arrays": 1,
+        "numeric_or_boolean": 2000,
+        "strings": 1509,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/aeon-s2-probes.json"
+    },
+    {
+      "path": "public/data/chronos-probes.json",
+      "bytes": 165372,
+      "sha256": "1774991ce96cf22f8f5d896723c7af99dc63dd444a5fed2c496ffcf88a9522be",
+      "shape": {
+        "objects": 876,
+        "arrays": 1,
+        "numeric_or_boolean": 3924,
+        "strings": 4817,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/chronos-probes.json"
+    },
+    {
+      "path": "public/data/chronos-state.json",
+      "bytes": 3393,
+      "sha256": "2463d4eff2ed10499521be443930bddafa3a89bed1ef066429f8d9336140f864",
+      "shape": {
+        "objects": 3,
+        "arrays": 66,
+        "numeric_or_boolean": 128,
+        "strings": 11,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/chronos-state.json"
+    },
+    {
+      "path": "public/data/dream-episodes.json",
+      "bytes": 16495,
+      "sha256": "d556e819e90030fd17827ba6dc8fe0a6406800aaeb43e598137c5d99f32b45d3",
+      "shape": {
+        "objects": 162,
+        "arrays": 1,
+        "numeric_or_boolean": 641,
+        "strings": 330,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "original_rows",
+        "sampling",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/dream-episodes.json"
+    },
+    {
+      "path": "public/data/equinox-quiet.json",
+      "bytes": 563899,
+      "sha256": "a852b1a6c5a53cab0933125a789d48395d2c4c050dcefb753c4a4561a2a2c0bb",
+      "shape": {
+        "objects": 6,
+        "arrays": 514,
+        "numeric_or_boolean": 26163,
+        "strings": 18,
+        "nulls": 1
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/equinox-quiet.json"
+    },
+    {
+      "path": "public/data/equinox-s63-memory.json",
+      "bytes": 129824,
+      "sha256": "7c2d63ce789ae88190cedd8af0dcbdf533bac0b44d0e471de3200a0bed77f71a",
+      "shape": {
+        "objects": 4,
+        "arrays": 229,
+        "numeric_or_boolean": 14336,
+        "strings": 16,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/equinox-s63-memory.json"
+    },
+    {
+      "path": "public/data/fracta-connectivity.json",
+      "bytes": 21237,
+      "sha256": "3ad4afdd9be77188569d576fd4b1b6e400dffc07d4d611ece6c65f66ada94d78",
+      "shape": {
+        "objects": 5,
+        "arrays": 68,
+        "numeric_or_boolean": 4224,
+        "strings": 14,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/fracta-connectivity.json"
+    },
+    {
+      "path": "public/data/gcb-1.json",
+      "bytes": 457962,
+      "sha256": "e7f2e98e06c4b5690508f5ce568a780803e6560162e3e95396d54e939b97db41",
+      "shape": {
+        "objects": 1430,
+        "arrays": 6,
+        "strings": 2878,
+        "numeric_or_boolean": 7848,
+        "nulls": 11237
+      },
+      "top_level_fields": [
+        "ablations",
+        "decision",
+        "resources",
+        "run",
+        "schema_version",
+        "scores",
+        "sources"
+      ],
+      "source": "website-handoff/data/gcb-1.json"
+    },
+    {
+      "path": "public/data/gcb-2.json",
+      "bytes": 458064,
+      "sha256": "7bf277d48b27a49a6c23377e152081ddea7e970cca6827bc6a9dbc310259053f",
+      "shape": {
+        "objects": 1430,
+        "arrays": 6,
+        "strings": 2878,
+        "numeric_or_boolean": 7848,
+        "nulls": 11237
+      },
+      "top_level_fields": [
+        "ablations",
+        "decision",
+        "resources",
+        "run",
+        "schema_version",
+        "scores",
+        "sources"
+      ],
+      "source": "website-handoff/data/gcb-2.json"
+    },
+    {
+      "path": "public/data/gcb-3.json",
+      "bytes": 458016,
+      "sha256": "c3c0331e2feb22225fe463e5048a5d0dd786384efc9c2e7b39f82e247e811823",
+      "shape": {
+        "objects": 1430,
+        "arrays": 6,
+        "strings": 2878,
+        "numeric_or_boolean": 7848,
+        "nulls": 11237
+      },
+      "top_level_fields": [
+        "ablations",
+        "decision",
+        "resources",
+        "run",
+        "schema_version",
+        "scores",
+        "sources"
+      ],
+      "source": "website-handoff/data/gcb-3.json"
+    },
+    {
+      "path": "public/data/lif-single-spike.json",
+      "bytes": 643780,
+      "sha256": "0ac507357256ffaf2975c017016d49b20c23e61a0070d93f2492c74998c3e6e6",
+      "shape": {
+        "objects": 10004,
+        "arrays": 1,
+        "numeric_or_boolean": 30003,
+        "nulls": 2,
+        "strings": 14
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/lif-single-spike.json"
+    },
+    {
+      "path": "public/data/logos-aeon-s2-k1.json",
+      "bytes": 4679,
+      "sha256": "316d68a4bc35e6eb22bdc5dcc0e742d9479be98fbc4975b8549b4951a8330629",
+      "shape": {
+        "objects": 28,
+        "arrays": 47,
+        "numeric_or_boolean": 1587,
+        "strings": 14,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/logos-aeon-s2-k1.json"
+    },
+    {
+      "path": "public/data/logos-aeon.json",
+      "bytes": 4655,
+      "sha256": "dd482abd3d22da22bf696e59a008c384b0dcf585caa087f87e676a6316a38d7a",
+      "shape": {
+        "objects": 28,
+        "arrays": 47,
+        "numeric_or_boolean": 1587,
+        "strings": 14,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/logos-aeon.json"
+    },
+    {
+      "path": "public/data/logos-trinity.json",
+      "bytes": 4667,
+      "sha256": "94f12c506ce51ca3a86cf3f4afc17110812bc539940c83aaf5ee858353d5db66",
+      "shape": {
+        "objects": 28,
+        "arrays": 47,
+        "numeric_or_boolean": 1587,
+        "strings": 14,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/logos-trinity.json"
+    },
+    {
+      "path": "public/data/mnem-binding.json",
+      "bytes": 3387321,
+      "sha256": "aaf385eaab47fe25a115fbc1c3a646bf38275e69fbaa097b36a5dcbeadd32487",
+      "shape": {
+        "objects": 2645,
+        "arrays": 2585,
+        "numeric_or_boolean": 187481,
+        "nulls": 75,
+        "strings": 1123
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/mnem-binding.json"
+    },
+    {
+      "path": "public/data/mnem-clean.json",
+      "bytes": 1885199,
+      "sha256": "94362932b79939ab31d820220a4d66834fbce6d4b6b9366fa43a0799788f516e",
+      "shape": {
+        "objects": 2129,
+        "strings": 882,
+        "arrays": 2591,
+        "numeric_or_boolean": 106769,
+        "nulls": 186
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/mnem-clean.json"
+    },
+    {
+      "path": "public/data/mnem-missing.json",
+      "bytes": 1808469,
+      "sha256": "07f50a45191d84555591ebeeed2701cf5fa6e212900cf8e0430452fc5383a1fd",
+      "shape": {
+        "objects": 2139,
+        "strings": 882,
+        "arrays": 2555,
+        "numeric_or_boolean": 102925,
+        "nulls": 222
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/mnem-missing.json"
+    },
+    {
+      "path": "public/data/nexus-connectivity.json",
+      "bytes": 21218,
+      "sha256": "6e4986e2850394eceb3044993225a0801d4ef970403443a74111017e8e54c438",
+      "shape": {
+        "objects": 5,
+        "arrays": 68,
+        "numeric_or_boolean": 4224,
+        "strings": 14,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/nexus-connectivity.json"
+    },
+    {
+      "path": "public/data/noesis-offline.json",
+      "bytes": 11869,
+      "sha256": "0bb96219c764abc69c543be611840e649c5d96996d8aa37cd00d39fe6672efdb",
+      "shape": {
+        "objects": 107,
+        "arrays": 705,
+        "numeric_or_boolean": 2500,
+        "strings": 15,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/noesis-offline.json"
+    },
+    {
+      "path": "public/data/noesis.json",
+      "bytes": 2619500,
+      "sha256": "ee8a50947bcca2bb45059f76f5612087fbb9812fbb907bdaeb4e31befa7843bf",
+      "shape": {
+        "objects": 2925,
+        "arrays": 8570,
+        "nulls": 21,
+        "numeric_or_boolean": 148758,
+        "strings": 903
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/noesis.json"
+    },
+    {
+      "path": "public/data/oneiros.json",
+      "bytes": 20415,
+      "sha256": "066ea83a5ea63d2d3fb38dec2481f806682953bc8452073314caafeebfc9a2a1",
+      "shape": {
+        "objects": 132,
+        "arrays": 1,
+        "numeric_or_boolean": 650,
+        "strings": 399,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/oneiros.json"
+    },
+    {
+      "path": "public/data/rate-reconstruction.json",
+      "bytes": 594941,
+      "sha256": "81f8972103c5d6e270e945c09628fb898fe8c49844283ea7b0bed351e71fc8a7",
+      "shape": {
+        "objects": 1155,
+        "arrays": 1,
+        "numeric_or_boolean": 17184,
+        "strings": 5867,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/rate-reconstruction.json"
+    },
+    {
+      "path": "public/data/rate-s63-memory.json",
+      "bytes": 129809,
+      "sha256": "237943936ea8f7d892f1142af3c8d207d469d7b4e33773e1cf1a772475f3cb84",
+      "shape": {
+        "objects": 4,
+        "arrays": 229,
+        "numeric_or_boolean": 14336,
+        "strings": 16,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "sampling",
+        "schema_version",
+        "selected_keys",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/rate-s63-memory.json"
+    },
+    {
+      "path": "public/data/serial-perception.json",
+      "bytes": 96258,
+      "sha256": "6a46ae8d3461c257ac5fc74439b67601723445e24f43a3f4765251e957cc57d3",
+      "shape": {
+        "objects": 378,
+        "arrays": 1,
+        "numeric_or_boolean": 3375,
+        "strings": 761,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/serial-perception.json"
+    },
+    {
+      "path": "public/data/sideways-development.json",
+      "bytes": 6437,
+      "sha256": "acd4fc46fd708779ea3611b18969ed6c293933cd5cfa8679e04dd4ca60e4cb48",
+      "shape": {
+        "objects": 18,
+        "arrays": 1,
+        "numeric_or_boolean": 245,
+        "nulls": 13,
+        "strings": 41
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/sideways-development.json"
+    },
+    {
+      "path": "public/data/sideways-life.json",
+      "bytes": 67394,
+      "sha256": "3f6999bfe486ae59cbf8ffd35583c917056fe4ea2f4fddc01180e692b2b4fe92",
+      "shape": {
+        "objects": 167,
+        "arrays": 1,
+        "numeric_or_boolean": 2805,
+        "strings": 504,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/sideways-life.json"
+    },
+    {
+      "path": "public/data/sophia.json",
+      "bytes": 1201570,
+      "sha256": "d47ec8c848bd7d9b8b9cbb8b6572468c794672aec55832fe4786700f55a6edc3",
+      "shape": {
+        "objects": 3704,
+        "arrays": 4658,
+        "numeric_or_boolean": 61634,
+        "nulls": 209,
+        "strings": 617
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/sophia.json"
+    },
+    {
+      "path": "public/data/spark-boundary.json",
+      "bytes": 17291,
+      "sha256": "ab099df179ae2f97dd6e526bcb053ba09066e6ed9e85fb2a194aa13a2d10bf1a",
+      "shape": {
+        "objects": 55,
+        "arrays": 1,
+        "numeric_or_boolean": 518,
+        "nulls": 69,
+        "strings": 62
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/spark-boundary.json"
+    },
+    {
+      "path": "public/data/studies.json",
+      "bytes": 144823,
+      "sha256": "8b32248870fdb4636649751e407519b71ccb92f5456199346f1f89ff83f8362c",
+      "shape": {
+        "objects": 291,
+        "arrays": 526,
+        "strings": 1074,
+        "numeric_or_boolean": 474
+      },
+      "top_level_fields": [
+        "reports",
+        "schema_version"
+      ],
+      "source": "indexed experiment report excerpts, with per-report SHA-256 and section lines"
+    },
+    {
+      "path": "public/data/synthesis-dream.json",
+      "bytes": 15391,
+      "sha256": "102c5b0de3d3f48158e62c7002fcf095b87c7eacb3e7e4ff7a6a19426964b318",
+      "shape": {
+        "objects": 11,
+        "arrays": 1377,
+        "numeric_or_boolean": 4036,
+        "strings": 16,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "json_field",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-dream.json"
+    },
+    {
+      "path": "public/data/synthesis-initiative.json",
+      "bytes": 24313,
+      "sha256": "0fe9d38fbe4f386a2dc160c0866d071a5974109b1539bc000fc9b38dc2483cb8",
+      "shape": {
+        "objects": 135,
+        "arrays": 349,
+        "numeric_or_boolean": 2004,
+        "strings": 24,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "json_field",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-initiative.json"
+    },
+    {
+      "path": "public/data/synthesis-memory.json",
+      "bytes": 8215,
+      "sha256": "05e3277b6310d1944555ed62ba2e35e424dd4a098e2edfa21947d5c342ba9c48",
+      "shape": {
+        "objects": 70,
+        "arrays": 258,
+        "numeric_or_boolean": 873,
+        "nulls": 64,
+        "strings": 14
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "json_field",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-memory.json"
+    },
+    {
+      "path": "public/data/synthesis-perception.json",
+      "bytes": 1927,
+      "sha256": "1f98df86cf8cc2b6ef3a321272f53c2a96dbed61712e5ef8ef91d4760e277016",
+      "shape": {
+        "objects": 10,
+        "numeric_or_boolean": 62,
+        "arrays": 12,
+        "strings": 18,
+        "nulls": 13
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "json_field",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-perception.json"
+    },
+    {
+      "path": "public/data/synthesis-secondary-ablation.json",
+      "bytes": 2216,
+      "sha256": "0ef2c6b51d8b5dce04b98711fb2900b48c2fb1bff4b7e90f2636ec56f6b46f1b",
+      "shape": {
+        "objects": 20,
+        "arrays": 1,
+        "numeric_or_boolean": 54,
+        "strings": 45,
+        "nulls": 4
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-secondary-ablation.json"
+    },
+    {
+      "path": "public/data/synthesis-workbench.json",
+      "bytes": 285746,
+      "sha256": "07a9caf9255cd30db073d58c642a93624412916dc6887cb5114d12b4c7a9d21e",
+      "shape": {
+        "objects": 394,
+        "arrays": 420,
+        "numeric_or_boolean": 15982,
+        "nulls": 33,
+        "strings": 141
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "json_field",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/synthesis-workbench.json"
+    },
+    {
+      "path": "public/data/thought.json",
+      "bytes": 412650,
+      "sha256": "28738392a57c3c92851d78de8b83a0c57313f8579f4a66db015d4135595d3357",
+      "shape": {
+        "objects": 749,
+        "arrays": 617,
+        "strings": 354,
+        "nulls": 133,
+        "numeric_or_boolean": 22892
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/thought.json"
+    },
+    {
+      "path": "public/data/trinity-s-probes.json",
+      "bytes": 2690,
+      "sha256": "78279bef50ad413a0e37b122ca85c61e500421246287be124a3523dbbc6bef38",
+      "shape": {
+        "objects": 15,
+        "arrays": 1,
+        "numeric_or_boolean": 60,
+        "strings": 47,
+        "nulls": 3
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint_identity",
+        "configuration_source",
+        "data",
+        "experiment",
+        "id",
+        "kind",
+        "limitations",
+        "mode",
+        "schema_version",
+        "source",
+        "time_resolution",
+        "units"
+      ],
+      "source": "website-handoff/data/trinity-s-probes.json"
+    },
+    {
+      "path": "public/licenses/instrument-serif.txt",
+      "bytes": 4532,
+      "sha256": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/inter.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/katex.txt",
+      "bytes": 1107,
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/react-dom.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/react.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/models/relay-evaluator.json",
+      "bytes": 308,
+      "sha256": "d421d8163d69ba05110d440335caf47bc32f73e66a3df70a018179c86e1f0b26",
+      "shape": {
+        "objects": 3,
+        "arrays": 15,
+        "numeric_or_boolean": 99
+      },
+      "top_level_fields": [
+        "schema",
+        "worlds"
+      ],
+      "source": "trusted local checkpoint derivative"
+    },
+    {
+      "path": "public/models/relay.json",
+      "bytes": 514542,
+      "sha256": "888caa1c6ee0a69ff6820d24a0f03b4d7f2b268f5370dde89ab9f5a72df6d4f9",
+      "shape": {
+        "objects": 112,
+        "arrays": 1090,
+        "numeric_or_boolean": 26607,
+        "strings": 9
+      },
+      "top_level_fields": [
+        "models",
+        "schema",
+        "worlds"
+      ],
+      "source": "trusted local checkpoint derivative"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Explore neural dynamics, memory and bounded planning through the experiments of Project GENESIS.">
+  <meta property="og:title" content="GENESIS · The Cognitive Observatory">
+  <meta property="og:description" content="What does it take to think? Explore the GENESIS Research Preview.">
+  <meta property="og:image" content="./assets/social.png">
+  <link rel="icon" href="./assets/genesis.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <script>
+    try {
+      const preference = localStorage.getItem('genesis-theme') || 'system';
+      document.documentElement.dataset.theme = preference === 'system'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : preference;
+    } catch {}
+  </script>
+  <title>GENESIS · The Cognitive Observatory</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/app/main.jsx"></script>
+</body>
+</html>

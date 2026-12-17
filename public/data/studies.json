@@ -1,0 +1,3182 @@
+{
+  "schema_version": "1.0",
+  "reports": {
+    "ADAM-0001": {
+      "path": "experiments/ADAM-0001/report.md",
+      "sha256": "0ab2ca6318169c98cd57e7df39e41eae1558faae6ed300cd9703392b98a88aca",
+      "sections": [
+        {
+          "heading": "Hypothesis",
+          "source_lines": [
+            28,
+            31
+          ],
+          "paragraphs": [
+            "Integrated neural dynamics and local plasticity can produce experience-dependent sensory discrimination and limited generalization."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            32,
+            39
+          ],
+          "paragraphs": [
+            "Train the model using binary visual stimuli and teaching currents. Actual internal spike timing is determined by LIF dynamics.",
+            "Evaluate using frozen weights and thresholds without teaching signals.",
+            "Compare the complete architecture with plasticity, homeostasis and recurrence ablations."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            40,
+            43
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            44,
+            49
+          ],
+          "paragraphs": [
+            "The architecture uses supervised training, externally specified sensory encoding and response decoding, episodic electrical-state resets and manually selected adaptation parameters.",
+            "The initial experiment uses one random seed. Autonomous goal-directed learning, checkpoint restoration fidelity and continuous lifetime dynamics require subsequent validation."
+          ]
+        }
+      ]
+    },
+    "ADAM-0001B": {
+      "path": "experiments/ADAM-0001B/report.md",
+      "sha256": "96cb473b17dee25266443421bfd5972969a18e3ed7fe65f4afe05d37562e7bc6",
+      "sections": [
+        {
+          "heading": "Experimental results",
+          "source_lines": [
+            1,
+            8
+          ],
+          "paragraphs": [
+            "Full ADAM achieved 17.39% overall accuracy, compared with its initial 13.04%.",
+            "Removing plasticity or homeostasis improved accuracy to 47.83%. Removing recurrence produced 13.04% accuracy.",
+            "The integrated architecture failed to demonstrate reliable sensory discrimination or generalization."
+          ]
+        }
+      ]
+    },
+    "ADAM-0002": {
+      "path": "experiments/ADAM-0002/report.md",
+      "sha256": "2865ad66fca34cddca8e56d4e0502f1c7a06ab38fa0b5f257429bdadc725853e",
+      "sections": [
+        {
+          "heading": "Results",
+          "source_lines": [
+            3,
+            10
+          ],
+          "paragraphs": [
+            "Preserving firing-rate history across experiences increased full ADAM accuracy from 17.39% to 39.13%.",
+            "Final core firing rate decreased from 45 Hz to 27.29 Hz, while the mean adaptive threshold increased from −64.03 mV to −52.94 mV.",
+            "The no-plasticity control achieved the target firing rate of 20 Hz."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            11,
+            14
+          ],
+          "paragraphs": [
+            "The homeostatic correction improved firing-rate regulation. Reliable sensory discrimination remains unachieved."
+          ]
+        }
+      ]
+    },
+    "ADAM-0003": {
+      "path": "experiments/ADAM-0003/report.md",
+      "sha256": "980f2baac609eef56162fa0970a9243dbb0f8305404a0b3ce77d2624b4c84d13",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            3,
+            8
+          ],
+          "paragraphs": [
+            "ADAM-0002 revealed high firing-rate representation similarity and nearly identical output weight directions following integrated STDP training.",
+            "However, temporal neural representations retained distinguishable information."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            13,
+            18
+          ],
+          "paragraphs": [
+            "Freeze the spiking neural core and train a probabilistic decision readout using policy-gradient updates based on scalar environmental rewards.",
+            "Compare temporal and firing-rate representations, trained and untrained cores, random rewards and disabled decision learning."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            19,
+            22
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            23,
+            28
+          ],
+          "paragraphs": [
+            "The decision readout is mathematical rather than spiking. Core activity is episodic and cached. The experiment uses a simple contextual decision task, not a sequential environment.",
+            "This is not yet reward-modulated STDP."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            33,
+            40
+          ],
+          "paragraphs": [
+            "The trained temporal policy achieved 95.33% recent training success, compared with 33.33% for both random-reward and frozen controls.",
+            "Temporal representations supported better training performance than aggregate firing-rate representations.",
+            "The untrained temporal core achieved the highest unseen accuracy of 55.56% and overall accuracy of 60.87%."
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "source_lines": [
+            41,
+            46
+          ],
+          "paragraphs": [
+            "The recurrent spiking core contains stimulus-dependent temporal information sufficient to support reward-dependent decision learning.",
+            "Previous unrestricted STDP training may have reduced representation diversity and generalization."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            47,
+            56
+          ],
+          "paragraphs": [
+            "- Single random seed.\n- Three training stimuli.\n- Frozen, cached neural representations.\n- Non-spiking policy readout.\n- Limited generalization.\n- Overall accuracy is sensitive to class imbalance.\n- Sequential decision-making remains untested."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            57,
+            60
+          ],
+          "paragraphs": [
+            "Elementary consequence-dependent behavioural adaptation has been demonstrated under controlled experimental conditions."
+          ]
+        }
+      ]
+    },
+    "ADAM-0004": {
+      "path": "experiments/ADAM-0004/report.md",
+      "sha256": "0d8249dd57842505d144b8b7cc62812f3d7d8fce0a97c6f9a09734af49e22cdf",
+      "sections": [
+        {
+          "heading": "Results",
+          "source_lines": [
+            28,
+            31
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            32,
+            37
+          ],
+          "paragraphs": [
+            "Frozen recurrent core, simplified causal eligibility rule, immediate contextual rewards, externally assigned abstention when no unique output spike occurs and episodic electrical-state resets.",
+            "Checkpoint restoration remains to be validated."
+          ]
+        },
+        {
+          "heading": "Experimental Results — December 9, 2026",
+          "source_lines": [
+            42,
+            57
+          ],
+          "paragraphs": [
+            "Status: Successful",
+            "Across three independent random seeds, meaningful reward learning achieved:",
+            "- Training success: 99.78% ± 0.31%.\n- Clean recognition: 100%.\n- Unseen recognition: 92.59% ± 6.93%.\n- Overall accuracy: 91.30% ± 7.10%.\n- Balanced accuracy: 88.15% ± 8.81%.",
+            "Random-reward and frozen controls achieved 39.13% and 26.09% overall accuracy, respectively.",
+            "Reported variability represents population standard deviation across the three experimental seeds."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            58,
+            61
+          ],
+          "paragraphs": [
+            "Reward-dependent causal synaptic eligibility successfully enabled spiking action neurons to acquire useful stimulus-dependent behaviour and generalize to unfamiliar sensory patterns."
+          ]
+        },
+        {
+          "heading": "Remaining limitations",
+          "source_lines": [
+            62,
+            70
+          ],
+          "paragraphs": [
+            "- Frozen recurrent core.\n- Simplified causal plasticity rather than complete reward-modulated STDP.\n- Externally assigned abstention.\n- Synaptic saturation.\n- Restricted sensory domain.\n- Checkpoint restoration and sequential behaviour remain untested."
+          ]
+        }
+      ]
+    },
+    "CHIMERA-0002": {
+      "path": "experiments/CHIMERA-0002/report.md",
+      "sha256": "592243d4a8978c17fdae67964a5c5c53fb63a7c8008d93cf1208c6d14968c02d",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            7,
+            16
+          ],
+          "paragraphs": [
+            "H1: Multiscale rate dynamics can retain more temporal information than uniform-timescale rate dynamics.",
+            "H2: Complex-plane rotation provides additional temporal representational capacity.",
+            "H3: Recurrent coupling improves temporal information retention.",
+            "H4: Rate-based architectures may offer superior computational efficiency without sacrificing essential neural capabilities."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            82,
+            99
+          ],
+          "paragraphs": [
+            "The exact original CHIMERA evaluator is not reproduced.",
+            "Historical NEXUS and FRACTA measurements are contextual references rather than freshly matched controls.",
+            "ROT-M is a controlled rotating reservoir, not the original EQUINOX oscillator.",
+            "Native observation-window duration is inherited from MEMORIA. Native and controlled delay scales must not be pooled without verifying physical duration.",
+            "Native raw-state extraction requires inspection of the identified state attributes.",
+            "Feature ablation is not equivalent to neuronal lesioning.",
+            "Temporal decoding demonstrates accessible information, not autonomous reasoning.",
+            "The exact-history control represents a theoretical positive-control ceiling."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            100,
+            103
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "CHIMERA-0003B": {
+      "path": "experiments/CHIMERA-0003B/report.md",
+      "sha256": "1c57a9a21833faa1f6bb48cfb993838e13a16bb2f13920b57315e8f7fdbb48d7",
+      "sections": [
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            26,
+            37
+          ],
+          "paragraphs": [
+            "The new architecture is a recalibrated integration of TRINITY's mechanisms, not a direct transplantation of its trained symbol predictor.",
+            "Cognitive corruption is applied after sensory encoding. Different native encodings and representation widths remain. K5 receives repeated presentations of the same corrupted pattern, not independent observations.",
+            "Ablations diagnose dependence on jointly trained controller components, rather than independently optimized controllers.",
+            "Cognitive evaluation retains one reference individual per architecture.",
+            "Full historical imagination and dream-learning validation will be necessary before selecting a new architecture."
+          ]
+        }
+      ]
+    },
+    "CHIMERA-0004": {
+      "path": "experiments/CHIMERA-0004/report.md",
+      "sha256": "3e1a30042edb049fcbe410d8ac3004a9644c1c57c679d29dea921c7976aa514d",
+      "sections": [
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            41,
+            54
+          ],
+          "paragraphs": [
+            "Routing is evaluated through matched counterfactual expert outcomes. Selection occurs once per query or episode.",
+            "This experiment does not establish continuous routing, sparse activation or computational savings.",
+            "Each architecture retains one persistent reference individual. Native sensory interfaces and feature widths differ.",
+            "Probability-like scores are normalized ridge outputs, not calibrated uncertainties.",
+            "The gate receives task identity explicitly. Autonomous task discovery is not tested.",
+            "The mixed-task utility score is benchmark-specific, not a measure of general intelligence."
+          ]
+        }
+      ]
+    },
+    "COGNITION-0002": {
+      "path": "experiments/COGNITION-0002/report.md",
+      "sha256": "776cbd4bf785d761920003e02294938cc51260d22fd619f1130a97620262ba52",
+      "sections": [
+        {
+          "heading": "Mechanism and protocol",
+          "source_lines": [
+            5,
+            24
+          ],
+          "paragraphs": [
+            "The deterministic world emits four symbols and accepts two actions. Given the reset or retained observation triple ((x_{t-2},x_{t-1},x_t)), it returns",
+            "[\nx_{t+1}=(x_t+x_{t-2}+1+a_t(1+(x_{t-1}\bmod 2)))\bmod 4.\n]",
+            "The episode starts with three reset observations. Each subsequent symbol is produced by applying the selected action in the world. Experimental models learn from observed symbols and actions. The scenario designer and oracle use the true rule for reachability and matched fixtures. The initial histories encode past symbols. The neural sensory stream receives symbols, and observed actions condition the fitted transition heads. Learned search accepts only the fitted model, its initial representation, a goal and an action budget. Actual environment execution occurs after plan selection and supplies the outcome label.",
+            "Each task split used 12 episodes of 27 symbols, giving 324 sensory presentations and 288 fitted transitions per candidate. Training seeds 82001 and 82002 covered 103 and 115 of 128 possible history/action keys. Evaluation scenario seeds 82101 and 82102 each supplied 18 queries at horizons 1, 2, 4 and 8. The symbol-to-sensory permutation seed was 701 throughout. Training and evaluation share the world rule and can revisit the same histories. Goals and complete evaluation queries are excluded from fitting.",
+            "- Basic supplies four one-step, four shortest-three-step and four horizon-8-unreachable goal queries across the two splits.\n- Temporal supplies six pairs with the same latest two symbols and goal, differing only at lag 2. Each member has a two-step solution and requires the opposite first action at horizon 2.\n- Switch supplies six pairs starting in the same context with different terminal goals. Each goal requires a different first action at horizon 2, and at least one goal in each pair needs two steps. Each fitted method answers both goals from one prepared initial state.",
+            "For LOGOS, the frozen sensory stream returns a native vector (n_t) and compressed oscillator vector (p_t). The lag-2 ridge head reads (n_t). The planner uses (z_t=(p_t-mu)/sigma), quadratic features of (z_t), and the ridge head for action (a). It floors the four raw scores at (10^{-6}), normalizes their sum to one, and takes the modal symbol (hat x). The latent transition is the fitted symbol-conditioned affine update (z_{t+1}=operatorname{clip}([z_t,1]W_{hat x},-8,8)). Imagined steps consume the predicted mode and model state. A separate fixed-action probe measures multistep prediction with identical actions across methods, regardless of each method's goal search."
+          ]
+        }
+      ]
+    },
+    "COGNITION-0003": {
+      "path": "experiments/COGNITION-0003/report.md",
+      "sha256": "c866bcc941136e0f0b3cb985fa5ba18540b63406ea311fa63060af184e7fbe41",
+      "sections": [
+        {
+          "heading": "Evidence and protocol",
+          "source_lines": [
+            7,
+            25
+          ],
+          "paragraphs": [
+            "The archived COGNITION-0002 success rates at horizons 4 and 8 were verified directly in its saved summary. TRINITY-S scored 90.625% and 68.75%, AEON 68.75% and 43.75%, AEON-S2-K1 78.125% and 71.875%, and explicit history 96.875% at both horizons. The new batched baseline reproduced the archived actions and actual outcomes for all three neural candidates and the two count controls at all four horizons. COGNITION-0001 and DREAM-0003C/D informed the separate real-state, native-readout and autoregressive diagnostics. DREAM-0004B informed the use of validation-only score calibration.",
+            "SOPHIA kept the same four-symbol, two-action world and the original 36 matched goal queries, with 18 per evaluation seed. There were 8, 28, 32 and 32 reachable goals at horizons 1, 2, 4 and 8 respectively. The controlled temporal and switching tests have six matched pairs each at horizon 2, where their first-action constraints apply. The oracle supplies reachability to the evaluator only. Candidate searches receive the fitted model, observed state and goal. Training task data used seeds 82001/82002. Evaluation used 82101/82102 and the existing sensory permutation seed 701.",
+            "At 288 task transitions, each model used 12 episodes and 324 symbol presentations. For each split, 24 independently sampled calibration prompts and 16 tuning prompts had starting triples disjoint from each other and from the evaluation prompts. The calibrator used 192 teacher-forced next-symbol labels and 288 labelled goal endpoints per split. The tuning stage evaluated candidate policies on 48 goal/horizon configurations per split using real validation outcomes. These labels add task experience beyond the transition-fit budget. The sample-efficiency stage uses the uncalibrated baseline at every budget, so its curves exclude that extra calibration experience.",
+            "| Candidate | Frozen lineage | Baseline latent / native width | Fitted planning coefficients |\n|---|---|---:|---:|\n| TRINITY-S | Canonical serial SYNAPSE reference, seed 172, 1,200-event calibration | 24 / 128 | 5,000 |\n| AEON | Parallel AEON juvenile, seed 46, development world 47000 | 16 / 64 | 2,312 |\n| AEON-S2-K1 | Serial S2-K1 juvenile, seed 46, development world 47000 | 24 / 128 | 5,000 |\n| Explicit history | Three-symbol successor counts and current-symbol fallback | 3 symbol IDs | 544 count cells |\n| Current observation | One-symbol successor counts | 1 symbol ID | 32 count cells |\n| Linear reservoir | Fixed 16-wide orthogonal recurrence with spectral radius 0.8 and identical LOGOS fit | 16 | 2,312 |",
+            "The repository contains additional historical AEON juvenile seeds in DREAM replay artifacts. EDEN-0007 has same-seed or common-controller artifacts from a different protocol, and the stored K5 model has different input routing from K1. A balanced set of independently seeded, comparable TRINITY-S and S2-K1 checkpoints is unavailable. Replication configuration records the intended roster, admissible provenance and proposed task splits. The fixed linear reservoir supplies a conventional recurrent baseline within NumPy. A GRU and independent developmental training were deferred."
+          ]
+        }
+      ]
+    },
+    "COGNITION-0004": {
+      "path": "experiments/COGNITION-0004/report.md",
+      "sha256": "eb54e57b3bfb4786b1e47635d2c823819e33fcbdfe11b5079fa3d3f33dde1984",
+      "sections": [
+        {
+          "heading": "Mechanisms and controls",
+          "source_lines": [
+            19,
+            38
+          ],
+          "paragraphs": [
+            "Standardized LOGOS ridge heads estimate the earlier mode from the full native endpoint and the current object from a fresh read of its three-digit event. The transition learner uses one-hot source and joint mode/source features, with a separate fitted ridge matrix per action. The relational control uses empirical mode/action edges bound to explicit object IDs, with current-object pooled counts as a fallback. The history control retains the actual cue token from the complete observation list and uses the same ridge dynamics as the neural candidates. The current control keeps only the latest object and uses equal mode weights. The reservoir runs a fixed 24-dimensional linear recurrence with three decay scales over exactly the same tokens. Random draws from nonempty bounded action sequences.",
+            "The search propagates the joint belief over mode and active object. For action (a), it updates (b'(m,j)=sum_i b(m,i)T_a(m,i,j)) and scores a prefix by the resulting target-object marginal. It exhaustively searches action prefixes, maximizes the learned terminal target score, and breaks ties by shortest length then lexicographic order. Greedy chooses just the next action by the same target score. The receding planner uses the same fitted matrices, executes one action and conditions the propagated belief on the subsequent observed object. The neural feedback decoder reads that object with a fresh one-event stream. Receding execution stops when the object reader recognizes the goal. Both execution policies get the same maximum action budget in each paired planning test. Non-switch planning evaluations allow one action of slack beyond the shortest path. The separate composition table uses the shortest budget.",
+            "Belief propagation keeps all object branches, avoiding re-encoding model predictions as genuine native observations. The planner is external. The transition probabilities come from observed samples and the held-out trajectories are their composition, rather than an externally supplied rule for predicting the next object. The validation fit applies SOPHIA's logistic map to terminal score and length for reporting only. The estimated trajectory uncertainty is normalized terminal entropy. Neither quantity controls the reference action ranking. The neural contribution in this design is perceptual and contextual state estimation."
+          ]
+        }
+      ]
+    },
+    "COGNITION-0005": {
+      "path": "experiments/COGNITION-0005/report.md",
+      "sha256": "fc9e27d12f6f409acc232160e30e90e46c1482b1328b8d6c451406c06d025817",
+      "sections": [
+        {
+          "heading": "Mechanism and controls",
+          "source_lines": [
+            27,
+            38
+          ],
+          "paragraphs": [
+            "Each frame still goes through the original architecture, using the NOESIS three-digit observation codec. The added scorer encodes each frame in a fresh sensor stream. A standardized ridge head sees the first native digit endpoint and learns whether to write from training examples. The publicly observable first digit is the frame's role. No evaluation cue labels, correct addresses, future objectives or designated event indices are supplied at inference. This is externally framed storage with a learned write gate. The gate learns the observable role convention; autonomous relevance selection is outside the tested mechanism.",
+            "Training gate fillers use payloads 0–3, validation fillers are 4–7, and retention fillers are 8–15. The same two cue identities define the known category vocabulary. Validation compared first-digit and endpoint features at thresholds 0.50 and 0.75. All three selected first-digit at 0.50. AEON scored 11/11 on the selected gate and 9/11 on the endpoint gate. Stable ordering favors first-digit at 0.50 when scores tie.",
+            "For native state x, the stored vector is v = tanh((x − μ)/σ), with training centering and a 0.05 scale floor. Initially empty, the memory updates m′ = (1 − g)m + gv. The selected hard gate applies g = 1 to a write and g = 0 to a rejected frame, retaining the state exactly between writes. The always-write control uses g = 1 and the fixed slow-decay control uses g = 0.03. The recall head maps a stored value to two mode scores. An empty buffer returns an equal prior. Values remain in [−1, 1], normalized scores remain in [0, 1], and the finite ridge coefficients are regularized without an elementwise cap.",
+            "The associative version stores up to eight pairs of a 12-coordinate object key and a bounded native value. It compares the observed query with occupied keys by cosine similarity, requires at least 0.05 similarity and resolves ties by recency. Exact key rewrites replace that entry. At capacity, eviction removes the oldest entry. A partial query averages the native encodings of vocabulary entries compatible with the supplied digits. The key to retrieve is supplied only after all associations and distractors. The conflicting-write trial uses latest-value semantics for an updated address and checks that unrelated earlier addresses remain retrievable. The original unkeyed NOESIS context reduces associative retrieval to one entry; the separate keyed trials establish multi-item retrieval.",
+            "The persistent read is converted into a mode belief before planning. The original NOESIS learned object dynamics and exhaustive action scoring are preserved, and so is the receding planner's feedback interface. Search receives only the retained belief, learned transitions and current goal. Imagined futures use copies of the belief, so search cannot write to the live experience store. The buffer and associative store also support independent copies, tested directly. The fixed reservoir and raw-input conventional store use the same add-on and observed inputs; full explicit history remains a reference with access to the observed sequence. A trainable GRU was deferred because the simpler matched controls answer the main comparison."
+          ]
+        },
+        {
+          "heading": "Project conclusion",
+          "source_lines": [
+            94,
+            99
+          ],
+          "paragraphs": [
+            "PROJECT GENESIS demonstrated a bounded form of functional machine cognition. A system learned local relationships, stored relevant observed context, composed learned transitions into imagined consequences, selected a plan and used real feedback when needed. LOGOS exposed these components. SOPHIA improved reliability through branch-aware prediction and replanning. NOESIS showed that composition could work while delayed context failed. MNEMOSYNE separated the failure from immediate perception and restored the pipeline with a supervised gate and stable storage.",
+            "Finalize the AEON hybrid for demonstration, with explicit history or the relational model on the same cases. Include one successful fresh composition and one erased-cue or corrupted-address failure. If finalization means establishing self-sufficient native working memory, close with the negative finding instead. The checkpoints do not meet that criterion under this protocol."
+          ]
+        },
+        {
+          "heading": "Reproduction and files",
+          "source_lines": [
+            100,
+            123
+          ],
+          "paragraphs": [
+            "The pilot finished all stages in 144.16 seconds of the 240-second limit. It produced 8,560 execution queries, 2,016 fixed-action inference rows and 2,304 unchanged historical comparisons. All original checkpoint hashes, fitted heads, learned transition matrices, calibration and module weights passed integrity checks. All 30 targeted and COGNITION-0002/0003/0004 regression tests passed. A separate binding export checks its predictions against the archived trial records. Its first attempt indexed the eight-item trials without replaying the earlier seeded loads. The corrected export follows the full fixed schedule; the scientific measurements were unchanged.",
+            "```bash\nenv OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \\\n  .venv/bin/python experiments/COGNITION-0005/experiment.py",
+            "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \\\n  .venv/bin/python experiments/COGNITION-0005/experiment.py --export-bindings \\\n  experiments/COGNITION-0005/results/20261217-133712-041326",
+            "env GENESIS_MNEMOSYNE_RUN=experiments/COGNITION-0005/results/20261217-133712-041326 \\\n  GENESIS_NOESIS_RUN=experiments/COGNITION-0004/results/20261217-025841-378845 \\\n  GENESIS_SOPHIA_RUN=experiments/COGNITION-0003/results/20261217-015723-704890 \\\n  GENESIS_COGNITION_0002_RUN=experiments/COGNITION-0002/results/20261217-004836-151199 \\\n  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \\\n  .venv/bin/python -m unittest discover -s tests -p 'test_cognition_*.py' -v\n```",
+            "- Modified GENESIS_CONTEXT.md and the reserved experiments/COGNITION-0005/{experiment.py,config.json,report.md}.\n- Added src/cognition/working_memory.py, experiments/COGNITION-0005/{diagnose.py,memory_protocol.py,telemetry.md} and tests/test_cognition_0005.py.\n- The run directory contains config.json, split_manifest.json, decision.json, diagnostics.csv, memory_retention.csv, memory_capacity.csv, interference.csv, retrieval.csv, ablations.csv, noesis_regression.csv, heldout_generalization.csv, inference.csv, queries.csv, paired_comparisons.csv, summary.csv, historical_verification.csv and integrity.csv.\n- The indexed demo files are clean-94208-test-unseen-4-0-0.json, missing-94208-test-unseen-4-0-0.json, binding-distractor-95201-0.json and binding-corrupted-95201-0.json under demos/. The telemetry schema identifies observed, stored, retrieved and imagined quantities."
+          ]
+        }
+      ]
+    },
+    "COGNITION-0006": {
+      "path": "experiments/COGNITION-0006/report.md",
+      "sha256": "0e2b47ca22fb250d8ed0cbe06ed3e310d1b7c03268722931ae47379c7fd0a1f5",
+      "sections": [
+        {
+          "heading": "Artifacts and reproduction",
+          "source_lines": [
+            90,
+            115
+          ],
+          "paragraphs": [
+            "New implementation lives in experiments/COGNITION-0006, benchmarks/gcb1 and src/cognition/synthesis.py. Tests are tests/test_cognition_0006.py. Checkpoint specifications and newly developed archives live under replication.json and research_checkpoints/. The original GENESIS_CONTEXT.md carries a concise conclusion. The preview card, benchmark card, mathematics, limitations, attempt log and observatory schema are separate files.",
+            "Each primary result directory and the two matching replication folders hold summary.csv, benchmark_scores.csv, benchmark_queries.csv, memory.csv, perception.csv, imagination.csv, thinking.csv, dream_learning.csv, cognitive_initiative.csv, adaptation.csv, ablations.csv, efficiency.csv, replication.csv, paired_comparisons.csv, decision.json and genuine telemetry.json. The corrected improvement ledger is in replication-v1. Frozen selection and stage-checkpoint rows are recorded per cohort. The frozen reference and stopped secondary attempt are preserved. During secondary setup, the first proposed extra world lacked enough opposite-action pairs; replacing it after structural checks did not alter primary fixtures or thresholds.",
+            "Commands use the existing Python 3.14.10 and NumPy 2.5.5 virtual environment. Use fresh output directory names when repeating a historical or secondary stage. The main runner allocates a fresh timestamp. Set BLAS thread counts as shown.",
+            "```bash\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\n.venv/bin/python experiments/COGNITION-0006/reference.py experiments/COGNITION-0006/results/reference-rerun\n.venv/bin/python experiments/COGNITION-0006/experiment.py\n.venv/bin/python experiments/COGNITION-0006/develop.py\n.venv/bin/python experiments/COGNITION-0006/experiment.py --checkpoint-manifest experiments/COGNITION-0006/research_checkpoints/additional-1.json\n.venv/bin/python experiments/COGNITION-0006/experiment.py --checkpoint-manifest experiments/COGNITION-0006/research_checkpoints/additional-2.json\n.venv/bin/python experiments/COGNITION-0006/closeout.py experiments/COGNITION-0006/results/replication-rerun NEW_ORIGINAL_RUN NEW_COHORT_1_RUN NEW_COHORT_2_RUN\n.venv/bin/python experiments/COGNITION-0006/stress.py experiments/COGNITION-0006/results/secondary-rerun\nexport GENESIS_GCB_RUN=experiments/COGNITION-0006/results/20261217-141356-197218\nexport GENESIS_MNEMOSYNE_RUN=experiments/COGNITION-0005/results/20261217-133712-041326\nexport GENESIS_NOESIS_RUN=experiments/COGNITION-0004/results/20261217-025841-378845\nexport GENESIS_SOPHIA_RUN=experiments/COGNITION-0003/results/20261217-015723-704890\nexport GENESIS_COGNITION_0002_RUN=experiments/COGNITION-0002/results/20261217-004836-151199\n.venv/bin/python -m unittest discover -s tests -p 'test_cognition_*.py' -v\n```",
+            "The independently developed cohorts are 20261217-141600-548886 and 20261217-141600-577556 under results/. Passing an explicitly trusted manifest with independently generated pinned personal checkpoints reproduces this same fixed evaluation. Stage interruptions retain the checkpointed query CSV and completed stage inventory. Sideways metrics never enter the GCB summary."
+          ]
+        }
+      ]
+    },
+    "COMPLEXUS-0001": {
+      "path": "experiments/COMPLEXUS-0001/report.md",
+      "sha256": "a624c008fae642cee3b035dc91f49793f653a639023aab525bc96be9e18a2b11",
+      "sections": [
+        {
+          "heading": "Controls",
+          "source_lines": [
+            35,
+            38
+          ],
+          "paragraphs": [
+            "Random spatial geometry, distance-only connectivity, nonrotating oscillator dynamics, uncoupled dynamics, shuffled oscillatory modulation and nonrecurrent LIF dynamics."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            39,
+            48
+          ],
+          "paragraphs": [
+            "H1: Complex spatial organization can improve useful neural information processing.",
+            "H2: Iterative complex generative rules can produce viable architectures whose connectivity responds systematically to parameter variation.",
+            "H3: Complex oscillator dynamics provide useful temporal or nonlinear computational properties.",
+            "H4: Oscillatory modulation can improve spiking neural computation."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            57,
+            76
+          ],
+          "paragraphs": [
+            "Recurrent synapses remain frozen.",
+            "Complex-valued dynamics have mathematically equivalent real-valued representations.",
+            "Geometric connectivity does not yet implement physical conduction delays.",
+            "The Julia and Mandelbrot point clouds are finite numerical approximations.",
+            "Generator mutations differ in mathematical meaning between architecture families.",
+            "Structural mutation robustness does not establish evolutionary fitness.",
+            "Persistent oscillations do not demonstrate memory replay or dreaming.",
+            "Effective dimensionality and information-processing metrics do not establish consciousness.",
+            "Pareto frontiers are descriptive and require independent confirmation."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            77,
+            80
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            85,
+            92
+          ],
+          "paragraphs": [
+            "All mathematical generator, NEXUS regression, complex-real equivalence and decoder positive-control checks passed.",
+            "170 neural evaluations, 85 architecture configurations, 25 structural mutation tests and 750 paired comparison records were analyzed.",
+            "All aggregate performance calculations were independently verified against the evaluation records."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            123,
+            132
+          ],
+          "paragraphs": [
+            "Recurrent synapses remain frozen.",
+            "Oscillatory memory may be substantially explained by temporal filtering.",
+            "Persistent autonomous activity does not demonstrate replay, dreaming or consciousness.",
+            "Additional linear-filter controls, independent stimulus conditions, numerical convergence tests and functional mutation tests are required."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            133,
+            140
+          ],
+          "paragraphs": [
+            "Complex oscillatory dynamics demonstrated substantial temporal information-retention advantages in the current screening experiment.",
+            "Geometry-based computational superiority was not established.",
+            "NEXUS remains the validated spiking reference. PHASE is prioritized for mechanistic validation. JULIA and FRACTA remain developmental candidates."
+          ]
+        }
+      ]
+    },
+    "COMPLEXUS-0002": {
+      "path": "experiments/COMPLEXUS-0002/report.md",
+      "sha256": "a4b328f22bed959cd16240bf42a1286db1cf83aa28860aeca260cad2f3045571",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            12
+          ],
+          "paragraphs": [
+            "COMPLEXUS-0001 demonstrated substantial temporal information-retention advantages in complex oscillator models. Active oscillators provided longer memory, while damped oscillators performed better on the initial temporal XOR task.",
+            "However, individual temporal filtering may explain much of the observed advantage."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            24
+          ],
+          "paragraphs": [
+            "H1: Intermediate oscillator growth parameters provide useful computational trade-offs.",
+            "H2: Recurrent coupling contributes information-processing capabilities beyond independent oscillator dynamics.",
+            "H3: Mixed active and damped populations preserve complementary computational properties.",
+            "H4: Bidirectional interaction between oscillators and spiking neurons provides useful computational advantages.",
+            "H5: Autonomous oscillatory activity can retain identifiable information about preceding sensory experiences."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            51,
+            54
+          ],
+          "paragraphs": [
+            "Uniform dynamical regimes, mean-growth-parameter control, uncoupled oscillators, linear oscillators, nonrotating oscillators, NEXUS, disconnected hybrid populations and explicit linear and nonlinear history representations."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            65,
+            82
+          ],
+          "paragraphs": [
+            "Recurrent synapses remain frozen.",
+            "Oscillator parameters and cross-population coupling strengths are manually selected.",
+            "Oscillator and LIF dynamics have different internal state requirements despite identical unit and accessible feature budgets.",
+            "Disconnected controls contain fewer effective connections.",
+            "Temporal parity is a limited computational benchmark, not a complete measure of nonlinear processing.",
+            "Quiet cue retention measures accessible information, not spontaneous replay or dreaming.",
+            "Numerical convergence is screened on a limited subset.",
+            "No measurement establishes consciousness."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            83,
+            86
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            91,
+            96
+          ],
+          "paragraphs": [
+            "380 main neural evaluations, 315 quiet-retention observations, 840 paired comparison records and 12 additional integration-step evaluations were completed.",
+            "All recorded aggregate and paired calculations were independently verified against the uploaded CSV data."
+          ]
+        },
+        {
+          "heading": "Computational Limitations",
+          "source_lines": [
+            140,
+            145
+          ],
+          "paragraphs": [
+            "All neural configurations performed approximately at chance on three-bit temporal parity.",
+            "No architecture demonstrated durable synaptic memory, associative recall, spontaneous learned replay or consciousness."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            152,
+            160
+          ],
+          "paragraphs": [
+            "COMPLEXUS established strong evidence that oscillatory dynamics provide useful temporal processing capabilities under the tested conditions.",
+            "EQUINOX is retained as a provisional oscillator reference. NEXUS remains the established spiking reference. Active uncoupled oscillators remain promising candidates for persistent dynamic memory.",
+            "Future experiments should investigate whether these dynamics can support experience-dependent lasting memory and functional integration.",
+            "Elapsed experiment time: 305.7007 seconds."
+          ]
+        }
+      ]
+    },
+    "DREAM-0001": {
+      "path": "experiments/DREAM-0001/report.md",
+      "sha256": "239c46e9d3799125c202866435b0bad1beb085f9115f074b257afd15f545be4c",
+      "sections": [
+        {
+          "heading": "Research Question",
+          "source_lines": [
+            8,
+            11
+          ],
+          "paragraphs": [
+            "Can previously acquired neural representations reappear after external sensory stimulation is removed?"
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            12,
+            21
+          ],
+          "paragraphs": [
+            "H1: Previously stimulated neural populations retain measurable activity following sensory disconnection.",
+            "H2: Learned associative matrices support recovery of consolidated representations without a continuing external cue.",
+            "H3: Learned associative matrices recover the original memory identities more successfully than permuted or zero matrices.",
+            "H4: Previously learned representations may reappear during passive sensory disconnection."
+          ]
+        },
+        {
+          "heading": "Methodology",
+          "source_lines": [
+            22,
+            35
+          ],
+          "paragraphs": [
+            "Reproduce AEON's juvenile development using EDEN-0006B. Record the actual patterns supplied to the Storkey learning rule.",
+            "Prepare a standalone TRINITY backbone using the existing PREDICTION memory familiarization implementation.",
+            "Perform passive zero-input evaluations on copied neural states. Compare activity against fresh, never-stimulated backbone states.",
+            "Separately investigate cue-free associative dynamics using learned, permuted and zero associative matrices.",
+            "Use matched random initial conditions and corrupted known memories.",
+            "No environmental interaction or plasticity is permitted during disconnected evaluation."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            49,
+            60
+          ],
+          "paragraphs": [
+            "The passive test examines TRINITY backbone dynamics inside AEON rather than all physiological and neural processes of the complete organism.",
+            "The standalone reference does not reproduce the entire CONTEXT/SYNAPSE prediction pipeline.",
+            "Memory identity is probed through the RATE encoder. Persistent CHRONOS or EQUINOX activity is not independently established as meaningful recall.",
+            "Explicit associative iteration is experimentally initiated and must not be described as spontaneous dreaming.",
+            "The tested mechanisms do not establish subjective experience or consciousness."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            61,
+            64
+          ],
+          "paragraphs": [
+            "Pending."
+          ]
+        }
+      ]
+    },
+    "DREAM-0002": {
+      "path": "experiments/DREAM-0002/report.md",
+      "sha256": "7088fb22198ceb854f92b8d0d1111091a9cf3b4489f1fc4c25b0ecaed00fd785",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            15,
+            24
+          ],
+          "paragraphs": [
+            "H1: Offline replay improves frozen adult survival relative to no replay.",
+            "H2: Chronological replay provides a measurable advantage over shuffled replay.",
+            "H3: Associative memory-guided replay outperforms uniform experience sampling.",
+            "H4: Offline replay reduces prediction error on matched evaluation transitions."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            38,
+            51
+          ],
+          "paragraphs": [
+            "Record actual AEON world-model features, actions, rewards and environmental consequences during juvenile development.",
+            "Use archived transitions for offline Expected SARSA-style value updates and the existing RLS world-model updates.",
+            "Associative replay generates retrieval queries using the learned associative matrix and selects archived transitions through projected RATE-feature similarity.",
+            "No fabricated environmental consequences are introduced.",
+            "Evaluate frozen and adaptive adulthood from matched physical checkpoints.",
+            "Evaluate prediction errors on a shared reference trajectory not used for replay."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            61,
+            74
+          ],
+          "paragraphs": [
+            "Replay is externally initiated.",
+            "Archived feature states are reused rather than regenerating full continuous neural trajectories.",
+            "Associative retrieval selects real archived experiences rather than creating imaginary experiences.",
+            "The extra-real condition receives additional environmental information and serves as a privileged data comparison.",
+            "The shared prediction evaluation trajectory represents reference-policy states, not every possible environmental state.",
+            "Five brain/world pairs provide limited statistical evidence."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            75,
+            78
+          ],
+          "paragraphs": [
+            "Pending."
+          ]
+        }
+      ]
+    },
+    "DREAM-0003C": {
+      "path": "experiments/DREAM-0003C/report.md",
+      "sha256": "7ba2dd55060ed52824250fdf6a59acd184bde5763bcc8792d17ce808a00e5965",
+      "sections": [
+        {
+          "heading": "Methodology",
+          "source_lines": [
+            30,
+            41
+          ],
+          "paragraphs": [
+            "Load the existing persistent architecture checkpoints.",
+            "Preserve each architecture's native sensory processing and neural dynamics.",
+            "Train independent ridge regression readouts using identical task-data sequences.",
+            "Evaluate internally generated trajectories without ground-truth feedback over horizons of 1, 2, 4, 8, 16 and 32 events.",
+            "Verify that original checkpoints, protected learned parameters and the physical environment remain unchanged."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            50,
+            59
+          ],
+          "paragraphs": [
+            "The experiment uses one persistent reference individual per architecture.",
+            "Task-data seeds are not independent brain topology seeds.",
+            "Full-dimensional prediction heads have different parameter counts.",
+            "The experiment uses externally initiated sensory-feedback generation rather than autonomous dreaming or direct latent-state prediction."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            60,
+            63
+          ],
+          "paragraphs": [
+            "Pending."
+          ]
+        }
+      ]
+    },
+    "DREAM-0003D": {
+      "path": "experiments/DREAM-0003D/report.md",
+      "sha256": "66f683476b81f3b4de31e3685c2655c6b26b99a48b4b7648fa614cc44e4c7600",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            11,
+            16
+          ],
+          "paragraphs": [
+            "1. Native compressed oscillator states contain sufficient information for conditional latent-state prediction.\n2. Direct latent evolution can approach sensory-feedback generation accuracy.\n3. Empirical residual sampling can generate plausible alternative latent trajectories without excessive drift."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            46,
+            59
+          ],
+          "paragraphs": [
+            "One persistent reference individual per architecture.",
+            "Different native latent dimensions and developmental histories.",
+            "The transition models are externally trained and use internally predicted symbols as conditioning inputs.",
+            "Empirical training residuals are not a calibrated uncertainty distribution.",
+            "The deterministic environment cannot establish whether the system represents genuinely multimodal futures.",
+            "No autonomous dream initiation or biological learning mechanism is established by this experiment."
+          ]
+        }
+      ]
+    },
+    "DREAM-0004B": {
+      "path": "experiments/DREAM-0004B/report.md",
+      "sha256": "4dfd12448df512480d62ac0505a88f37819694f082efd22afd7d3fbfe3907435",
+      "sections": [
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            51,
+            66
+          ],
+          "paragraphs": [
+            "Full-dimensional readouts differ in parameter counts.",
+            "The latent model does not reconstruct all native neural features. Consequently, NATIVE_FULL is evaluated only with genuine experience and real replay.",
+            "Calibration uses a separate real-experience validation dataset.",
+            "Additional real episodes provide new stochastic outcomes from archived prompts and action sequences, rather than entirely new environments.",
+            "The candidates retain different developmental histories and native sensory interfaces.",
+            "One persistent individual per architecture is used.",
+            "Autonomous dream initiation and structural neural plasticity remain unestablished."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            67,
+            70
+          ],
+          "paragraphs": [
+            "Pending standard evaluation."
+          ]
+        }
+      ]
+    },
+    "EDEN-0001B": {
+      "path": "experiments/EDEN-0001B/report.md",
+      "sha256": "7be6db7501899302c43650c8e12d68a6842378c27ab935ade53e3cfd0d45c22c",
+      "sections": [
+        {
+          "heading": "Results",
+          "source_lines": [
+            7,
+            18
+          ],
+          "paragraphs": [
+            "Across three initialization seeds:",
+            "- Mean unseen success: 13.89%.\n- Mean recent training success: 38.67%.\n- Mean stationary decisions during evaluation: 0.\n- Mean evaluation reward: −7.3694.\n- Execution time: 58.053 seconds.",
+            "Seed 42 improved from 0% to 31.67% unseen success, while seed 43 remained unchanged and seed 44 deteriorated."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            19,
+            24
+          ],
+          "paragraphs": [
+            "Adaptive common motor stimulation successfully eliminated observed motor inactivity in the reward-learning evaluation condition.",
+            "However, robust navigation learning was not established. Average unseen success remained below the random movement baseline."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            25,
+            28
+          ],
+          "paragraphs": [
+            "Immediate reward learning, frozen recurrent architecture, episodic neural resets, simplified sensory information and substantial dependence on initialization and exploration."
+          ]
+        }
+      ]
+    },
+    "EDEN-0002": {
+      "path": "experiments/EDEN-0002/report.md",
+      "sha256": "ee51d375560a4def871d86557d6c173ae3603d83d76653efa8b4237ebc671003",
+      "sections": [
+        {
+          "heading": "Controls",
+          "source_lines": [
+            19,
+            22
+          ],
+          "paragraphs": [
+            "Frozen neural architecture, random feedback, direct sensory learning and random movement."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            27,
+            30
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            31,
+            38
+          ],
+          "paragraphs": [
+            "Frozen recurrent core, cached sensory responses, no persistent membrane state between actions, fixed metabolism, simplified local perception, forced movement and externally designed energy-derived learning signal.",
+            "The stochastic action readout is not the previous deterministic LIF threshold competition. Random feedback is not exactly distribution-matched.",
+            "Individuals surviving to the experimental age limit are censored observations, not confirmed deaths."
+          ]
+        }
+      ]
+    },
+    "EDEN-0003": {
+      "path": "experiments/EDEN-0003/report.md",
+      "sha256": "b1a8fa5df3a9ad861b46b4231594756ce846e7778bcbcc80eea8a7b844165126",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            16,
+            25
+          ],
+          "paragraphs": [
+            "H1: Direct sensory pathways improve information preservation.",
+            "H2: Persistent neural state provides useful temporal context.",
+            "H3: Persistent eligibility improves learning from delayed consequences.",
+            "H4: Combined neural mechanisms improve lifetime resource acquisition relative to frozen and random controls."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            40,
+            43
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            44,
+            49
+          ],
+          "paragraphs": [
+            "Frozen recurrent synapses, simplified internal perception, stochastic non-LIF action readout, approximate temporal policy-gradient eligibility, fixed architecture and unvalidated timestep approximation.",
+            "Environmental difficulty differs from EDEN-0002, preventing direct attribution of cross-experiment survival improvements to neural architecture."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            54,
+            72
+          ],
+          "paragraphs": [
+            "EDEN-0003 successfully implemented persistent recurrent LIF dynamics and physiological sensory inputs.",
+            "Across 210 individual lifetimes:",
+            "- Random movement mean age: 220.90.\n- Direct adaptive mean age: 196.57.\n- Recurrent adaptive mean age: 183.47.\n- Hybrid reset mean age: 207.90.\n- Hybrid immediate mean age: 195.53.\n- Hybrid continuous mean age: 200.17.",
+            "Continuous hybrid ADAM achieved 23.33% survival to the experimental limit, compared with 33.33% for random movement.",
+            "Mean continuous hybrid firing rate: 21.39 Hz.",
+            "Total execution time: 17.046 seconds."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            73,
+            76
+          ],
+          "paragraphs": [
+            "Persistent neural activity was successfully implemented, but neither continuous recurrent processing nor temporal eligibility demonstrated a consistent survival advantage."
+          ]
+        }
+      ]
+    },
+    "EDEN-0004": {
+      "path": "experiments/EDEN-0004/report.md",
+      "sha256": "b38d3c5c7af96207bb06b58da7b9930e26e99458b1c2992baae8c6bb8fc811d1",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            3,
+            8
+          ],
+          "paragraphs": [
+            "Previous EDEN experiments demonstrated persistent neural activity, physiological simulation and synaptic adaptation, but failed to establish reliable navigation or survival learning.",
+            "Further cognitive and evolutionary development is postponed until fundamental learning deficiencies are investigated."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            22
+          ],
+          "paragraphs": [
+            "H1: Conventional tabular Q-learning reproduces its previous navigation advantage.",
+            "H2: Expected SARSA provides effective predictive action learning.",
+            "H3: Direct sensory pathways reduce the information bottleneck associated with frozen recurrent representations.",
+            "H4: Continuous recurrent LIF features may provide additional useful decision information."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            55,
+            62
+          ],
+          "paragraphs": [
+            "Conventional numerical action selection, frozen recurrent connectivity, partially observable environment, externally shaped rewards, approximate linear value functions and limited initialization seeds.",
+            "Representation probes measure controlled responses and do not fully characterize continuous neural representations.",
+            "Recurrent-feature ablation changes the trained model's input distribution and does not independently establish the general superiority of recurrence."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            63,
+            66
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results — Completed",
+          "source_lines": [
+            71,
+            87
+          ],
+          "paragraphs": [
+            "All mathematical validation checks passed.",
+            "Final fresh evaluation success across three initialization seeds:",
+            "- Random: 21.67%\n- Greedy: 90.00%\n- Tabular Q-learning: 83.89%\n- Tabular Expected SARSA: 85.56%\n- Direct adaptive: 78.33%\n- Recurrent ADAM: 83.89%\n- Hybrid ADAM: 87.78%\n- Hybrid Exact: 87.22%",
+            "Hybrid ADAM achieved 158 successful trials out of 180, with zero wall collisions and a mean reward of 1.44."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            110,
+            115
+          ],
+          "paragraphs": [
+            "Reliable navigation learning was established using predictive temporal-difference learning and information-preserving neural representations.",
+            "Hybrid ADAM is selected as the provisional reference architecture for subsequent experiments."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            116,
+            121
+          ],
+          "paragraphs": [
+            "Limited initialization seeds, shaped environmental rewards, frozen recurrent connectivity, conventional numerical action selection and differing training budgets relative to previous experiments.",
+            "The results do not establish general intelligence, biological learning equivalence or statistical superiority over conventional reinforcement learning."
+          ]
+        }
+      ]
+    },
+    "EDEN-0005": {
+      "path": "experiments/EDEN-0005/report.md",
+      "sha256": "3b7cbcbe1194e46d7377049ca1210d2d2aad393e5c5d4f857ee712786cb375f5",
+      "sections": [
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            63,
+            72
+          ],
+          "paragraphs": [
+            "Frozen recurrent connectivity, conventional numerical motor readout, externally defined metabolism, simplified internal perception and limited environmental complexity.",
+            "The experiment does not establish indefinite survival, consciousness or general intelligence.",
+            "Transferred navigation knowledge is distinct from knowledge acquired during life.",
+            "The midlife comparison does not isolate change-specific adaptation from general benefits of enabling learning."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            73,
+            76
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            81,
+            94
+          ],
+          "paragraphs": [
+            "All implementation and metabolic validation checks passed. Navigation knowledge was verified across five seeds with a mean success rate of 88%.",
+            "A total of 1,400 physiological lifetimes were simulated.",
+            "Experienced adaptive ADAM achieved a mean lifetime of 234.82 steps and 55% survival, compared with 147.43 steps and 4% survival for experienced frozen ADAM.",
+            "Newborn hybrid ADAM achieved a mean lifetime of 152.80 steps and 15% survival, underperforming random movement across all five initialization seeds.",
+            "Frozen retention evaluation revealed a reduction in mean lifetime from 193.84 to 137.47 steps after newborn lifetime learning.",
+            "Midlife adaptation demonstrated a small positive effect, but only 19 matched pairs reached the environmental shift."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            95,
+            100
+          ],
+          "paragraphs": [
+            "Useful lifetime adaptation was established for individuals possessing prior navigation knowledge.",
+            "Reliable acquisition of survival behaviour from an untrained initial state was not established."
+          ]
+        }
+      ]
+    },
+    "EDEN-0005B": {
+      "path": "experiments/EDEN-0005B/report.md",
+      "sha256": "56399778915db3e4400f2f36937c60abf35dc1317fafe009c1cce97b60699e15",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            10
+          ],
+          "paragraphs": [
+            "EDEN-0005 demonstrated beneficial lifetime adaptation in experienced individuals but failed to establish autonomous newborn learning and useful knowledge retention."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            11,
+            20
+          ],
+          "paragraphs": [
+            "H1: Clipped energy-change feedback contributes to maladaptive behaviour.",
+            "H2: Survival-aligned feedback improves physiological learning.",
+            "H3: Protected juvenile development provides sufficient opportunities for useful behavioural acquisition.",
+            "H4: Knowledge acquired during development generalizes to independent adult environments."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            55,
+            62
+          ],
+          "paragraphs": [
+            "Externally designed juvenile support, conventional TD learning, fixed recurrent connectivity, limited perception, arbitrary reward scaling and approximate function representation.",
+            "Developmental duration and energy assistance are not fully separated.",
+            "Fractal neural architecture remains an explicit future research hypothesis."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            63,
+            65
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "EDEN-0005C": {
+      "path": "experiments/EDEN-0005C/report.md",
+      "sha256": "693a68a915556fa5e4074f3a16d2676ff57128b196e90dc87fe63860e11bc3e7",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            7,
+            16
+          ],
+          "paragraphs": [
+            "H1: Gradual softmax action preferences reduce maladaptive behavioural dominance.",
+            "H2: Juvenile development produces knowledge that remains useful when adult learning is disabled.",
+            "H3: Exploration policy influences frozen survival performance.",
+            "H4: Behaviour without detectable food represents a major remaining limitation."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            17,
+            28
+          ],
+          "paragraphs": [
+            "Compare epsilon-greedy and softmax Expected SARSA using the existing continuous LIF architecture and clipped-energy reward.",
+            "Use 600 protected developmental steps followed by 300 independent adult steps.",
+            "Create exact experimental copies at adulthood, differing only in whether learning continues.",
+            "Evaluate juvenile and final action weights in fresh environments under four action-selection policies.",
+            "Five brain seeds and ten environment seeds."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            29,
+            36
+          ],
+          "paragraphs": [
+            "Externally designed developmental protection, frozen recurrent connectivity, conventional numerical action selection, limited seed count and fixed softmax temperature.",
+            "Fresh-environment evaluations reset electrical and physiological state.",
+            "Post-training policy changes can alter behaviour without improving the underlying acquired knowledge."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            37,
+            40
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            45,
+            56
+          ],
+          "paragraphs": [
+            "All implementation validation tests passed.",
+            "1,150 evaluation records were generated across 23 experimental groups.",
+            "Softmax adaptive ADAM achieved a mean adult lifetime of 282.12 steps and 86% survival.",
+            "Softmax frozen ADAM achieved a mean lifetime of 264.18 steps and 74% survival.",
+            "The protected untrained control achieved a mean lifetime of 179.98 steps and 18% survival."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            65,
+            72
+          ],
+          "paragraphs": [
+            "Limited brain and environment seeds, externally supported juvenile development, fixed recurrent architecture and conventional numerical action selection.",
+            "Softmax improved survival but did not consistently reduce collision rates relative to adaptive epsilon-greedy learning.",
+            "The best evaluation configuration requires independent confirmation for stronger scientific claims."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            73,
+            78
+          ],
+          "paragraphs": [
+            "Supported developmental learning, independent adult survival and useful frozen knowledge generalization have been established within the tested conditions.",
+            "ADAM v0.6 is designated the provisional developmental predictive reference architecture."
+          ]
+        }
+      ]
+    },
+    "EDEN-0006": {
+      "path": "experiments/EDEN-0006/report.md",
+      "sha256": "493c44896f18bfe94ae3d925173d8e40e70d137fa6ffd5dde481c341530aa5a9",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            7,
+            14
+          ],
+          "paragraphs": [
+            "H1: TRINITY neural representations improve survival relative to direct sensory value learning.",
+            "H2: Action-conditioned predictions improve decisions by estimating the consequences of candidate actions.",
+            "H3: Acquired associative memories provide additional behavioural benefits."
+          ]
+        },
+        {
+          "heading": "Experimental Controls",
+          "source_lines": [
+            24,
+            35
+          ],
+          "paragraphs": [
+            "- RANDOM.\n- DIRECT_SARSA.\n- TRINITY_VALUE.\n- TRINITY_PREDICT.\n- TRINITY_FULL.",
+            "All configurations receive matched environment seeds.",
+            "Training and evaluation environments are separate. Learned weights remain frozen during evaluation."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            61,
+            82
+          ],
+          "paragraphs": [
+            "The direct SARSA controller is a new baseline, not an exact reconstruction of the original trained ADAM v0.6.",
+            "The sensory-to-neural encoding is externally designed.",
+            "The quadratic feature map uses an engineered PCA and projection stage.",
+            "The organism's world model predicts one-step consequences rather than simulating long-term hypothetical futures.",
+            "Only the predicted immediate reward directly influences action selection. Predicted next sensory states are recorded for evaluation.",
+            "Positive energy acquisition events are an indirect food-acquisition measure and may undercount consumption near maximum energy.",
+            "Associative memory has a fixed storage capacity.",
+            "Evaluation measures retained learning in unseen environments rather than continuing adult-life adaptation.",
+            "Reinitializing the environment and transient neural activity between lifetimes is an experimental procedure, not biological reproduction.",
+            "No consciousness, autonomous reasoning or evolutionary superiority is established."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            83,
+            86
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "EDEN-0006B": {
+      "path": "experiments/EDEN-0006B/report.md",
+      "sha256": "288f420a95dc7a9810e6b71354b87028600e8496b5c66ea5af1458dde0dc4dba",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            10
+          ],
+          "paragraphs": [
+            "EDEN-0006 replaced the established action-selection mechanism and altered multiple environmental parameters. Its results therefore did not establish whether TRINITY was superior or inferior to the original ADAM under equivalent conditions."
+          ]
+        },
+        {
+          "heading": "Developmental Protocol",
+          "source_lines": [
+            32,
+            43
+          ],
+          "paragraphs": [
+            "- Initial energy: 60.\n- Protected juvenile energy floor: 60.\n- Food energy: 18.\n- Juvenile development: 600 steps.\n- Independent adulthood: 300 steps.\n- Original clipped natural-energy reward.\n- Original softmax temperature: 0.1.\n- Adult adaptive and frozen counterfactual branches.\n- Stress condition: food energy decreases to 15 after 150 adult steps."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            56,
+            71
+          ],
+          "paragraphs": [
+            "TRINITY supplements rather than completely replaces the original neural controller.",
+            "The residual pathway uses engineered feature integration and explicit learning rules.",
+            "The original and augmented controllers may experience different trajectories despite identical initial environmental conditions.",
+            "Equal trainable dimensions do not imply equal total computational capacity.",
+            "Frozen memory and prediction ablations test their contributions after joint training, not their complete developmental contributions.",
+            "Adult branches continue from their juvenile environments. Fresh-world knowledge-transfer evaluation is outside the scope of this initial experiment.",
+            "The implementation equivalence test covers a finite trajectory and does not constitute a mathematical proof of universal implementation equivalence."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            72,
+            75
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Final Combined Results",
+          "source_lines": [
+            80,
+            87
+          ],
+          "paragraphs": [
+            "The standard evaluation was completed across brain seeds 42–46 and environment seeds 47000–47002.",
+            "The initial execution reached its runtime budget after completing four seeds. Seed 46 was subsequently evaluated using identical experimental settings.",
+            "All 225 combined records were retained. No duplicate identifiers were detected. The original-controller equivalence validation passed."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            132,
+            145
+          ],
+          "paragraphs": [
+            "Only five brain seeds and three shared environment seeds were evaluated.",
+            "The aggregate lifespan advantage over original ADAM was concentrated in seeds 45 and 46.",
+            "The historical ADAM survival rate of 86% was not exceeded, although ADAM_TRINITY exceeded the concurrently evaluated original ADAM baseline.",
+            "The experimental architecture supplements the original ADAM rather than independently replacing it.",
+            "Frozen-state ablations do not isolate developmental contributions.",
+            "Fresh-world transfer remains untested."
+          ]
+        }
+      ]
+    },
+    "EDEN-0007": {
+      "path": "experiments/EDEN-0007/report.md",
+      "sha256": "197686ff9bfc4a4474ff41cd7e05532dd76e8bc523a4a33669f4126231cd6ed6",
+      "sections": [
+        {
+          "heading": "Method",
+          "source_lines": [
+            10,
+            17
+          ],
+          "paragraphs": [
+            "Fresh neural individuals undergo environmental calibration, 600 protected developmental steps and three independent 300-step adult evaluations.",
+            "All candidates use a common Expected SARSA controller initialized with zero action weights.",
+            "Non-neural controls include current body observations and explicit three-event sensory history."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            38,
+            51
+          ],
+          "paragraphs": [
+            "The common controller deliberately excludes the original AEON forecasting and residual decision mechanisms.",
+            "Native architectures differ in feature widths, sensory processing and computational requirements. Full-feature padding does not equalize effective parameter counts.",
+            "The matched representation condition uses a fixed projection rather than learned dimensionality reduction.",
+            "TRINITY retains its native serial cognitive mechanisms but is freshly calibrated for EDEN rather than using its historical symbol prediction weights.",
+            "The environment is shared in distribution and initialization, but experienced trajectories differ as actions diverge.",
+            "Stress is introduced after 150 adult steps; earlier deaths do not measure adaptation to that intervention."
+          ]
+        }
+      ]
+    },
+    "GEN-0001": {
+      "path": "experiments/GEN-0001/report.md",
+      "sha256": "9b0e589649935643d482e5583e9898b19c8bbc64716fcc377186c56259444873",
+      "sections": [
+        {
+          "heading": "2. Research question",
+          "source_lines": [
+            13,
+            16
+          ],
+          "paragraphs": [
+            "How do input intensity, membrane resistance, firing threshold and membrane time constant influence the internal state and firing behaviour of an artificial neuron?"
+          ]
+        },
+        {
+          "heading": "3. Hypotheses",
+          "source_lines": [
+            17,
+            26
+          ],
+          "paragraphs": [
+            "H1: In the absence of external stimulation, membrane voltage converges toward its resting potential.",
+            "H2: Constant input current below the theoretical firing boundary does not produce spikes when the neuron begins at rest.",
+            "H3: Constant input current above the theoretical firing boundary produces repetitive firing.",
+            "H4: Increasing the membrane time constant increases first-spike latency when all other parameters remain fixed."
+          ]
+        },
+        {
+          "heading": "4. Null hypotheses",
+          "source_lines": [
+            27,
+            32
+          ],
+          "paragraphs": [
+            "For each directional hypothesis, the corresponding null hypothesis is that the predicted behaviour is not observed under the specified experimental conditions.",
+            "These predictions will be evaluated through deterministic numerical validation rather than statistical significance testing."
+          ]
+        },
+        {
+          "heading": "9. Experimental controls",
+          "source_lines": [
+            58,
+            61
+          ],
+          "paragraphs": [
+            "Zero-input neuron, subthreshold stimulation and comparison against analytical solutions."
+          ]
+        },
+        {
+          "heading": "11. Results",
+          "source_lines": [
+            68,
+            71
+          ],
+          "paragraphs": [
+            "Pending experimental execution."
+          ]
+        },
+        {
+          "heading": "12. Interpretation",
+          "source_lines": [
+            72,
+            75
+          ],
+          "paragraphs": [
+            "Pending experimental execution."
+          ]
+        },
+        {
+          "heading": "13. Limitations",
+          "source_lines": [
+            76,
+            81
+          ],
+          "paragraphs": [
+            "The model does not reproduce the complete biological action potential, ion-channel dynamics, synaptic plasticity or refractory mechanisms.",
+            "Neuronal firing does not constitute evidence of intelligence or consciousness."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            96,
+            101
+          ],
+          "paragraphs": [
+            "Each simulation begins with a fresh neuron at its resting membrane potential. Simulations run for 1,000 ms using Forward Euler integration with a time step of 0.1 ms.",
+            "Input currents range from 0 to 0.30 nA. All other model parameters remain constant."
+          ]
+        }
+      ]
+    },
+    "GEN-0002": {
+      "path": "experiments/GEN-0002/report.md",
+      "sha256": "300946df5373ae5ea7f34e294a49c4eaf893a7149f4ab7d9a0ee38c16a503884",
+      "sections": [
+        {
+          "heading": "2. Research question",
+          "source_lines": [
+            13,
+            16
+          ],
+          "paragraphs": [
+            "How do synaptic weight and synaptic decay time influence signal transmission between two LIF neurons?"
+          ]
+        },
+        {
+          "heading": "3. Hypotheses",
+          "source_lines": [
+            17,
+            24
+          ],
+          "paragraphs": [
+            "- H1: A zero-weight connection produces no postsynaptic response.\n- H2: Positive synaptic weights produce postsynaptic depolarization.\n- H3: Sufficient excitatory stimulation can induce postsynaptic firing.\n- H4: Negative synaptic weights produce postsynaptic hyperpolarization in the selected current-based model.\n- H5: Closely spaced presynaptic spikes produce temporal summation."
+          ]
+        },
+        {
+          "heading": "8. Controls",
+          "source_lines": [
+            50,
+            53
+          ],
+          "paragraphs": [
+            "Zero-weight connection and zero external stimulation."
+          ]
+        },
+        {
+          "heading": "9. Limitations",
+          "source_lines": [
+            54,
+            57
+          ],
+          "paragraphs": [
+            "Simplified current-based synapse, fixed weights, no learning, no refractory period and no separately modelled axonal conduction delay."
+          ]
+        },
+        {
+          "heading": "10. Results",
+          "source_lines": [
+            58,
+            61
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "GEN-0003": {
+      "path": "experiments/GEN-0003/report.md",
+      "sha256": "48fc3d5bc1ec3e4e421698334a4a5fd030bbd51a3a099958bd367b66334d8318",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            22
+          ],
+          "paragraphs": [
+            "H1: Increasing inhibitory weight while maintaining constant excitatory input reduces target firing under the selected experimental conditions.",
+            "H2: Equal and opposite synaptic inputs with identical temporal dynamics cancel in the current-based model.",
+            "H3: Differences in synaptic decay constants can disrupt this cancellation.",
+            "H4: Multiple synaptic sources enable spatial summation."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            48,
+            51
+          ],
+          "paragraphs": [
+            "Excitation-only condition and equal-weight, equal-time-constant cancellation condition."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            52,
+            55
+          ],
+          "paragraphs": [
+            "Pending experimental execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            56,
+            61
+          ],
+          "paragraphs": [
+            "The experiment uses fixed current-based synapses and synchronized source neurons. It excludes conductance-based inhibition, refractory periods, feedback, learning and biological noise.",
+            "The cancellation condition does not establish network stability or homeostasis."
+          ]
+        }
+      ]
+    },
+    "GEN-0004": {
+      "path": "experiments/GEN-0004/report.md",
+      "sha256": "5315b57dbd3efc7c2a82780488c5310568f0d0d9837fae4c17c0b92c8eb5ec3d",
+      "sections": [
+        {
+          "heading": "2. Research question",
+          "source_lines": [
+            13,
+            16
+          ],
+          "paragraphs": [
+            "Under what synaptic weight conditions does a recurrent three-neuron LIF circuit exhibit persistent post-stimulation activity?"
+          ]
+        },
+        {
+          "heading": "3. Hypotheses",
+          "source_lines": [
+            17,
+            28
+          ],
+          "paragraphs": [
+            "H1: A feedforward circuit eventually becomes silent after external stimulation is removed.",
+            "H2: Recurrent connectivity with sufficiently strong excitatory synapses can sustain activity beyond the initial stimulation period.",
+            "H3: Weak recurrent connections fail to maintain neural firing.",
+            "H4: Increasing recurrent synaptic strength may produce excessive firing activity.",
+            "H5: Without initial stimulation, a deterministic network initialized at rest remains silent."
+          ]
+        },
+        {
+          "heading": "8. Controls",
+          "source_lines": [
+            61,
+            66
+          ],
+          "paragraphs": [
+            "Feedforward architecture with matching forward weights.",
+            "Recurrent architecture with zero external stimulation."
+          ]
+        },
+        {
+          "heading": "Experimental Results and Analysis",
+          "source_lines": [
+            75,
+            80
+          ],
+          "paragraphs": [
+            "Date: December 8, 2026  \nExecution status: Completed  \nAnalysis status: Summary reviewed; raw-data validation pending"
+          ]
+        },
+        {
+          "heading": "Principal results",
+          "source_lines": [
+            81,
+            94
+          ],
+          "paragraphs": [
+            "| Synaptic weight (nA) | Feedforward final rate (Hz) | Recurrent final rate (Hz) | Recurrent persistence |\n|---:|---:|---:|---|\n| 0.10 | 0 | 0 | False |\n| 0.20 | 0 | 0 | False |\n| 0.30 | 0 | 0 | False |\n| 0.40 | 0 | 0 | False |\n| 0.50 | 0 | 5000 | True |\n| 0.60 | 0 | 10000 | True |\n| 0.80 | 0 | 10000 | True |\n| 1.00 | 0 | 10000 | True |\n| 1.20 | 0 | 10000 | True |"
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "source_lines": [
+            104,
+            111
+          ],
+          "paragraphs": [
+            "Recurrent synaptic feedback enables continued neural activity following the removal of external stimulation under suitable connection strengths.",
+            "However, the persistent activity observed in this experiment is characterized by excessive firing rather than demonstrated physiological regulation.",
+            "The absence of refractory periods, inhibitory feedback and homeostatic mechanisms permits repeated excitatory stimulation to drive the neurons toward their computational firing-rate ceiling."
+          ]
+        },
+        {
+          "heading": "Hypothesis evaluation",
+          "source_lines": [
+            112,
+            115
+          ],
+          "paragraphs": [
+            "All five proposed hypotheses are supported by the supplied summary under the tested experimental conditions."
+          ]
+        },
+        {
+          "heading": "Identified limitations",
+          "source_lines": [
+            116,
+            126
+          ],
+          "paragraphs": [
+            "- Absence of refractory periods.\n- Exclusively excitatory recurrent architecture.\n- Absence of homeostatic regulation.\n- Fixed synaptic weights.\n- Potential numerical time-step dependence.\n- Coarse synaptic weight sampling.\n- Finite observation duration.\n- Raw voltage and current trajectories not independently verified."
+          ]
+        }
+      ]
+    },
+    "GEN-0005": {
+      "path": "experiments/GEN-0005/report.md",
+      "sha256": "a467f2a37c94748377e3a8f06d6d4cbf44d172f95c3f6e4ee0cdb68eedf407b6",
+      "sections": [
+        {
+          "heading": "1. Research question",
+          "source_lines": [
+            9,
+            12
+          ],
+          "paragraphs": [
+            "Can a single externally initialized firing event initiate persistent neural activity in a recurrent spiking neural network without subsequent external stimulation?"
+          ]
+        },
+        {
+          "heading": "3. Hypotheses",
+          "source_lines": [
+            20,
+            31
+          ],
+          "paragraphs": [
+            "H1: Without initial stimulation, the deterministic network remains at its resting state.",
+            "H2: A sufficiently strong single synaptic event can produce postsynaptic firing.",
+            "H3: Recurrent connectivity can sustain activity after a single initial spike under suitable parameters.",
+            "H4: Introducing an absolute refractory period reduces the maximum attainable firing rate.",
+            "H5: Feedforward controls fail to maintain activity throughout the final observation windows."
+          ]
+        },
+        {
+          "heading": "7. Controls",
+          "source_lines": [
+            58,
+            63
+          ],
+          "paragraphs": [
+            "- Feedforward architecture.\n- Recurrent architecture without an initial spike.\n- Original recurrent implementation without a refractory period."
+          ]
+        },
+        {
+          "heading": "10. Limitations",
+          "source_lines": [
+            80,
+            85
+          ],
+          "paragraphs": [
+            "The network contains only excitatory connections. Refractory constraints do not constitute homeostasis or learning.",
+            "The initial spark is explicitly imposed. The experiment does not demonstrate spontaneous generation of cognition, consciousness or biological life."
+          ]
+        },
+        {
+          "heading": "Experimental Results and Analysis",
+          "source_lines": [
+            88,
+            93
+          ],
+          "paragraphs": [
+            "Date: December 8, 2026  \nExecution status: Completed  \nAnalysis status: Terminal summary reviewed; raw-data validation pending"
+          ]
+        },
+        {
+          "heading": "Hypothesis evaluation",
+          "source_lines": [
+            118,
+            121
+          ],
+          "paragraphs": [
+            "All five proposed hypotheses are supported under the tested conditions."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            128,
+            138
+          ],
+          "paragraphs": [
+            "- Only three neurons are present.\n- The recurrent architecture is exclusively excitatory.\n- Synaptic weights remain fixed.\n- Refractory constraints do not establish adaptive homeostasis.\n- Numerical convergence has not yet been established.\n- Full raw trajectories have not been independently reviewed.\n- Persistence is demonstrated only within a finite two-second observation window.\n- No evidence of learning, cognition or consciousness has been established."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            139,
+            143
+          ],
+          "paragraphs": [
+            "The initial single-spark activation hypothesis is supported within the selected mathematical model and experimental conditions."
+          ]
+        }
+      ]
+    },
+    "GEN-0006": {
+      "path": "experiments/GEN-0006/report.md",
+      "sha256": "44bf1559382579e2d67e1bb559ae39e0f532d2d81a05adec5e4135c8d1d3b445",
+      "sections": [
+        {
+          "heading": "Method",
+          "source_lines": [
+            11,
+            22
+          ],
+          "paragraphs": [
+            "- Three recurrent LIF neurons.\n- Single initial spike.\n- Zero subsequent external current.\n- Refractory period: 5 ms.\n- Simulation duration: 3,000 ms.\n- Fine synaptic weight sweep.\n- Four numerical time-step resolutions.\n- Membrane voltage perturbations between −10 and +10 mV.\n- Extended firing-rate measurements."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            23,
+            30
+          ],
+          "paragraphs": [
+            "H1: The activation boundary approaches the analytical prediction as the time step decreases.",
+            "H2: Small perturbations may preserve persistent activity and its mean firing rate.",
+            "H3: The previously observed nonmonotonic firing behaviour may persist under finer parameter sampling."
+          ]
+        },
+        {
+          "heading": "Results — December 8, 2026",
+          "source_lines": [
+            33,
+            37
+          ],
+          "paragraphs": [
+            "Status: Executed and analysed  \nSimulations: 53"
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            47,
+            50
+          ],
+          "paragraphs": [
+            "The recurrent network demonstrates finite-duration persistence and firing-rate robustness under the tested conditions."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            51,
+            54
+          ],
+          "paragraphs": [
+            "Full numerical convergence, attractor stability, statistical criticality and the mechanism underlying nonmonotonic firing rates remain unverified."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            55,
+            58
+          ],
+          "paragraphs": [
+            "Recovery of mean firing rate does not establish full dynamical stability. Finite networks and activation thresholds alone do not demonstrate statistical criticality."
+          ]
+        }
+      ]
+    },
+    "GEN-0007": {
+      "path": "experiments/GEN-0007/report.md",
+      "sha256": "0bbf5a3f81eddade73e927dfd0fb801f88b88074fa45558212bfbd11738f750e",
+      "sections": [
+        {
+          "heading": "Hypothesis",
+          "source_lines": [
+            7,
+            10
+          ],
+          "paragraphs": [
+            "Negative feedback through adaptive thresholds reduces firing-rate error compared with fixed thresholds."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            11,
+            20
+          ],
+          "paragraphs": [
+            "Three recurrent LIF neurons with a 5 ms refractory period, single-spike initialization and zero subsequent external current.",
+            "Each neuron estimates its recent firing rate and adjusts its threshold toward a target rate of 100 Hz.",
+            "Synaptic weights are externally changed at 4 and 8 seconds to test adaptation.",
+            "Four adaptation rates are compared, including a zero-adaptation control."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            21,
+            24
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "GEN-0007B": {
+      "path": "experiments/GEN-0007B/report.md",
+      "sha256": "d3c30a067f1bba0995ada40db5c21bb9265d40dc3885fcf9d80537b3859a068c",
+      "sections": [
+        {
+          "heading": "Results",
+          "source_lines": [
+            7,
+            12
+          ],
+          "paragraphs": [
+            "All adaptive configurations maintained or recovered activity in the final experimental phase.",
+            "Fast adaptation achieved a mean absolute error of 4.89 Hz, compared with 24.89 Hz for the fixed-threshold control, representing an approximately 80.35% reduction."
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "source_lines": [
+            13,
+            16
+          ],
+          "paragraphs": [
+            "Intrinsic stimulation provides a potential mechanism for recovering activity following recurrent extinction. Adaptive thresholds regulate neural excitability in response to firing history."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            17,
+            24
+          ],
+          "paragraphs": [
+            "Phase-2 regulation remained imperfect. Controller saturation is a possible explanation requiring trajectory verification.",
+            "Recovery from complete extinction has not been directly verified.",
+            "Simulation duration differs from GEN-0007."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            25,
+            28
+          ],
+          "paragraphs": [
+            "Activity-dependent threshold regulation combined with intrinsic current improves firing-rate regulation under the tested conditions."
+          ]
+        }
+      ]
+    },
+    "GEN-0008": {
+      "path": "experiments/GEN-0008/report.md",
+      "sha256": "9660eb51ea8bb7a99b92b19939e95d82bb3709b61afd274e6f1766e1eea8daa6",
+      "sections": [
+        {
+          "heading": "Method",
+          "source_lines": [
+            7,
+            14
+          ],
+          "paragraphs": [
+            "Two LIF neurons connected by an initially weak excitatory synapse of 0.50 nA.",
+            "Conduct pre-training and post-training single-spike transmission tests separated by 30 controlled, isolated spike-pair updates.",
+            "Compare positive timing, negative timing, simultaneous firing, distant spike timing and fixed-weight controls."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            15,
+            21
+          ],
+          "paragraphs": [
+            "- Presynaptic-before-postsynaptic firing strengthens the connection.\n- Reversed spike order weakens the connection.\n- Closely spaced spike pairs produce larger modifications.\n- Training can enable previously unsuccessful signal transmission."
+          ]
+        },
+        {
+          "heading": "Experimental Results — December 9, 2026",
+          "source_lines": [
+            24,
+            35
+          ],
+          "paragraphs": [
+            "Status: Executed and analysed.",
+            "All eight experimental conditions matched the analytical predictions.",
+            "Positive spike-timing differences produced synaptic potentiation, while reversed spike ordering produced synaptic depression.",
+            "Training with positive timing differences of 5, 10 and 20 ms enabled previously unsuccessful single-spike transmission.",
+            "Stronger learned connections also reduced postsynaptic firing latency."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            36,
+            39
+          ],
+          "paragraphs": [
+            "The implemented STDP mechanism produces persistent experience-dependent changes in synaptic strength and subsequent neural behaviour."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            40,
+            44
+          ],
+          "paragraphs": [
+            "Training spike pairs were externally prescribed. Autonomous learning, associative recall and learning within continuously active recurrent networks remain untested.This experiment validates a local plasticity rule and its functional consequences rather than autonomous learning in a recurrent network."
+          ]
+        }
+      ]
+    },
+    "GEN-0009": {
+      "path": "experiments/GEN-0009/report.md",
+      "sha256": "6e06c9921f0e4db8c258886f78da8f99a41075969766a9c5741146b7d8f14dc8",
+      "sections": [
+        {
+          "heading": "Method",
+          "source_lines": [
+            7,
+            14
+          ],
+          "paragraphs": [
+            "Four LIF neurons represent two sensory cues and two associated responses.",
+            "All permitted synaptic weights initially equal 0.50 nA.",
+            "Trace-based STDP modifies connections during 30 training epochs. Recall is evaluated using isolated sensory cue stimulation without teaching signals or additional plasticity."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            15,
+            20
+          ],
+          "paragraphs": [
+            "- Fixed weights.\n- Delayed spike pairing.\n- Swapped training associations."
+          ]
+        },
+        {
+          "heading": "Hypothesis",
+          "source_lines": [
+            21,
+            24
+          ],
+          "paragraphs": [
+            "The network selectively retrieves associations according to its training history."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            25,
+            28
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            29,
+            32
+          ],
+          "paragraphs": [
+            "Training events are externally prescribed. The experiment tests elementary feedforward associative recall, not autonomous learning or recurrent pattern completion."
+          ]
+        },
+        {
+          "heading": "Results — December 9, 2026",
+          "source_lines": [
+            37,
+            46
+          ],
+          "paragraphs": [
+            "Status: Executed successfully.",
+            "Normal and swapped associative training increased recall accuracy from 50% to 100%. Individual cue recall improved from 0% to 100%.",
+            "Fixed-weight and delayed-training controls remained at 50% overall accuracy.",
+            "Successfully trained connections reached approximately 0.86392 nA, while unrelated connections remained approximately 0.50 nA."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            47,
+            50
+          ],
+          "paragraphs": [
+            "Trace-based STDP successfully encoded multiple selective associations into synaptic weights. Learned associations remained retrievable after resetting temporary spike traces and disabling plasticity."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            51,
+            58
+          ],
+          "paragraphs": [
+            "- Four-neuron feedforward architecture.\n- Externally prescribed training events.\n- Limited recall test set.\n- Memory interference, forgetting and generalization remain untested.\n- Autonomous recurrent learning remains unverified."
+          ]
+        }
+      ]
+    },
+    "GEN-0010": {
+      "path": "experiments/GEN-0010/report.md",
+      "sha256": "cf6a16dd6807ddf0939f1071aeb576b07ae53158f94538b16bc7bbe1c0d294ec",
+      "sections": [
+        {
+          "heading": "Method",
+          "source_lines": [
+            11,
+            18
+          ],
+          "paragraphs": [
+            "Train on two binary visual patterns using trace-based STDP over 27 epochs.",
+            "Disable learning and teaching signals during evaluation.",
+            "Decode responses using first-spike latency, with abstention when both responses are equally early or absent."
+          ]
+        },
+        {
+          "heading": "Hypothesis",
+          "source_lines": [
+            26,
+            29
+          ],
+          "paragraphs": [
+            "Learned receptive fields enable discrimination and limited generalization beyond the original training patterns."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            30,
+            33
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            34,
+            37
+          ],
+          "paragraphs": [
+            "Supervised training, binary sensory encoding, externally designed latency decoder, limited pattern complexity and feedforward architecture."
+          ]
+        },
+        {
+          "heading": "Experimental Results — December 9, 2026",
+          "source_lines": [
+            42,
+            51
+          ],
+          "paragraphs": [
+            "Status: Executed successfully.",
+            "Normal and swapped training achieved 100% accuracy across all 23 evaluation patterns, including 18 previously unseen single-pixel variations and three rejection tests.",
+            "Fixed-weight and delayed-training controls achieved 13.04% overall accuracy, correctly rejecting the three ambiguous or insufficient stimuli but failing all classification tests.",
+            "Learned receptive fields matched the spatial structure of the corresponding training patterns."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            52,
+            55
+          ],
+          "paragraphs": [
+            "Trace-based STDP enabled sensory discrimination and limited generalization through experience-dependent synaptic modification and first-spike latency decoding."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            56,
+            59
+          ],
+          "paragraphs": [
+            "The architecture remains feedforward, training is supervised, and generalization is restricted to a small binary-pattern dataset. Autonomous learning and integrated recurrent cognition remain untested."
+          ]
+        }
+      ]
+    },
+    "GEN-FRACTAL-0001": {
+      "path": "experiments/GEN-FRACTAL-0001/report.md",
+      "sha256": "d17630b696062eedc724e5d000492c840eecde6fcd25e6344bdae3a6cfca575c",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            12
+          ],
+          "paragraphs": [
+            "GENESIS has established primitive neural dynamics, adaptive behaviour, supported developmental learning, physiological survival and initial internal regulation.",
+            "This experiment investigates the computational consequences of brain geometry independently of environmental navigation."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            22
+          ],
+          "paragraphs": [
+            "H1: Recursive hierarchical connectivity supports useful temporal information retention.",
+            "H2: Nested organization provides advantages beyond single-scale modularity.",
+            "H3: Recurrent neural interactions support information retention beyond isolated LIF membrane dynamics.",
+            "H4: Brain topology influences activity propagation and perturbation response."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            44,
+            61
+          ],
+          "paragraphs": [
+            "Five matched initialization seeds.",
+            "Identical sensory currents and independent random training and testing sequences across architectures.",
+            "1000 training stimuli and 500 testing stimuli per configuration.",
+            "Stimulus duration: 20 ms.",
+            "Temporal decoding delays: 0, 20, 40, 80 and 160 ms.",
+            "Frozen recurrent connectivity.",
+            "External ridge-regression readouts measure information available in spike counts and membrane potentials.",
+            "Paired perturbation experiments measure sensitivity to a brief additional current pulse."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            70,
+            85
+          ],
+          "paragraphs": [
+            "Finite recursive geometry is not proof of a mathematical graph fractal dimension.",
+            "Physical coordinates do not directly affect conduction delays in this implementation.",
+            "Graph rewiring creates controlled but nonuniform samples from possible architectures.",
+            "The selected synaptic strengths, stimulus duration and decoder regularization are experimental parameters.",
+            "Only five initialization seeds are evaluated.",
+            "Recurrent synapses remain frozen.",
+            "Decodable neural information is not equivalent to episodic memory, understanding or consciousness."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            86,
+            89
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "GEN-FRACTAL-0002": {
+      "path": "experiments/GEN-FRACTAL-0002/report.md",
+      "sha256": "6f482af232119148d4696546516bc471d090ff8fc37684eb470a15f4d9ac6e0c",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            12
+          ],
+          "paragraphs": [
+            "GEN-FRACTAL-0001 established recurrent temporal information retention but failed to demonstrate fractal superiority.",
+            "Fractal seed 43 exhibited severe neural activity imbalance and poor delayed stimulus decoding."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            20
+          ],
+          "paragraphs": [
+            "H1: Excessive XOR-based structural symmetry contributes to poor temporal information retention.",
+            "H2: Hierarchy-preserving regional and distant rewiring improves neural diversity and memory.",
+            "H3: Structural variation reduces the occurrence of pathological neural configurations."
+          ]
+        },
+        {
+          "heading": "Structural Controls",
+          "source_lines": [
+            33,
+            42
+          ],
+          "paragraphs": [
+            "Preserve incoming and outgoing degrees, excitatory and inhibitory connectivity, presynaptic weight magnitudes and per-neuron hierarchical connection counts.",
+            "Preserve all local cluster connections.",
+            "Apply 64 or 512 accepted regional and distant edge swaps.",
+            "Measure XOR symmetry, retained original edges and weighted-matrix eigenvalues."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            53,
+            64
+          ],
+          "paragraphs": [
+            "Rewiring alters multiple graph properties, not symmetry exclusively.",
+            "Physical coordinates do not influence synaptic transmission delays.",
+            "Local connectivity motifs remain unchanged.",
+            "External linear decoding measures accessible temporal information, not subjective memory.",
+            "Recurrent synapses remain frozen."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            65,
+            68
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            72,
+            89
+          ],
+          "paragraphs": [
+            "All structural invariants and the original seed-43 neural trajectory regression passed.",
+            "200 neural evaluations were conducted across 50 distinct connectivity configurations.",
+            "Mean delayed decoding accuracy:",
+            "- Random: 55.78%.\n- Modular: 55.58%.\n- Exact fractal: 48.09%.\n- Mild fractal: 54.99%.\n- Strong fractal: 55.14%.",
+            "Both varied fractal architectures improved delayed decoding across all ten topology seeds.",
+            "Substantial neural silence failures decreased from 11 of 40 evaluations in the exact fractal condition to zero in both varied conditions."
+          ]
+        },
+        {
+          "heading": "Fresh Topology Results",
+          "source_lines": [
+            90,
+            95
+          ],
+          "paragraphs": [
+            "Strong fractal improved mean delayed decoding by 8.11 percentage points over exact fractal across all five fresh topology seeds.",
+            "However, strong fractal remained 0.54 percentage points below random and 0.13 percentage points below modular connectivity."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "source_lines": [
+            110,
+            117
+          ],
+          "paragraphs": [
+            "Hierarchical architectural repair: PASSED.",
+            "Fractal computational superiority: NOT ESTABLISHED.",
+            "Six of eight predefined engineering criteria passed."
+          ]
+        }
+      ]
+    },
+    "GEN-FRACTAL-0003": {
+      "path": "experiments/GEN-FRACTAL-0003/report.md",
+      "sha256": "a0658f4dc744cd73b1b2f0b9b2bba325acaf61546d58ac11bdf6cac116897f1a",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            10
+          ],
+          "paragraphs": [
+            "GEN-FRACTAL-0002 successfully repaired the activity imbalance of exact recursive connectivity but failed to establish superiority over random and modular architectures."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            11,
+            18
+          ],
+          "paragraphs": [
+            "H1: Multiple synaptic timescales improve temporal information retention.",
+            "H2: Hierarchical assignment of timescales provides advantages beyond randomly assigned timescales.",
+            "H3: Recursive spatial organization and temporal dynamics jointly influence computational capability."
+          ]
+        },
+        {
+          "heading": "Method",
+          "source_lines": [
+            19,
+            34
+          ],
+          "paragraphs": [
+            "64 LIF neurons and 512 recurrent synapses per configuration.",
+            "Five previously unused topology seeds and two independent sensory experiences per seed.",
+            "Nine experimental conditions and 90 neural evaluations.",
+            "Local, regional and distant synaptic time constants of 5, 10 and 20 ms.",
+            "Discrete integrated synaptic current is preserved independently for each synapse.",
+            "Temporal decoding delays range from 0 to 640 ms.",
+            "The primary memory metric remains mean decoding accuracy across 20, 40, 80 and 160 ms."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            35,
+            38
+          ],
+          "paragraphs": [
+            "Uniform random connectivity, uniform modular connectivity, uniform fractal connectivity, reversed hierarchical timescales, shuffled fractal timescales, mixed random timescales and uniformly slow synapses."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            45,
+            54
+          ],
+          "paragraphs": [
+            "Fixed recurrent connectivity, limited topology and sensory seeds, externally trained linear decoder, manually selected synaptic timescales and no physical conduction delays.",
+            "Integrated current normalization does not guarantee identical firing statistics.",
+            "The reversed hierarchy does not have an identical global timescale distribution.",
+            "Decodable temporal information does not establish episodic memory or consciousness."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            55,
+            58
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "INSTINCT-0001": {
+      "path": "experiments/INSTINCT-0001/report.md",
+      "sha256": "525440479638b4abb3266f217d19d1a5e37a263f836497a52328ce18b2e6470c",
+      "sections": [
+        {
+          "heading": "Motivation",
+          "source_lines": [
+            7,
+            14
+          ],
+          "paragraphs": [
+            "EDEN established supported developmental learning, independent adult survival and useful retention of acquired behavioural knowledge.",
+            "EDEN-0005C demonstrated that action-selection dynamics substantially influence the expression of learned knowledge.",
+            "INSTINCT investigates whether these dynamics can be regulated by internal physiological conditions."
+          ]
+        },
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            15,
+            22
+          ],
+          "paragraphs": [
+            "H1: Hunger-dependent increases in exploration improve survival under resource stress.",
+            "H2: Closed-loop physiological regulation provides benefits beyond externally varying temperature.",
+            "H3: The direction of regulatory coupling influences behavioural adaptation."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            67,
+            78
+          ],
+          "paragraphs": [
+            "The regulatory law is explicitly designed rather than learned or evolved.",
+            "Hunger is a computational physiological variable, not evidence of subjective experience.",
+            "The yoked control is not perfectly temperature-distribution matched because donor and recipient lifetimes may differ.",
+            "The regulatory state is not explicitly added to the learned value representation.",
+            "Resource stress consists of a single experimentally defined change in food energy."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            79,
+            82
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            89,
+            110
+          ],
+          "paragraphs": [
+            "All mathematical, physiological, regulatory and EDEN regression tests passed.",
+            "600 adult evaluation records were generated across 12 experimental groups.",
+            "Normal environment survival:",
+            "- Fixed: 76%.\n- Hunger-regulated: 88%.\n- Reverse-regulated: 80%.\n- Yoked: 88%.",
+            "Resource stress survival:",
+            "- Fixed: 74%.\n- Hunger-regulated: 76%.\n- Reverse-regulated: 80%.\n- Yoked: 66%.",
+            "Hunger-regulated ADAM achieved the longest mean lifetime among learned architectures in both environments."
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "source_lines": [
+            111,
+            118
+          ],
+          "paragraphs": [
+            "Persistent physiological regulation successfully influenced action-selection dynamics.",
+            "Under resource stress, hunger regulation improved resource acquisition and achieved a modest advantage over fixed temperature.",
+            "Closed-loop hunger regulation outperformed the yoked control under stress, providing preliminary evidence of useful physiological coupling."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            119,
+            128
+          ],
+          "paragraphs": [
+            "The primary stress-performance acceptance criteria were not met.",
+            "Differences in average temperature confound the interpretation of regulatory benefits.",
+            "Additional matched fixed-temperature controls would be required to distinguish temperature-level effects from closed-loop feedback effects.",
+            "The regulatory mechanism was designed rather than acquired through development or evolution."
+          ]
+        }
+      ]
+    },
+    "MEMORIA-0001": {
+      "path": "experiments/MEMORIA-0001/report.md",
+      "sha256": "0accc4e7b1ee5d27c104e3b288d70fd018d73b6170511d31cc752795980f0532",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            17,
+            26
+          ],
+          "paragraphs": [
+            "H1: Local activity-dependent Hebbian plasticity enables lasting associative recall.",
+            "H2: Learned associative connections provide experience-specific reconstruction beyond untrained and unrelated-memory controls.",
+            "H3: Different neural dynamical models exhibit different recall capacities and resistance to memory interference.",
+            "H4: Learned recurrent feedback can sustain reconstructed representations after cue-specific stimulation is removed."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            47,
+            58
+          ],
+          "paragraphs": [
+            "Untrained associative pathways.",
+            "Associative pathways trained on unrelated experiences.",
+            "Ideal Hopfield associative recall.",
+            "Independent sensory calibration validation.",
+            "Multiple integration steps for EQUINOX."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            75,
+            92
+          ],
+          "paragraphs": [
+            "The fast neural backbone remains frozen.",
+            "Associative pathways use signed effective weights and do not yet obey strict Dale-type constraints.",
+            "Learning is based on independently encoded sensory experiences and fixed local activity calibration.",
+            "Feedback operates on 100 ms activity windows rather than continuous synaptic transmission.",
+            "The dense associative condition increases the total connection budget.",
+            "The cue-free condition retains a nonspecific tonic current.",
+            "Familiarity scores are external measurements, not autonomous subjective recognition.",
+            "Associative recall does not establish episodic memory, dreaming or consciousness."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            103,
+            106
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            111,
+            118
+          ],
+          "paragraphs": [
+            "MEMORIA-0001 completed successfully.",
+            "14,060 recall trial records, 114 aggregate result groups and 90 paired comparison records were analyzed across five experimental seeds.",
+            "All aggregate accuracy, familiarity AUROC and paired comparison calculations were independently verified against the raw CSV records. No duplicate trial records were found."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            175,
+            188
+          ],
+          "paragraphs": [
+            "The associative memory mechanism uses an additional signed Hebbian feedback matrix.",
+            "Fast recurrent synapses remain frozen.",
+            "Sensory normalization is externally calibrated.",
+            "Learning uses independently encoded experiences and explicitly designated learning windows.",
+            "Simpler rate-based and linear oscillator controls have not yet been evaluated for associative recall.",
+            "The experiments do not establish episodic memory, autonomous consolidation, dreaming or consciousness."
+          ]
+        }
+      ]
+    },
+    "MEMORIA-0002": {
+      "path": "experiments/MEMORIA-0002/report.md",
+      "sha256": "041d57eed4e10a808c60e3006313ecf9b233efc315fd58e8640013d6d77cf7d8",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            13,
+            24
+          ],
+          "paragraphs": [
+            "H1: Intermediate connectivity can approach dense associative recall while substantially reducing associative connection requirements.",
+            "H2: Incremental Storkey-style plasticity reduces memory interference relative to conventional Hebbian learning.",
+            "H3: Correlated experiences are more difficult to distinguish than independent random experiences.",
+            "H4: Continuous sensory encoding preserves useful associative learning without resetting neural activity between experiences.",
+            "H5: Nonlinear oscillatory dynamics contribute measurable associative retrieval advantages beyond simple rate-based and linear neural controls."
+          ]
+        },
+        {
+          "heading": "Mechanistic Controls",
+          "source_lines": [
+            47,
+            58
+          ],
+          "paragraphs": [
+            "EQUINOX.",
+            "Uncoupled EQUINOX.",
+            "Coupled linear oscillators.",
+            "Uncoupled linear oscillators.",
+            "First-order rate neurons."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            91,
+            110
+          ],
+          "paragraphs": [
+            "The fast recurrent neural backbone remains frozen.",
+            "Continuous encoding preserves electrical activity between experiences, but associative feedback does not participate during the encoding stream.",
+            "Learning windows remain externally designated.",
+            "The Storkey rule is adapted to directed sparse connectivity, where standard symmetric Hopfield convergence guarantees do not necessarily apply.",
+            "The memory matrices use signed effective connections.",
+            "Sparse masks reduce permitted connections, but the present implementation still allocates dense arrays.",
+            "The noise probe affects measured local activity rather than intrinsic neural dynamics.",
+            "One partial cue per pattern and erasure level is used in each seed.",
+            "No claim of scientific novelty, autonomous consolidation or consciousness is established."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            117,
+            120
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            125,
+            134
+          ],
+          "paragraphs": [
+            "MEMORIA-0002 completed successfully.",
+            "132,960 trial records, 1,152 aggregate groups, 5,760 seed-level groups and 6,960 paired comparisons were generated.",
+            "All five individual seed files matched the complete evaluation dataset. No duplicate trial records were found. Aggregate recall, identity, familiarity AUROC and paired differences were independently recalculated and verified.",
+            "Execution time: 259.2047 seconds."
+          ]
+        },
+        {
+          "heading": "Mechanistic Controls",
+          "source_lines": [
+            161,
+            170
+          ],
+          "paragraphs": [
+            "Simple rate neurons achieved 97.5781% random-memory recall and 88.4896% correlated-memory recall at 24 experiences using dense Storkey learning.",
+            "Corresponding EQUINOX results were 96.6146% and 87.1615%.",
+            "Nonlinear oscillatory dynamics were therefore not necessary for strong associative recall under the tested conditions.",
+            "EQUINOX remains the temporal-processing candidate based on earlier COMPLEXUS results."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            179,
+            192
+          ],
+          "paragraphs": [
+            "Continuous encoding is not equivalent to autonomous continual learning.",
+            "Learning windows remain externally designated.",
+            "Associative feedback remains separate from the frozen fast neural backbone.",
+            "The sparse implementation still uses dense matrix allocation.",
+            "Correlated-cue ambiguity has not been quantified against an ideal observer.",
+            "The experiment does not establish semantic memory, episodic memory, dreaming, consciousness or scientific novelty."
+          ]
+        }
+      ]
+    },
+    "MEMORIA-0003": {
+      "path": "experiments/MEMORIA-0003/report.md",
+      "sha256": "01c42ffbc868f8e369db1206b61842f4e3aab75c9f7c44b3c3e3397ee29ed82f",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            17,
+            30
+          ],
+          "paragraphs": [
+            "H1: Associative field alignment provides a useful internal familiarity signal.",
+            "H2: Temporal stability can reduce unnecessary learning from transient sensory input.",
+            "H3: Combining novelty and stability can reduce redundant synaptic updates while preserving recall.",
+            "H4: Previously learned associative feedback influences subsequent sensory representations.",
+            "H5: Selective acquisition reduces interference and preserves earlier experiences.",
+            "H6: EQUINOX-S may offer advantages over RATE-S during continuous closed-loop experience acquisition."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            71,
+            84
+          ],
+          "paragraphs": [
+            "Stability-only learning.",
+            "Always-learning.",
+            "Phase-wise update-budget-matched yoked random learning.",
+            "Externally informed oracle.",
+            "Frozen associative weights.",
+            "Simple rate-neuron backbone."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            133,
+            150
+          ],
+          "paragraphs": [
+            "Observation intervals remain externally defined.",
+            "Novelty and stability thresholds are manually initialized.",
+            "The sensory encoding calibration remains external.",
+            "Fast recurrent weights remain frozen.",
+            "Associative weights are locally bounded, modifying the unbounded Storkey rule.",
+            "The oracle receives privileged experience identities and recurrence information.",
+            "The yoked condition matches the selective learner's update budget and eligible time indices, rather than independently detecting identical neural states.",
+            "The ability to identify novel experiences does not establish understanding, consciousness or human-like episodic memory."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            151,
+            154
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            159,
+            168
+          ],
+          "paragraphs": [
+            "MEMORIA-0003 completed successfully.",
+            "103,680 recall records, 68,364 stream observations, 288 aggregate groups, 1,440 seed-level groups and 300 paired comparisons were analyzed.",
+            "Raw recall and stream summaries, familiarity AUROC values, paired differences and all ten individual seed files were independently verified. No duplicate trial or stream records were detected.",
+            "Execution time: 237.2179 seconds."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            220,
+            231
+          ],
+          "paragraphs": [
+            "The learning gate, thresholds, calibration and observation intervals remain externally designed.",
+            "The favourable persistent environment provides a duration-based distinction between recurring and transient experiences.",
+            "The fast neural backbone remains frozen.",
+            "Recall probes use fresh electrical states and frozen associative weights.",
+            "The experiment demonstrates internally regulated associative learning under constrained conditions, not unrestricted autonomous cognition."
+          ]
+        }
+      ]
+    },
+    "MEMORIA-0003B": {
+      "path": "experiments/MEMORIA-0003B/report.md",
+      "sha256": "04501e321c0a9dda476597335ec6874a3e4883506fc6d3989f75194c0e592d8d",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            15,
+            26
+          ],
+          "paragraphs": [
+            "H1: Recurrence-dependent consolidation suppresses transient memory writes.",
+            "H2: Temporary memory capacity influences acquisition coverage and associative recall.",
+            "H3: Decaying recurrence evidence provides useful temporal regulation.",
+            "H4: Recurrence-dependent consolidation improves memory identity and reduces interference.",
+            "H5: Associative consolidation provides useful retrieval capabilities beyond bounded temporary template storage."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            65,
+            82
+          ],
+          "paragraphs": [
+            "Original selective learning.",
+            "Recurrence without decay.",
+            "Novelty-based acquisition at detected episode boundaries.",
+            "Phase-wise budget-matched random consolidation.",
+            "Externally informed oracle.",
+            "Frozen associative weights.",
+            "Simple rate-neuron backbone.",
+            "Direct cache-only template retrieval."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            137,
+            156
+          ],
+          "paragraphs": [
+            "Temporary traces are explicit bounded arrays rather than emergent neural assemblies.",
+            "Episode detection and representation matching remain manually designed.",
+            "Recurrence is not equivalent to behavioural importance.",
+            "Rare but significant experiences may be missed.",
+            "The final pending episode is not artificially flushed.",
+            "Associative retrieval uses fresh neural states and frozen learned weights.",
+            "The cache-only comparator receives exact visible sensory bits and does not implement neural dynamics.",
+            "Fast recurrent connections remain frozen.",
+            "No autonomous dreaming, semantic understanding, consciousness or scientific novelty has been established."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            157,
+            160
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "PREDICTION-0001": {
+      "path": "experiments/PREDICTION-0001/report.md",
+      "sha256": "6b777abf04cc19d25cce62acb8b2eb99d766be5fe79b1adecd6f16fae8de2522",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            22,
+            33
+          ],
+          "paragraphs": [
+            "H1: CHRONOS improves predictions involving delayed dependencies.",
+            "H2: EQUINOX improves predictions requiring nonlinear relationships.",
+            "H3: RATE-S associative retrieval improves predictions under corrupted sensory input.",
+            "H4: Combined neural representations provide complementary predictive information.",
+            "H5: Online prediction-error learning supports adaptation after an environmental rule change."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            54,
+            69
+          ],
+          "paragraphs": [
+            "Individual neural architectures.",
+            "All three two-component architecture combinations.",
+            "TRINITY without associative retrieval.",
+            "RATE without associative retrieval.",
+            "Explicit linear and nonlinear history controls.",
+            "Frozen prediction weights.",
+            "Adaptive prediction weights."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            118,
+            139
+          ],
+          "paragraphs": [
+            "TRINITY uses parallel feature fusion rather than reciprocal interconnection between neural populations.",
+            "The associative branch is a controlled Storkey-memory reimplementation, not a complete reproduction of MEMORIA-0003B.",
+            "Native neural observation durations are inherited from previous implementations and may differ from CHRONOS.",
+            "Prediction is evaluated through chronological replay of causal neural-state snapshots.",
+            "The predictor receives explicit outcome labels as learning feedback.",
+            "The prediction query times are defined by the experimental protocol.",
+            "The memory system is familiarized with the sensory vocabulary before prediction training.",
+            "The explicit-history controls receive privileged access to known sensory prototypes and context boundaries.",
+            "The combined architecture has a larger total neural and synaptic resource budget, despite its matched primary readout dimension.",
+            "No autonomous world model, consciousness, dreaming or scientific novelty has been established."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            140,
+            143
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        },
+        {
+          "heading": "Experimental Results",
+          "source_lines": [
+            148,
+            157
+          ],
+          "paragraphs": [
+            "PREDICTION-0001 completed successfully.",
+            "216,000 prediction records, 2,880 seed-level summary groups and 576 aggregate groups were generated.",
+            "Prediction correctness, record uniqueness, seed-level metrics and aggregate means and standard deviations were independently verified.",
+            "Execution time: 247.3966 seconds."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            212,
+            227
+          ],
+          "paragraphs": [
+            "Parallel feature fusion does not establish reciprocal neural cooperation.",
+            "RATE-S retrieval does not correct the sensory inputs entering CHRONOS and EQUINOX.",
+            "Prediction training uses externally supervised ridge regression.",
+            "Prediction intervals and outcome labels are externally defined.",
+            "The fast neural backbones remain frozen.",
+            "The sensory vocabulary contains only four familiar patterns.",
+            "The results establish constrained predictive processing, not autonomous general intelligence."
+          ]
+        }
+      ]
+    },
+    "PREDICTION-0002": {
+      "path": "experiments/PREDICTION-0002/report.md",
+      "sha256": "067df67b04a5e8e493777a7214d4d1b17bc8e26e3615170dd9d7cd8ccca42e84",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            17,
+            26
+          ],
+          "paragraphs": [
+            "H1: Serial associative reconstruction reduces sensory corruption before information enters the temporal and nonlinear populations.",
+            "H2: Confidence-gated reconstruction preserves unfamiliar sensory information better than unconditional reconstruction.",
+            "H3: Recursive least squares improves adaptation to changing predictive relationships.",
+            "H4: Persistent prediction errors can provide an internally computed signal for regulating predictive learning."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            47,
+            68
+          ],
+          "paragraphs": [
+            "Original parallel TRINITY.",
+            "CHRONOS and EQUINOX without associative features.",
+            "Unconditional associative sensory correction.",
+            "Confidence-gated associative correction.",
+            "Template-matching sensory correction.",
+            "Privileged clean-input oracle.",
+            "Frozen prediction weights.",
+            "Original and faster normalized online learning.",
+            "Ordinary recursive least squares.",
+            "Error-triggered recursive least squares."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            103,
+            122
+          ],
+          "paragraphs": [
+            "The confidence gate uses manually selected thresholds.",
+            "Associative memory is acquired during separate familiarization and remains frozen during prediction.",
+            "The neural populations are not yet reciprocally connected.",
+            "Native observation durations remain inherited from previous implementations.",
+            "RLS introduces additional matrix storage and quadratic computational costs.",
+            "Outcome labels remain externally supplied.",
+            "Template matching and the oracle serve as engineering controls.",
+            "Unfamiliarity tests do not establish general-purpose novelty detection.",
+            "No autonomous world model, semantic understanding or consciousness has been established."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            123,
+            126
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    },
+    "PREDICTION-0003": {
+      "path": "experiments/PREDICTION-0003/report.md",
+      "sha256": "cce274e1295aef0720a5703a118a363a7aaa5efc81f5ac23b3c4f7f0b2c4019e",
+      "sections": [
+        {
+          "heading": "Hypotheses",
+          "source_lines": [
+            15,
+            24
+          ],
+          "paragraphs": [
+            "H1: Repeated independent observations reduce sensory corruption.",
+            "H2: Persistent discrepancies after evidence accumulation provide a useful novelty signal.",
+            "H3: Associative reconstruction improves predictive representations beyond evidence accumulation alone.",
+            "H4: Error-triggered recursive least squares supports adaptation to changing continuous temporal relationships."
+          ]
+        },
+        {
+          "heading": "Controls",
+          "source_lines": [
+            41,
+            58
+          ],
+          "paragraphs": [
+            "Raw sensory input.",
+            "Single-observation gated reconstruction.",
+            "Majority accumulation without associative retrieval.",
+            "Contextual associative reconstruction.",
+            "Template-matching perception reference.",
+            "CHRONOS–EQUINOX readout without direct RATE features, but retaining upstream associative perception.",
+            "Privileged nonlinear history reference.",
+            "Frozen, normalized and error-triggered recursive prediction learning."
+          ]
+        },
+        {
+          "heading": "Limitations",
+          "source_lines": [
+            75,
+            94
+          ],
+          "paragraphs": [
+            "Evidence accumulation and observation boundaries are explicitly engineered.",
+            "Repeated observations assume the underlying sensory object remains unchanged.",
+            "Persistent sensory corruption cannot necessarily be distinguished from persistent novelty.",
+            "The associative vocabulary remains fixed during prediction.",
+            "The three neural populations are not yet reciprocally connected.",
+            "Theoretical expected optimal prediction accuracy is 85%, although empirical finite-sample accuracy can differ.",
+            "The experiment uses explicit outcome labels and engineered predictive readouts.",
+            "The full architecture has a larger resource budget than individual neural components.",
+            "Template matching remains a specialized perception control, not a universal architecture acceptance requirement."
+          ]
+        },
+        {
+          "heading": "Results",
+          "source_lines": [
+            95,
+            98
+          ],
+          "paragraphs": [
+            "Pending execution."
+          ]
+        }
+      ]
+    }
+  }
+}

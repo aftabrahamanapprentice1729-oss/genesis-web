@@ -1,0 +1,807 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "id": "lif-single-spike",
+      "experiment": "GEN-0001",
+      "architecture": "LIF",
+      "kind": "time_series",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/GEN-0001/results/current_0.20.csv",
+        "sha256": "f6bd28fc5c6d23b97e4512ed047bb3204f7ec19073690121b48b6aea189ba4ab"
+      },
+      "limitations": "Simulation output. Binary spike flag is an event marker.",
+      "units": {
+        "time_ms": "ms",
+        "voltage_mV": "mV",
+        "spike": "binary",
+        "sample_interval": "0.1 ms"
+      },
+      "time_resolution": "0.1 ms",
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/lif-single-spike.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "spark-boundary",
+      "experiment": "GEN-0006",
+      "architecture": "Recurrent LIF",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/GEN-0006/results/summary.csv",
+        "sha256": "67f98201fc2706da1aba5d908dffd3e38e4b0cae40b700f1855dd5e6cf2d283c"
+      },
+      "limitations": "Run-level stability screen. Persistence depends on configuration.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/spark-boundary.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nexus-connectivity",
+      "experiment": "COMPLEXUS-0001",
+      "architecture": "NEXUS",
+      "kind": "connectivity",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COMPLEXUS-0001/results/NEXUS_72.npz",
+        "sha256": "870e2bd817023f84e8f158b65ecda473b50e0c1de550dc6463d4b12355c2f364"
+      },
+      "limitations": "Seed 72. Edge weights and positions are recorded matrices. Geometry alone does not establish advantage.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COMPLEXUS-0001/config.json",
+        "sha256": "b5fa8fab42f101bf82372e20ac35c8154cb51b256d0360b618042358152ad9a2"
+      },
+      "selected_keys": [
+        "weights",
+        "positions"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/nexus-connectivity.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "fracta-connectivity",
+      "experiment": "COMPLEXUS-0001",
+      "architecture": "FRACTA",
+      "kind": "connectivity",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COMPLEXUS-0001/results/FRACTA_72.npz",
+        "sha256": "43d3318f83550af2e9832946ccc7c7e971c6c6431f463538e4f556adab2ce87a"
+      },
+      "limitations": "Seed 72. Edge weights and positions are recorded matrices. Geometry alone does not establish advantage.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COMPLEXUS-0001/config.json",
+        "sha256": "b5fa8fab42f101bf82372e20ac35c8154cb51b256d0360b618042358152ad9a2"
+      },
+      "selected_keys": [
+        "weights",
+        "positions"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/fracta-connectivity.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "equinox-quiet",
+      "experiment": "COMPLEXUS-0002",
+      "architecture": "EQUINOX",
+      "kind": "time_series",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COMPLEXUS-0002/results/quiet_PHASE_mean.npz",
+        "sha256": "ae0ffd48aaf0050978ca1f1a5f695246f49bce0f274fcec3328db51b503fef96"
+      },
+      "limitations": "Four conditions and 64 recorded normalized complex oscillator coordinates. A silent interval probe.",
+      "units": {
+        "times_ms": "ms",
+        "trace": "complex state",
+        "sample_interval": "See explicit times_ms array"
+      },
+      "time_resolution": "See explicit times_ms array",
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COMPLEXUS-0002/config.json",
+        "sha256": "27bd4001c87ee5bf61146cacfea5c59a0b0adf3a1973c414aa20d74d2fb5a5ea"
+      },
+      "selected_keys": [
+        "trace",
+        "times_ms"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/equinox-quiet.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "equinox-s63-memory",
+      "experiment": "MEMORIA-0003B",
+      "architecture": "EQUINOX-S63",
+      "kind": "connectivity",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/MEMORIA-0003B/results/EQUINOX-S63_random_persistent.npz",
+        "sha256": "dca048dbffe2949e99740b9ae61ae931a8b6fe5e63dcbb223db7b053291b52db"
+      },
+      "limitations": "Recorded fast weights, recurrence weights and codeword cache. No continuous recurrence or activation waveform.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/MEMORIA-0003B/config.json",
+        "sha256": "7e8e124ea768a2729134ce41dd702545b1972f4e7eb0682a8feee341008b16d2"
+      },
+      "selected_keys": [
+        "fast_weights",
+        "mask",
+        "recurrence32_phase0",
+        "recurrence32_cache_phase0"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/equinox-s63-memory.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "rate-s63-memory",
+      "experiment": "MEMORIA-0003B",
+      "architecture": "RATE-S63",
+      "kind": "connectivity",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/MEMORIA-0003B/results/RATE-S63_random_persistent.npz",
+        "sha256": "d6cbc20935720dcd5ba9bc19ac52869a6252a04d918e5ddac9b5c9be2af1ef27"
+      },
+      "limitations": "Recorded fast weights, recurrence weights and codeword cache. No continuous recurrence or activation waveform.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/MEMORIA-0003B/config.json",
+        "sha256": "7e8e124ea768a2729134ce41dd702545b1972f4e7eb0682a8feee341008b16d2"
+      },
+      "selected_keys": [
+        "fast_weights",
+        "mask",
+        "recurrence32_phase0",
+        "recurrence32_cache_phase0"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/rate-s63-memory.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "rate-reconstruction",
+      "experiment": "MEMORIA-0002",
+      "architecture": "RATE-S63 / EQUINOX and controls",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/MEMORIA-0002/results/summary.csv",
+        "sha256": "03b8b847ef0592abb73763f0b327e3601549ad4e4ef57ee00db90feac601e76f"
+      },
+      "limitations": "Archived associative reconstruction accuracy by connectivity, rule, load and cue erasure. Scores are aggregate measurements.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/MEMORIA-0002/config.json",
+        "sha256": "5f3ec26dd3ddaf2fe98a12070b66edb55a00df0f6f387796f72fe4b35ededd62"
+      },
+      "file": "data/rate-reconstruction.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "serial-perception",
+      "experiment": "PREDICTION-0002",
+      "architecture": "TRINITY serial and parallel",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/PREDICTION-0002/results/perception_summary.csv",
+        "sha256": "1a57927923a831cdf936144c0fbeebe06ad6b2ee05197f6a91673c386e23e202"
+      },
+      "limitations": "Input, encoded, retrieved and forwarded accuracy are separate recorded stages.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/PREDICTION-0002/config.json",
+        "sha256": "9037bbeb26ead28aa59ecc1d6a08c9921d447554396b76fce33d61df7eaf0139"
+      },
+      "file": "data/serial-perception.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "adam-training",
+      "experiment": "ADAM-0001",
+      "architecture": "ADAM",
+      "kind": "native_series",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/ADAM-0001/results/full_adam_history.npz",
+        "sha256": "10b5420d6c824d9eba540be09542643143ff3c10aec66e6c1e50c3adc8064ae2"
+      },
+      "limitations": "One value per training epoch with firing-rate and threshold histories.",
+      "units": {
+        "training_rates": "Hz",
+        "threshold_history": "mV",
+        "sample_interval": "1 training epoch"
+      },
+      "time_resolution": "1 training epoch",
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "selected_keys": [
+        "training_rates",
+        "threshold_history"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/adam-training.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "chronos-probes",
+      "experiment": "CHIMERA-0002",
+      "architecture": "CHRONOS and matched variants",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/CHIMERA-0002/results/summary.csv",
+        "sha256": "20b60ff50a3fe99b1079ce5fe57282fb83905812e60326ae0e430ad9d141480f"
+      },
+      "limitations": "Temporal decoding/readout results. Rows are summaries, with no time-domain signal implied.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/CHIMERA-0002/config.json",
+        "sha256": "cf471a794b146786205db9a57424df3533e5946909031f014e7d0ec2bfaf773d"
+      },
+      "file": "data/chronos-probes.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "trinity-s-probes",
+      "experiment": "PREDICTION-0003B",
+      "architecture": "TRINITY-S",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/PREDICTION-0003B/results/standard/20261210-214925/probe_summary.csv",
+        "sha256": "fc9ac570379cea9fae651d1b2b2865367dc3a3024e56f780a569f5b6c69399e1"
+      },
+      "limitations": "SYNAPSE temporal and contextual readout summaries.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/PREDICTION-0003B/results/standard/20261210-214925/config.json",
+        "sha256": "aaeb65cd6fb6de3c32fd7b67726ec6d15bbd329918b6c6a22ebdcfb8a7129906"
+      },
+      "file": "data/trinity-s-probes.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "adam-neural-snapshot",
+      "experiment": "EDEN-0006B",
+      "architecture": "ADAM",
+      "kind": "state_snapshot",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/EDEN-0006B/visualization/seed_46/world_47000/juvenile/numerical_snapshot.npz",
+        "sha256": "2a9107d3434118597fde611d75953fd6fdd2875a9c96ec8d3c67ffe232e53a11"
+      },
+      "limitations": "One developmental snapshot. S is the instantaneous binary spike state in the archived recurrent network.",
+      "units": {
+        "ADAM.core.V": "mV",
+        "ADAM.core.time": "ms",
+        "ADAM.core.S": "binary"
+      },
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "selected_keys": [
+        "ADAM.core.V",
+        "ADAM.core.S",
+        "ADAM.core.time"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/adam-neural-snapshot.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "chronos-state",
+      "experiment": "EDEN-0006B",
+      "architecture": "TRINITY / CHRONOS",
+      "kind": "state_snapshot",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/EDEN-0006B/visualization/seed_46/world_47000/juvenile/numerical_snapshot.npz",
+        "sha256": "2a9107d3434118597fde611d75953fd6fdd2875a9c96ec8d3c67ffe232e53a11"
+      },
+      "limitations": "Single static snapshot of the two-dimensional rotating coordinate state.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "selected_keys": [
+        "TRINITY.CHRONOS.x"
+      ],
+      "sampling": "Full selected arrays; explicit real and imaginary pairs for complex values.",
+      "file": "data/chronos-state.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "aeon-s-serial",
+      "experiment": "CHIMERA-0003",
+      "architecture": "AEON-S / comparators",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/CHIMERA-0003/results/20261212-003157-780021/metrics.csv",
+        "sha256": "09827181fb6d75ccf0a5825b3035def967b82b064cfc079a0b1623561c7f01aa"
+      },
+      "limitations": "Preserve historical arm names. Metrics are not native waveforms.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "sampling": "Every 2th original CSV row, starting at row 0",
+      "original_rows": 820,
+      "file": "data/aeon-s-serial.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "aeon-s2-probes",
+      "experiment": "CHIMERA-0003B",
+      "architecture": "AEON-S2 variants and controls",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/CHIMERA-0003B/results/20261212-120258-180273/cognition.csv",
+        "sha256": "4970c8a042a7c1f786d090233ec61ed811107dc1a0d476f34587db42eb66f164"
+      },
+      "limitations": "Stage-specific readout accuracy; no stage waveform inferred.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/aeon-s2-probes.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "logos-aeon",
+      "experiment": "COGNITION-0001",
+      "architecture": "AEON",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0001/logos-results/20261216-225124-373395/AEON.json",
+        "sha256": "644fa465bc9f8d3cf5707c2b23ae6df464e32081510554ab7bd4e9811183d51d"
+      },
+      "limitations": "Model rolls and decoded observations are distinguished within the historical payload.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": "70b7ec4b3e0ef8e5f34da8c86e2b8bb9dbb71425006f4fa02e8c4aa34c56e2f2",
+      "configuration_source": null,
+      "file": "data/logos-aeon.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "logos-trinity",
+      "experiment": "COGNITION-0001",
+      "architecture": "TRINITY",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0001/logos-results/20261216-225124-373395/TRINITY.json",
+        "sha256": "f87651d3aba84de5933185fb0996b1bd5d9531414e22351ce705dcd075630c6e"
+      },
+      "limitations": "Model rolls and decoded observations are distinguished within the historical payload.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": "6ea72e03f1ed9d85b402134854b488f74d5cd2f3dfcd6797cba60736e038c3da",
+      "configuration_source": null,
+      "file": "data/logos-trinity.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "logos-aeon-s2-k1",
+      "experiment": "COGNITION-0001",
+      "architecture": "AEON-S2-K1",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0001/logos-results/20261216-225124-373395/AEON-S2-K1.json",
+        "sha256": "ff0beee82b3ca8308536ee1b4946a3cb84e210c10dcc4c96b6995d33402c1c95"
+      },
+      "limitations": "Model rolls and decoded observations are distinguished within the historical payload.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": "0a41d7cb7f7e502322477aa64d3d7ce2d3b900c5ae4067747532f8ed1a1b3d97",
+      "configuration_source": null,
+      "file": "data/logos-aeon-s2-k1.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "thought",
+      "experiment": "COGNITION-0002",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0002/results/20261217-004836-151199/demos/82101-switch-00-1-h2.json",
+        "sha256": "ac5434350574c9f51f9912ec4935a81d5fe35454a04dcbd638c1b013ba620c66"
+      },
+      "limitations": "Prediction, goal scoring and observed outcome are separate.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0002/config.json",
+        "sha256": "8a4139c7f93468c3c9679179f4e5f49c59b3bdf650890ef7e325e44263a5353d"
+      },
+      "file": "data/thought.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sophia",
+      "experiment": "COGNITION-0003",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0003/results/20261217-015723-704890/demos/82101-switch-00-0-h4.json",
+        "sha256": "f120f994f554ccd3b91504a6d9e456d13ba27358e97f78470ca705b33ae97c9a"
+      },
+      "limitations": "Corrective execution has access to actual observations.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0003/config.json",
+        "sha256": "5b1228b98767c4788511318c3e0971f58e7c2518b8bcae5adebfbc3379169976"
+      },
+      "file": "data/sophia.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "noesis",
+      "experiment": "COGNITION-0004",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0004/results/20261217-025841-378845/demos/planning-94201-test-unseen-4-0-0-clean.json",
+        "sha256": "7c90be7a8d563f590b829eb2aee3e8c6a1cdcf5f00eae37ee18f8d6b2fa394df"
+      },
+      "limitations": "Learned world-model state and actual executed outcome.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0004/config.json",
+        "sha256": "e3392248a3ded81d3bed914d8cfc275c104c557411b4a3d93d7ec98f137e0c0f"
+      },
+      "file": "data/noesis.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mnem-clean",
+      "experiment": "COGNITION-0005",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0005/results/20261217-133712-041326/demos/clean-94208-test-unseen-4-0-0.json",
+        "sha256": "af8436731120ae10899bcf2df428dc852c142b9fd8c3489a19097da387abf77a"
+      },
+      "limitations": "Frame-aware cue storage measured in a selected case.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0005/config.json",
+        "sha256": "45c2f3cda05efffacf3aa61869e4a11990e76b1ce3dd131c845c9763c68ac4a6"
+      },
+      "file": "data/mnem-clean.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mnem-missing",
+      "experiment": "COGNITION-0005",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0005/results/20261217-133712-041326/demos/missing-94208-test-unseen-4-0-0.json",
+        "sha256": "e53bfb4f84a26fa834510ff8fd8e6ae674ce7c5df33a88f4564b712dc688726b"
+      },
+      "limitations": "Missing evidence illustrates an ambiguous input.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0005/config.json",
+        "sha256": "45c2f3cda05efffacf3aa61869e4a11990e76b1ce3dd131c845c9763c68ac4a6"
+      },
+      "file": "data/mnem-missing.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mnem-binding",
+      "experiment": "COGNITION-0005",
+      "architecture": "Recorded candidate arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0005/results/20261217-133712-041326/demos/binding-distractor-95201-0.json",
+        "sha256": "de84664b3077d588ee67bc5b99b419de9e49e0099a44b23c7f3a8a7e9a2c8f55"
+      },
+      "limitations": "Experimental content-keyed memory is distinct from flagship persistent cue storage.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0005/config.json",
+        "sha256": "45c2f3cda05efffacf3aa61869e4a11990e76b1ce3dd131c845c9763c68ac4a6"
+      },
+      "file": "data/mnem-binding.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "oneiros",
+      "experiment": "DREAM-0004B",
+      "architecture": "AEON / TRINITY",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/DREAM-0004B/results/20261211-225042-220038/summary.csv",
+        "sha256": "644bf61627d261d9d1cc6a5f94c720cde96ed9360f0b703ee9e22478cdbac7cb"
+      },
+      "limitations": "Simulated states and real execution outcomes have separate metrics. Compare matched replay arms.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/oneiros.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "dream-episodes",
+      "experiment": "DREAM-0004",
+      "architecture": "AEON / TRINITY",
+      "kind": "episodes",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/DREAM-0004/results/20261211-212238-650186/episodes.csv",
+        "sha256": "921953ecd2d1013df96540ca1ec88f51e17782ce14cc52c76b348abc8cce04cf"
+      },
+      "limitations": "Selected reporting rows, no direct physiology inferred.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "sampling": "Every 15th original CSV row, starting at row 0",
+      "original_rows": 2400,
+      "file": "data/dream-episodes.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "noesis-offline",
+      "experiment": "COGNITION-0004",
+      "architecture": "Learned model",
+      "kind": "episodes",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0004/results/20261217-025841-378845/offline_experience.json",
+        "sha256": "e0479d8681fffad51f0bc18682bb82d0502c87d8c45517df63391da8509d3826"
+      },
+      "limitations": "Generated transitions are simulated experience. The file includes experimental arms.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0004/results/20261217-025841-378845/config.json",
+        "sha256": "e3392248a3ded81d3bed914d8cfc275c104c557411b4a3d93d7ec98f137e0c0f"
+      },
+      "file": "data/noesis-offline.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-memory",
+      "experiment": "COGNITION-0006",
+      "architecture": "Recorded benchmark arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/telemetry.json",
+        "sha256": "53fbc650d18fbf357535bc5d7a8b1945646cc771e65fbef5ec6e84f9e3de61fb"
+      },
+      "limitations": "Selected saved cases. Workbench native observations are separate from learned model plans and true execution.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/config.json",
+        "sha256": "23ebdb74240ad983a3e6cd22f5ed5ef8f24625fc998e93f04c9a402417a8f9d1"
+      },
+      "json_field": "memory",
+      "file": "data/synthesis-memory.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-perception",
+      "experiment": "COGNITION-0006",
+      "architecture": "Recorded benchmark arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/telemetry.json",
+        "sha256": "53fbc650d18fbf357535bc5d7a8b1945646cc771e65fbef5ec6e84f9e3de61fb"
+      },
+      "limitations": "Selected saved cases. Workbench native observations are separate from learned model plans and true execution.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/config.json",
+        "sha256": "23ebdb74240ad983a3e6cd22f5ed5ef8f24625fc998e93f04c9a402417a8f9d1"
+      },
+      "json_field": "perception",
+      "file": "data/synthesis-perception.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-dream",
+      "experiment": "COGNITION-0006",
+      "architecture": "Recorded benchmark arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/telemetry.json",
+        "sha256": "53fbc650d18fbf357535bc5d7a8b1945646cc771e65fbef5ec6e84f9e3de61fb"
+      },
+      "limitations": "Selected saved cases. Workbench native observations are separate from learned model plans and true execution.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/config.json",
+        "sha256": "23ebdb74240ad983a3e6cd22f5ed5ef8f24625fc998e93f04c9a402417a8f9d1"
+      },
+      "json_field": "dream",
+      "file": "data/synthesis-dream.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-initiative",
+      "experiment": "COGNITION-0006",
+      "architecture": "Recorded benchmark arms",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/telemetry.json",
+        "sha256": "53fbc650d18fbf357535bc5d7a8b1945646cc771e65fbef5ec6e84f9e3de61fb"
+      },
+      "limitations": "Selected saved cases. Workbench native observations are separate from learned model plans and true execution.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/config.json",
+        "sha256": "23ebdb74240ad983a3e6cd22f5ed5ef8f24625fc998e93f04c9a402417a8f9d1"
+      },
+      "json_field": "initiative",
+      "file": "data/synthesis-initiative.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-workbench",
+      "experiment": "COGNITION-0006",
+      "architecture": "AEON",
+      "kind": "playback",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/telemetry.json",
+        "sha256": "53fbc650d18fbf357535bc5d7a8b1945646cc771e65fbef5ec6e84f9e3de61fb"
+      },
+      "limitations": "Selected saved cases. Workbench native observations are separate from learned model plans and true execution.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/COGNITION-0006/results/20261217-141356-197218/config.json",
+        "sha256": "23ebdb74240ad983a3e6cd22f5ed5ef8f24625fc998e93f04c9a402417a8f9d1"
+      },
+      "json_field": "workbench",
+      "file": "data/synthesis-workbench.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthesis-secondary-ablation",
+      "experiment": "COGNITION-0006",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/COGNITION-0006/results/secondary-v2/refit_ablations_summary.csv",
+        "sha256": "dfc9f16dc4c9daee0bad218f6dc78a6a26818110d614707ec6929b6638e7e5bb"
+      },
+      "limitations": "Secondary characterization with downstream readout refit. Separate from frozen scorecard.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/synthesis-secondary-ablation.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sideways-development",
+      "experiment": "EDEN-0006B",
+      "architecture": "AEON and embodied controls",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/EDEN-0006B/results/pilot/20261210-230928/lifetimes.csv",
+        "sha256": "ac89580c5724a21e0790f5fcf61d16114a6013cafef0cb14695bea0500c2dcff"
+      },
+      "limitations": "Lifetime outcomes. Survival is supplementary.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": {
+        "path": "experiments/EDEN-0006B/results/pilot/20261210-230928/config.json",
+        "sha256": "264f884dbefb3d8b36a09b0ddcb4a0b48f485d553a97e0007fd62189f78c3605"
+      },
+      "file": "data/sideways-development.json"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sideways-life",
+      "experiment": "CHIMERA-0003B",
+      "architecture": "AEON-S2 and embodied controls",
+      "kind": "aggregate",
+      "mode": "recorded",
+      "source": {
+        "path": "experiments/CHIMERA-0003B/results/20261212-115827-227248/life.csv",
+        "sha256": "e2dbb1557fe3ad41119fcd62108d8b330ccea31ff7b61e790cba7405c811c58c"
+      },
+      "limitations": "Archived developmental results, not an intelligence measure.",
+      "units": null,
+      "time_resolution": null,
+      "checkpoint_identity": null,
+      "configuration_source": null,
+      "file": "data/sideways-life.json"
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/AEON.svg",
+      "source": {
+        "path": "AEON.svg",
+        "sha256": "76776a57e9e9507ad31e6dcc1dcce7f31d719f359c375b3f0ef4da90be8733fa"
+      },
+      "use": "Existing architecture diagram, attribution and redistribution subject to owner approval."
+    },
+    {
+      "file": "assets/TRINITY.svg",
+      "source": {
+        "path": "TRINITY.svg",
+        "sha256": "fa86599e02fa0f61d3f83419aac71c81c85f4b73e6f4dea83b62e82fabcd14bb"
+      },
+      "use": "Existing architecture diagram, attribution and redistribution subject to owner approval."
+    }
+  ]
+}

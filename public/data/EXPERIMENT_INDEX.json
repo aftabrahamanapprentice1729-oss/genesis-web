@@ -1,0 +1,1469 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "ADAM-0001",
+      "title": "ADAM-0001 — Genesis of ADAM",
+      "category": "Neural learning",
+      "architecture": "ADAM and controls",
+      "research_question": "Can integrated spiking processing and local reward learn discriminative responses?",
+      "status": "failed",
+      "finding": "Failed reliable discrimination. Rate estimator reset every 100 ms despite 200 ms time constant.",
+      "evidence": [
+        "experiments/ADAM-0001/results/summary.csv"
+      ],
+      "data_files_found": 19,
+      "implementation": [
+        "experiments/ADAM-0001/experiment.py"
+      ],
+      "report": "experiments/ADAM-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "ADAM-0001B",
+      "title": "Experimental results",
+      "category": "Neural learning",
+      "architecture": "ADAM and controls",
+      "research_question": "Can integrated spiking processing and local reward learn discriminative responses?",
+      "status": "partial",
+      "finding": "Regulation improved, recognition remained poor.",
+      "evidence": [
+        "experiments/ADAM-0001B/results/summary.csv"
+      ],
+      "data_files_found": 13,
+      "implementation": [
+        "experiments/ADAM-0001B/experiment.py"
+      ],
+      "report": "experiments/ADAM-0001B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "ADAM-0002",
+      "title": "ADAM-0001B — Homeostatic Correction",
+      "category": "Neural learning",
+      "architecture": "ADAM and controls",
+      "research_question": "Can integrated spiking processing and local reward learn discriminative responses?",
+      "status": "completed",
+      "finding": "Similar rate codes and aligned output weights motivated temporal readouts. Similarity is not classification accuracy.",
+      "evidence": [
+        "experiments/ADAM-0002/results/summary.csv"
+      ],
+      "data_files_found": 6,
+      "implementation": [
+        "experiments/ADAM-0002/experiment.py"
+      ],
+      "report": "experiments/ADAM-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "ADAM-0003",
+      "title": "ADAM-0003 — Reward-Dependent Decision Learning",
+      "category": "Neural learning",
+      "architecture": "ADAM and controls",
+      "research_question": "Can integrated spiking processing and local reward learn discriminative responses?",
+      "status": "completed",
+      "finding": "Reward-dependent readout learns a small contextual task. Single seed and cached states.",
+      "evidence": [
+        "experiments/ADAM-0003/results/summary.csv"
+      ],
+      "data_files_found": 6,
+      "implementation": [
+        "experiments/ADAM-0003/experiment.py"
+      ],
+      "report": "experiments/ADAM-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "ADAM-0004",
+      "title": "ADAM-0004 — Reward-Modulated Synaptic Plasticity",
+      "category": "Neural learning",
+      "architecture": "ADAM and controls",
+      "research_question": "Can integrated spiking processing and local reward learn discriminative responses?",
+      "status": "completed",
+      "finding": "Successful constrained action learning. Frozen core, simplified eligibility and externally assigned abstention. SD is population SD.",
+      "evidence": [
+        "experiments/ADAM-0004/results/summary.csv"
+      ],
+      "data_files_found": 28,
+      "implementation": [
+        "experiments/ADAM-0004/experiment.py"
+      ],
+      "report": "experiments/ADAM-0004/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "CHIMERA-0002",
+      "title": "CHIMERA-0002 — Architecture Selection",
+      "category": "Integration",
+      "architecture": "CHRONOS / TRINITY / AEON variants and controls",
+      "research_question": "Does combining or routing architectures change task performance?",
+      "status": "completed",
+      "finding": "RATE and rotating controls show nonlinear oscillators are not necessary for every memory task. Native window durations and feature budgets require care.",
+      "evidence": [
+        "experiments/CHIMERA-0002/results/decision.json",
+        "experiments/CHIMERA-0002/results/summary.csv"
+      ],
+      "data_files_found": 11,
+      "implementation": [
+        "experiments/CHIMERA-0002/experiment.py"
+      ],
+      "report": "experiments/CHIMERA-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "CHIMERA-0003",
+      "title": "CHIMERA-0003",
+      "category": "Integration",
+      "architecture": "CHRONOS / TRINITY / AEON variants and controls",
+      "research_question": "Does combining or routing architectures change task performance?",
+      "status": "completed",
+      "finding": "Initial serial candidate had frozen regression. Metrics pool suites with differing populations, so use metrics.csv suite and model columns for comparisons. results/20261212-003157-780021/.",
+      "evidence": [
+        "experiments/CHIMERA-0003/results/20261212-003157-780021/decision.json",
+        "experiments/CHIMERA-0003/results/20261212-003157-780021/metrics.csv"
+      ],
+      "data_files_found": 3,
+      "implementation": [
+        "experiments/CHIMERA-0003/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "CHIMERA-0003B",
+      "title": "CHIMERA-0003B — SYMBIOSIS",
+      "category": "Integration",
+      "architecture": "CHRONOS / TRINITY / AEON variants and controls",
+      "research_question": "Does combining or routing architectures change task performance?",
+      "status": "completed",
+      "finding": "S2 recovered frozen life performance here. Repeated identical input does not supply independent evidence. Read results/20261212-115827-227248/life.csv and results/20261212-120258-180273/cognition.csv.",
+      "evidence": [
+        "experiments/CHIMERA-0003B/results/20261212-120258-180273/decision.json",
+        "experiments/CHIMERA-0003B/results/20261212-115827-227248/life.csv"
+      ],
+      "data_files_found": 4,
+      "implementation": [
+        "experiments/CHIMERA-0003B/experiment.py"
+      ],
+      "report": "experiments/CHIMERA-0003B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "CHIMERA-0004",
+      "title": "CHIMERA-0004 — PANTHEON",
+      "category": "Integration",
+      "architecture": "CHRONOS / TRINITY / AEON variants and controls",
+      "research_question": "Does combining or routing architectures change task performance?",
+      "status": "inconclusive",
+      "finding": "Learned routing did not uniformly beat fixed routing. Task identity supplied and routing evaluated per query, with counterfactual expert outcomes. No demonstrated continuous routing or compute savings. results/20261212-133536-546174/seed_summary.csv.",
+      "evidence": [
+        "experiments/CHIMERA-0004/results/20261212-133536-546174/decision.json",
+        "experiments/CHIMERA-0004/results/20261212-133536-546174/queries.csv"
+      ],
+      "data_files_found": 8,
+      "implementation": [
+        "experiments/CHIMERA-0004/experiment.py"
+      ],
+      "report": "experiments/CHIMERA-0004/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "CIVILIZATION-0001",
+      "title": "CIVILIZATION-0001",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "CIVILIZATION-0002",
+      "title": "CIVILIZATION-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "CIVILIZATION-0003",
+      "title": "CIVILIZATION-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "CIVILIZATION-0004",
+      "title": "CIVILIZATION-0004",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "CIVILIZATION-0005",
+      "title": "CIVILIZATION-0005",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "COGNITION-0001",
+      "title": "LOGOS",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "Can the frozen architectures retain, predict and imagine in a bounded episode?",
+      "status": "partial",
+      "finding": "Initial recall and prediction were useful. Long-horizon latent imagination and counterfactuals accumulated errors.",
+      "evidence": [
+        "experiments/COGNITION-0001/logos-results/20261216-225124-373395/decision.json",
+        "experiments/COGNITION-0001/logos-results/20261216-225124-373395/summary.csv",
+        "experiments/COGNITION-0001/logos-results/20261216-225124-373395/queries.csv"
+      ],
+      "data_files_found": 6,
+      "implementation": [
+        "experiments/COGNITION-0001/logos_validate.py"
+      ],
+      "report": null,
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COGNITION-0002",
+      "title": "The Thought Experiment",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "Can an imagined plan select actions that reach a goal?",
+      "status": "partial",
+      "finding": "Bounded planning produced usable task behavior. Explicit controls and temporal limitations remained visible.",
+      "evidence": [
+        "experiments/COGNITION-0002/results/20261217-004836-151199/decision.json",
+        "experiments/COGNITION-0002/results/20261217-004836-151199/summary.csv",
+        "experiments/COGNITION-0002/results/20261217-004836-151199/paired_comparisons.csv",
+        "experiments/COGNITION-0002/results/20261217-004836-151199/queries.csv"
+      ],
+      "data_files_found": 37,
+      "implementation": [
+        "experiments/COGNITION-0002/experiment.py"
+      ],
+      "report": "experiments/COGNITION-0002/report.md",
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COGNITION-0003",
+      "title": "SOPHIA",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "How does real corrective observation affect plans and reliability?",
+      "status": "partial",
+      "finding": "Corrective feedback improved bounded execution in tested conditions. Feedback obtains new evidence.",
+      "evidence": [
+        "experiments/COGNITION-0003/results/20261217-015723-704890/decision.json",
+        "experiments/COGNITION-0003/results/20261217-015723-704890/summary.csv",
+        "experiments/COGNITION-0003/results/20261217-015723-704890/paired_comparisons.csv",
+        "experiments/COGNITION-0003/results/20261217-015723-704890/queries.csv"
+      ],
+      "data_files_found": 27,
+      "implementation": [
+        "experiments/COGNITION-0003/experiment.py"
+      ],
+      "report": "experiments/COGNITION-0003/report.md",
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COGNITION-0004",
+      "title": "NOESIS",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "Can learned transition composition transfer to unfamiliar goals and new objectives?",
+      "status": "partial",
+      "finding": "Learned models planned unfamiliar compositions. Native-only retained-context failures and conventional ties limited the claim.",
+      "evidence": [
+        "experiments/COGNITION-0004/results/20261217-025841-378845/decision.json",
+        "experiments/COGNITION-0004/results/20261217-025841-378845/summary.csv",
+        "experiments/COGNITION-0004/results/20261217-025841-378845/paired_comparisons.csv",
+        "experiments/COGNITION-0004/results/20261217-025841-378845/queries.csv"
+      ],
+      "data_files_found": 61,
+      "implementation": [
+        "experiments/COGNITION-0004/experiment.py"
+      ],
+      "report": "experiments/COGNITION-0004/report.md",
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COGNITION-0005",
+      "title": "MNEMOSYNE",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "Can a separate persistent cue store repair delayed context failures?",
+      "status": "partial",
+      "finding": "Frame-aware memory preserved cues through delay and helped held-out planning. Role-free relevance remained open.",
+      "evidence": [
+        "experiments/COGNITION-0005/results/20261217-133712-041326/decision.json",
+        "experiments/COGNITION-0005/results/20261217-133712-041326/summary.csv",
+        "experiments/COGNITION-0005/results/20261217-133712-041326/paired_comparisons.csv",
+        "experiments/COGNITION-0005/results/20261217-133712-041326/queries.csv"
+      ],
+      "data_files_found": 21,
+      "implementation": [
+        "experiments/COGNITION-0005/experiment.py"
+      ],
+      "report": "experiments/COGNITION-0005/report.md",
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COGNITION-0006",
+      "title": "SYNTHESIS",
+      "category": "Cognition",
+      "architecture": "AEON / TRINITY-S / AEON-S2-K1 and matched controls",
+      "research_question": "What survives controls and independent replication across GCB-1?",
+      "status": "completed",
+      "finding": "All eight categories completed. Nine persistent individuals tied strongest matching clean controls. Dream advantage failed.",
+      "evidence": [
+        "experiments/COGNITION-0006/results/secondary-v2/decision.json",
+        "experiments/COGNITION-0006/results/20261217-141600-577556/summary.csv",
+        "experiments/COGNITION-0006/results/replication-v1/replication_summary.csv",
+        "experiments/COGNITION-0006/results/20261217-141600-577556/paired_comparisons.csv"
+      ],
+      "data_files_found": 81,
+      "implementation": [
+        "experiments/COGNITION-0006/develop.py",
+        "experiments/COGNITION-0006/experiment.py",
+        "experiments/COGNITION-0006/reference.py"
+      ],
+      "report": "experiments/COGNITION-0006/report.md",
+      "mathematics": "experiments/COGNITION-0006/MATHEMATICAL_FOUNDATIONS.md"
+    },
+    {
+      "id": "COMPLEXUS-0001",
+      "title": "COMPLEXUS-0001 — Comparative Mathematical Brain Architectures",
+      "category": "Geometry and dynamics",
+      "architecture": "NEXUS / FRACTA / EQUINOX and comparators",
+      "research_question": "Which topology or dynamics preserve and transform information under matched controls?",
+      "status": "partial",
+      "finding": "Oscillator dynamics promising. Nonrecurrent LIF XOR 69.55%, so XOR alone weak evidence. Hybrid and geometry superiority unestablished. Mutation preserved 15.78% Julia edges versus 75.20% HELIX_polar, with correspondence confounds.",
+      "evidence": [
+        "experiments/COMPLEXUS-0001/results/summary.csv"
+      ],
+      "data_files_found": 113,
+      "implementation": [
+        "experiments/COMPLEXUS-0001/experiment.py"
+      ],
+      "report": "experiments/COMPLEXUS-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "COMPLEXUS-0002",
+      "title": "COMPLEXUS-0002 — Dynamical Specialization",
+      "category": "Geometry and dynamics",
+      "architecture": "NEXUS / FRACTA / EQUINOX and comparators",
+      "research_question": "Which topology or dynamics preserve and transform information under matched controls?",
+      "status": "partial",
+      "finding": "Persistence versus nonlinear transformation trade-off. Fixed decoder generally failed at long delays. CHIMERA_50 and linked hybrid did not pass full complementarity criteria. Parity near chance. Quiet decoding is not spontaneous recall.",
+      "evidence": [
+        "experiments/COMPLEXUS-0002/results/decision.json",
+        "experiments/COMPLEXUS-0002/results/summary.csv"
+      ],
+      "data_files_found": 37,
+      "implementation": [
+        "experiments/COMPLEXUS-0002/experiment.py"
+      ],
+      "report": "experiments/COMPLEXUS-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "COPY to use",
+      "title": "COPY to use",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "template",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "DREAM-0001",
+      "title": "DREAM-0001 — REVERIE",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "partial",
+      "finding": "Passive activity decayed. Explicit recall possible, random starts rarely exact. No spontaneous dreaming. results/20261211-132755/decision.json.",
+      "evidence": [
+        "experiments/DREAM-0001/results/20261211-132755/decision.json"
+      ],
+      "data_files_found": 12,
+      "implementation": [
+        "experiments/DREAM-0001/experiment.py"
+      ],
+      "report": "experiments/DREAM-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0002",
+      "title": "DREAM-0002 — ECHO",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "inconclusive",
+      "finding": "No consistent replay or associative-selection advantage. All adaptive replay branches reached 300, as did no replay. Archived transitions and replay initiation external. results/20261211-133553-730063/.",
+      "evidence": [
+        "experiments/DREAM-0002/results/20261211-133553-730063/decision.json",
+        "experiments/DREAM-0002/results/20261211-133553-730063/summary.csv"
+      ],
+      "data_files_found": 7,
+      "implementation": [
+        "experiments/DREAM-0002/experiment.py"
+      ],
+      "report": "experiments/DREAM-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0003",
+      "title": "DREAM-0003",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "partial",
+      "finding": "Extended nonlinear generation poor with initial readouts. One checkpoint per architecture. results/20261211-142712-771467/summary.csv.",
+      "evidence": [
+        "experiments/DREAM-0003/results/20261211-142712-771467/decision.json",
+        "experiments/DREAM-0003/results/20261211-142712-771467/summary.csv"
+      ],
+      "data_files_found": 16,
+      "implementation": [],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0003C",
+      "title": "DREAM-0003C — PHANTASIA: Reconstruction",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "completed",
+      "finding": "Full quadratic access particularly helped AEON. History control 98.9583/98.9063%. Unequal full head dimensions and same individual across task seeds. results/20261211-152733-013163/.",
+      "evidence": [
+        "experiments/DREAM-0003C/results/20261211-152733-013163/decision.json",
+        "experiments/DREAM-0003C/results/20261211-152733-013163/summary.csv"
+      ],
+      "data_files_found": 12,
+      "implementation": [
+        "experiments/DREAM-0003C/experiment.py"
+      ],
+      "report": "experiments/DREAM-0003C/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0003D",
+      "title": "DREAM-0003D — PHANTASIA: Latent Trajectories",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "completed",
+      "finding": "Learned latent rollouts work on this synthetic task. True-symbol latent is privileged. Sampled residuals are not calibrated uncertainty. results/20261211-181233-847902/.",
+      "evidence": [
+        "experiments/DREAM-0003D/results/20261211-181233-847902/decision.json",
+        "experiments/DREAM-0003D/results/20261211-181233-847902/summary.csv"
+      ],
+      "data_files_found": 5,
+      "implementation": [
+        "experiments/DREAM-0003D/experiment.py"
+      ],
+      "report": "experiments/DREAM-0003D/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0004",
+      "title": "DREAM-0004",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "inconclusive",
+      "finding": "Offline synthetic experience can improve this decision task, with comparisons dependent on generation policy. No autonomous initiation. results/20261211-212238-650186/.",
+      "evidence": [
+        "experiments/DREAM-0004/results/20261211-212238-650186/decision.json",
+        "experiments/DREAM-0004/results/20261211-212238-650186/summary.csv"
+      ],
+      "data_files_found": 25,
+      "implementation": [
+        "experiments/DREAM-0004/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "DREAM-0004B",
+      "title": "DREAM-0004B — ONEIROS: Consolidation",
+      "category": "Dream-like experience",
+      "architecture": "AEON / TRINITY and matched replay",
+      "research_question": "Does offline generation reconstruct experience or improve later performance?",
+      "status": "partial",
+      "finding": "Calibration and feature expansion do not help uniformly. Compare no-offline and matched replay at the same representation and slip. Head size and data confound broad claims. results/20261211-225042-220038/summary.csv.",
+      "evidence": [
+        "experiments/DREAM-0004B/results/20261211-225042-220038/decision.json",
+        "experiments/DREAM-0004B/results/20261211-225042-220038/summary.csv"
+      ],
+      "data_files_found": 25,
+      "implementation": [
+        "experiments/DREAM-0004B/experiment.py"
+      ],
+      "report": "experiments/DREAM-0004B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0001",
+      "title": "EDEN-0001",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "failed",
+      "finding": "Motor inactivity and poor navigation.",
+      "evidence": [
+        "experiments/EDEN-0001/results/summary.csv"
+      ],
+      "data_files_found": 41,
+      "implementation": [
+        "experiments/EDEN-0001/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0001B",
+      "title": "EDEN-0001B — Motor Activation Recovery",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "partial",
+      "finding": "Motor activation recovered. Reliable navigation failed.",
+      "evidence": [
+        "experiments/EDEN-0001B/results/summary.csv"
+      ],
+      "data_files_found": 37,
+      "implementation": [
+        "experiments/EDEN-0001B/experiment.py"
+      ],
+      "report": "experiments/EDEN-0001B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0002",
+      "title": "EDEN-0002 — The First Lifetime",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "failed",
+      "finding": "Energy-based learning alone did not yield survival advantage. Cached responses and neural resets per action.",
+      "evidence": [
+        "experiments/EDEN-0002/results/summary.csv"
+      ],
+      "data_files_found": 16,
+      "implementation": [
+        "experiments/EDEN-0002/experiment.py"
+      ],
+      "report": "experiments/EDEN-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0003",
+      "title": "EDEN-0003 — Continuous Brain",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "failed",
+      "finding": "Persistence did not establish useful survival learning. Cross-study worlds differed.",
+      "evidence": [
+        "experiments/EDEN-0003/results/summary.csv"
+      ],
+      "data_files_found": 22,
+      "implementation": [
+        "experiments/EDEN-0003/experiment.py"
+      ],
+      "report": "experiments/EDEN-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0004",
+      "title": "EDEN-0004 — Learning Foundation Recovery",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "Predictive value learning and direct sensory path recovered navigation. Incremental benefit of recurrence not established.",
+      "evidence": [
+        "experiments/EDEN-0004/results/summary.csv"
+      ],
+      "data_files_found": 23,
+      "implementation": [
+        "experiments/EDEN-0004/experiment.py"
+      ],
+      "report": "experiments/EDEN-0004/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0005",
+      "title": "EDEN-0005 — Learning to Live",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "Prior knowledge helped, newborn acquisition and retention failed. Only 19 matched pairs reached midlife change, so adaptation inconclusive.",
+      "evidence": [
+        "experiments/EDEN-0005/results/summary.csv"
+      ],
+      "data_files_found": 62,
+      "implementation": [
+        "experiments/EDEN-0005/experiment.py"
+      ],
+      "report": "experiments/EDEN-0005/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0005B",
+      "title": "EDEN-0005B — Developmental Learning",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "Support improved adult performance but retained knowledge remained weak. Reward choice mattered.",
+      "evidence": [
+        "experiments/EDEN-0005B/results/summary.csv"
+      ],
+      "data_files_found": 122,
+      "implementation": [
+        "experiments/EDEN-0005B/experiment.py"
+      ],
+      "report": "experiments/EDEN-0005B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0005C",
+      "title": "EDEN-0005C — Exploration and Knowledge Stability",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "Supported learning and frozen transfer established in this world. Policy affects expression of knowledge. ADAM v0.6 selected.",
+      "evidence": [
+        "experiments/EDEN-0005C/results/summary.csv"
+      ],
+      "data_files_found": 102,
+      "implementation": [
+        "experiments/EDEN-0005C/experiment.py"
+      ],
+      "report": "experiments/EDEN-0005C/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0006",
+      "title": "EDEN-0006 — AWAKENING",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "inconclusive",
+      "finding": "Initial comparison changed controller and environment. It cannot establish superiority over original v0.6. results/standard/20261210-222530/summary.csv.",
+      "evidence": [
+        "experiments/EDEN-0006/results/standard/20261210-222530/decision.json",
+        "experiments/EDEN-0006/results/standard/20261210-222530/summary.csv"
+      ],
+      "data_files_found": 12,
+      "implementation": [
+        "experiments/EDEN-0006/experiment.py"
+      ],
+      "report": "experiments/EDEN-0006/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0006B",
+      "title": "EDEN-0006B — HOMEOSTASIS",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "Experimental integrated AEON retained. Frozen no-prediction 256.8/66.67% and residual-off 256.8667/60% exceeded full. Memory ablation showed no measurable benefit. Gains concentrated in seeds 45–46. Fresh-world transfer untested.",
+      "evidence": [
+        "experiments/EDEN-0006B/results/standard/20261210-233932/decision.json",
+        "experiments/EDEN-0006B/results/standard/20261210-233932/summary.csv"
+      ],
+      "data_files_found": 18,
+      "implementation": [
+        "experiments/EDEN-0006B/experiment.py"
+      ],
+      "report": "experiments/EDEN-0006B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EDEN-0007",
+      "title": "EDEN-0007 — COMMON GROUND",
+      "category": "Sideways",
+      "architecture": "ADAM / AEON family / conventional controllers",
+      "research_question": "How do development and feedback affect navigation, physiology or survival?",
+      "status": "completed",
+      "finding": "standard-full completed despite report saying pending. S2-K1 improves over AEON here, but body-only and history are strong. Common controller omits native AEON forecast and residual, and native widths differ.",
+      "evidence": [
+        "experiments/EDEN-0007/results/standard-full/decision.json",
+        "experiments/EDEN-0007/results/standard-full/summary.csv",
+        "experiments/EDEN-0007/results/standard-full/life.csv"
+      ],
+      "data_files_found": 9,
+      "implementation": [
+        "experiments/EDEN-0007/experiment.py"
+      ],
+      "report": "experiments/EDEN-0007/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "EVE-0001",
+      "title": "EVE-0001",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "EVE-0002",
+      "title": "EVE-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "EVOLUTION-0001",
+      "title": "EVOLUTION-0001",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "EVOLUTION-0002",
+      "title": "EVOLUTION-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "EVOLUTION-0003",
+      "title": "EVOLUTION-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "EVOLUTION-0004",
+      "title": "EVOLUTION-0004",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "GEN-0001",
+      "title": "GEN-0001 — Fundamental Dynamics of an Artificial Neuron",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "At 0.20 nA the recorded waveform spiked 36 times; threshold and latency followed LIF analysis.",
+      "evidence": [
+        "experiments/GEN-0001/results/summary.csv"
+      ],
+      "data_files_found": 7,
+      "implementation": [
+        "experiments/GEN-0001/experiment.py"
+      ],
+      "report": "experiments/GEN-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0002",
+      "title": "GEN-0002 — Synaptic Transmission Between Two Artificial Neurons",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Fixed current transmission and temporal summation.",
+      "evidence": [
+        "experiments/GEN-0002/results/summary.csv"
+      ],
+      "data_files_found": 7,
+      "implementation": [
+        "experiments/GEN-0002/experiment.py"
+      ],
+      "report": "experiments/GEN-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0003",
+      "title": "GEN-0003 — Excitatory and Inhibitory Neural Integration",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Timing matters for cancellation. Sources synchronized.",
+      "evidence": [
+        "experiments/GEN-0003/results/summary.csv"
+      ],
+      "data_files_found": 8,
+      "implementation": [
+        "experiments/GEN-0003/experiment.py"
+      ],
+      "report": "experiments/GEN-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0004",
+      "title": "GEN-0004 — Recurrent Neural Dynamics",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Feedback can persist but unregulated firing hits the time-step ceiling. Persistence is finite-window.",
+      "evidence": [
+        "experiments/GEN-0004/results/summary.csv"
+      ],
+      "data_files_found": 20,
+      "implementation": [
+        "experiments/GEN-0004/experiment.py"
+      ],
+      "report": "experiments/GEN-0004/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0005",
+      "title": "GEN-0005 — THE SPARK",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "A single imposed spike could sustain activity in some recurrent configurations; a refractory period constrained firing rate.",
+      "evidence": [
+        "experiments/GEN-0005/results/summary.csv"
+      ],
+      "data_files_found": 46,
+      "implementation": [
+        "experiments/GEN-0005/experiment.py"
+      ],
+      "report": "experiments/GEN-0005/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0006",
+      "title": "GEN-0006 — Stability and Perturbation",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Time-step, weight and voltage perturbation screens bounded the persistent regime.",
+      "evidence": [
+        "experiments/GEN-0006/results/summary.csv"
+      ],
+      "data_files_found": 54,
+      "implementation": [
+        "experiments/GEN-0006/experiment.py"
+      ],
+      "report": "experiments/GEN-0006/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0007",
+      "title": "GEN-0007 — Homeostatic Intrinsic Plasticity",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "failed",
+      "finding": "Threshold adaptation alone failed to recover extinction.",
+      "evidence": [
+        "experiments/GEN-0007/results/summary.csv"
+      ],
+      "data_files_found": 5,
+      "implementation": [
+        "experiments/GEN-0007/experiment.py"
+      ],
+      "report": "experiments/GEN-0007/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0007B",
+      "title": "GEN-0007B — Intrinsic Activity and Homeostatic Regulation",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Intrinsic drive plus threshold control improved regulation. Duration differs from GEN-0007.",
+      "evidence": [
+        "experiments/GEN-0007B/results/summary.csv"
+      ],
+      "data_files_found": 5,
+      "implementation": [
+        "experiments/GEN-0007B/experiment.py"
+      ],
+      "report": "experiments/GEN-0007B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0008",
+      "title": "GEN-0008 — Spike-Timing-Dependent Plasticity",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Local timing changed transmission. Training pairs imposed.",
+      "evidence": [
+        "experiments/GEN-0008/results/summary.csv"
+      ],
+      "data_files_found": 9,
+      "implementation": [
+        "experiments/GEN-0008/experiment.py"
+      ],
+      "report": "experiments/GEN-0008/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0009",
+      "title": "GEN-0009 — Associative Memory",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Selective feedforward association survived trace reset.",
+      "evidence": [
+        "experiments/GEN-0009/results/summary.csv"
+      ],
+      "data_files_found": 9,
+      "implementation": [
+        "experiments/GEN-0009/experiment.py"
+      ],
+      "report": "experiments/GEN-0009/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-0010",
+      "title": "GEN-0010 — Sensory Discrimination and Generalization",
+      "category": "Foundations",
+      "architecture": "LIF / early spiking networks",
+      "research_question": "How do local dynamics, plasticity and feedback change neural activity?",
+      "status": "completed",
+      "finding": "Limited supervised binary-pattern generalization.",
+      "evidence": [
+        "experiments/GEN-0010/results/summary.csv"
+      ],
+      "data_files_found": 9,
+      "implementation": [
+        "experiments/GEN-0010/experiment.py"
+      ],
+      "report": "experiments/GEN-0010/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-FRACTAL-0001",
+      "title": "GEN-FRACTAL-0001 — Recursive Multiscale Neural Organization",
+      "category": "Geometry",
+      "architecture": "FRACTA / matched LIF controls",
+      "research_question": "Does hierarchical organization improve recurrence and memory under matched budgets?",
+      "status": "failed",
+      "finding": "Recurrence retained information, fractal superiority failed.",
+      "evidence": [
+        "experiments/GEN-FRACTAL-0001/results/summary.csv"
+      ],
+      "data_files_found": 29,
+      "implementation": [
+        "experiments/GEN-FRACTAL-0001/experiment.py"
+      ],
+      "report": "experiments/GEN-FRACTAL-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-FRACTAL-0002",
+      "title": "GEN-FRACTAL-0002 — Controlled Hierarchical Variation",
+      "category": "Geometry",
+      "architecture": "FRACTA / matched LIF controls",
+      "research_question": "Does hierarchical organization improve recurrence and memory under matched budgets?",
+      "status": "partial",
+      "finding": "Repair passed, superiority over random/modular failed. Rewiring changes more than XOR symmetry.",
+      "evidence": [
+        "experiments/GEN-FRACTAL-0002/results/summary.csv"
+      ],
+      "data_files_found": 55,
+      "implementation": [
+        "experiments/GEN-FRACTAL-0002/experiment.py"
+      ],
+      "report": "experiments/GEN-FRACTAL-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GEN-FRACTAL-0003",
+      "title": "GEN-FRACTAL-0003 — Multiscale Neural Dynamics",
+      "category": "Geometry",
+      "architecture": "FRACTA / matched LIF controls",
+      "research_question": "Does hierarchical organization improve recurrence and memory under matched budgets?",
+      "status": "inconclusive",
+      "finding": "All superiority criteria in results/decision.json false. Current decoding and silence checks passed. Uniform slow remains stronger here.",
+      "evidence": [
+        "experiments/GEN-FRACTAL-0003/results/decision.json",
+        "experiments/GEN-FRACTAL-0003/results/summary.csv"
+      ],
+      "data_files_found": 49,
+      "implementation": [
+        "experiments/GEN-FRACTAL-0003/experiment.py"
+      ],
+      "report": "experiments/GEN-FRACTAL-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "GENOME-0001",
+      "title": "GENOME-0001",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "GENOME-0002",
+      "title": "GENOME-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "GENOME-0003",
+      "title": "GENOME-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "INSTINCT-0001",
+      "title": "INSTINCT-0001 — The First Internal Regulatory System",
+      "category": "Sideways",
+      "architecture": "ADAM / evolved embodied baselines",
+      "research_question": "Can physiological signals regulate exploratory actions?",
+      "status": "partial",
+      "finding": "Designed feedback worked, primary stress criteria failed. Temperature levels and unequal yoked exposure confound attribution.",
+      "evidence": [
+        "experiments/INSTINCT-0001/results/summary.csv"
+      ],
+      "data_files_found": 402,
+      "implementation": [
+        "experiments/INSTINCT-0001/experiment.py"
+      ],
+      "report": "experiments/INSTINCT-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "INSTINCT-0002",
+      "title": "INSTINCT-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "INSTINCT-0003",
+      "title": "INSTINCT-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "LEGACY-0001",
+      "title": "LEGACY-0001",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "LEGACY-0002",
+      "title": "LEGACY-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "LEGACY-0003",
+      "title": "LEGACY-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "MEMORIA-0001",
+      "title": "MEMORIA-0001 — Experience-Dependent Associative Memory",
+      "category": "Associative memory",
+      "architecture": "EQUINOX-S / RATE-S and comparators",
+      "research_question": "How do associative rules and bounded gates affect acquisition and interference?",
+      "status": "completed",
+      "finding": "Persistent learned matrix supports reconstruction in this protocol. Separate frozen fast backbone.",
+      "evidence": [
+        "experiments/MEMORIA-0001/results/decision.json",
+        "experiments/MEMORIA-0001/results/summary.csv"
+      ],
+      "data_files_found": 12,
+      "implementation": [
+        "experiments/MEMORIA-0001/experiment.py"
+      ],
+      "report": "experiments/MEMORIA-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MEMORIA-0002",
+      "title": "MEMORIA-0002 — Memory Efficiency and Interference",
+      "category": "Associative memory",
+      "architecture": "EQUINOX-S / RATE-S and comparators",
+      "research_question": "How do associative rules and bounded gates affect acquisition and interference?",
+      "status": "completed",
+      "finding": "Only 4/48 reduced configurations passed, all degree 32 at load eight. Degree 8 weights grew to mean max ~29.6276, worst ~31.6849 at 32 random. Sparse masks still allocate dense arrays.",
+      "evidence": [
+        "experiments/MEMORIA-0002/results/decision.json",
+        "experiments/MEMORIA-0002/results/summary.csv"
+      ],
+      "data_files_found": 19,
+      "implementation": [
+        "experiments/MEMORIA-0002/experiment.py"
+      ],
+      "report": "experiments/MEMORIA-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MEMORIA-0003",
+      "title": "MEMORIA-0003 — Internally Regulated Memory Acquisition",
+      "category": "Associative memory",
+      "architecture": "EQUINOX-S / RATE-S and comparators",
+      "research_question": "How do associative rules and bounded gates affect acquisition and interference?",
+      "status": "partial",
+      "finding": "Persistent cases learned all 16 once with no transient writes, ~66.53% fewer updates than stability-only. All 152 multi-interval transient episodes were learned, none of 88 single-interval ones. RATE had identical gate schedules and comparable recall.",
+      "evidence": [
+        "experiments/MEMORIA-0003/results/decision.json",
+        "experiments/MEMORIA-0003/results/summary.csv"
+      ],
+      "data_files_found": 29,
+      "implementation": [
+        "experiments/MEMORIA-0003/experiment.py"
+      ],
+      "report": "experiments/MEMORIA-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MEMORIA-0003B",
+      "title": "MEMORIA-0003B — RECURRENCE",
+      "category": "Associative memory",
+      "architecture": "EQUINOX-S / RATE-S and comparators",
+      "research_question": "How do associative rules and bounded gates affect acquisition and interference?",
+      "status": "completed",
+      "finding": "Recurrence gating improves overlap under designed episode boundaries. S32 failed correlated identity criteria. Cache-only comparison in results/cache_summary.csv tests whether associative storage adds value over explicit visible-bit template storage.",
+      "evidence": [
+        "experiments/MEMORIA-0003B/results/decision.json",
+        "experiments/MEMORIA-0003B/results/summary.csv"
+      ],
+      "data_files_found": 32,
+      "implementation": [
+        "experiments/MEMORIA-0003B/experiment.py"
+      ],
+      "report": "experiments/MEMORIA-0003B/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MOBIUS-0001",
+      "title": "MOBIUS-0001",
+      "category": "Geometry",
+      "architecture": "Möbius geometry / matched baselines",
+      "research_question": "Does a twisted topology or geometry improve function across controls?",
+      "status": "inconclusive",
+      "finding": "Matched configurations have recorded metrics and paired comparisons. Geometry results remain separate from the cognitive freeze.",
+      "evidence": [
+        "results/MOBIUS-0001/20261217-134421-336753/summary.csv",
+        "results/MOBIUS-0001/20261217-134421-336753/paired_comparisons.csv",
+        "results/MOBIUS-0001/20261217-134421-336753/metrics.csv"
+      ],
+      "data_files_found": 5,
+      "implementation": [
+        "experiments/MOBIUS-0001/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MOBIUS-0002",
+      "title": "MOBIUS-0002",
+      "category": "Geometry",
+      "architecture": "Möbius geometry / matched baselines",
+      "research_question": "Does a twisted topology or geometry improve function across controls?",
+      "status": "inconclusive",
+      "finding": "Matched configurations have recorded metrics and paired comparisons. Geometry results remain separate from the cognitive freeze.",
+      "evidence": [
+        "results/MOBIUS-0002/20261217-140544-186799/summary.csv",
+        "results/MOBIUS-0002/20261217-140544-186799/paired_comparisons.csv",
+        "results/MOBIUS-0002/20261217-140544-186799/metrics.csv"
+      ],
+      "data_files_found": 4,
+      "implementation": [
+        "experiments/MOBIUS-0002/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MORPHOGENESIS-0001",
+      "title": "MORPHOGENESIS-0001",
+      "category": "Sideways",
+      "architecture": "AEON / AEON-S2-K1",
+      "research_question": "Does structurally constrained plasticity help development and retention?",
+      "status": "interrupted",
+      "finding": "Partial evidence favors fixed in these aggregates. Probe current and lag-2 results in standard/probe.csv do not establish improved lifetime learning. Do not treat as completed five-seed verdict.",
+      "evidence": [
+        "experiments/MORPHOGENESIS-0001/results/standard/decision.json",
+        "experiments/MORPHOGENESIS-0001/results/standard/life.csv"
+      ],
+      "data_files_found": 7,
+      "implementation": [
+        "experiments/MORPHOGENESIS-0001/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "MORPHOGENESIS-0002",
+      "title": "MORPHOGENESIS-0002",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "MORPHOGENESIS-0003",
+      "title": "MORPHOGENESIS-0003",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "MORPHOGENESIS-0004",
+      "title": "MORPHOGENESIS-0004",
+      "category": "Future scaffold",
+      "architecture": null,
+      "research_question": null,
+      "status": "unexecuted",
+      "finding": "Empty template files. No alternate recorded result or executable protocol was located.",
+      "evidence": [],
+      "data_files_found": 0,
+      "implementation": [],
+      "report": null,
+      "mathematics": null
+    },
+    {
+      "id": "PREDICTION-0001",
+      "title": "PREDICTION-0001 — ANTICIPATION",
+      "category": "Perception and prediction",
+      "architecture": "TRINITY / TRINITY-S and controls",
+      "research_question": "Can temporal, context and associative features support robust prediction?",
+      "status": "partial",
+      "finding": "Complementarity of CHRONOS and EQUINOX supported. Their pair matched clean performance. Memory contribution under noise only 0.6222 pp. Normalized online learning failed delayed and nonlinear change.",
+      "evidence": [
+        "experiments/PREDICTION-0001/results/decision.json",
+        "experiments/PREDICTION-0001/results/summary.csv"
+      ],
+      "data_files_found": 7,
+      "implementation": [
+        "experiments/PREDICTION-0001/experiment.py"
+      ],
+      "report": "experiments/PREDICTION-0001/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "PREDICTION-0002",
+      "title": "PREDICTION-0002 — PERCEPTION",
+      "category": "Perception and prediction",
+      "architecture": "TRINITY / TRINITY-S and controls",
+      "research_question": "Can temporal, context and associative features support robust prediction?",
+      "status": "completed",
+      "finding": "Perception and adaptation improved, full acceptance failed on novelty rejection. Hand-set thresholds and familiar vocabulary.",
+      "evidence": [
+        "experiments/PREDICTION-0002/results/decision.json",
+        "experiments/PREDICTION-0002/results/summary.csv"
+      ],
+      "data_files_found": 16,
+      "implementation": [
+        "experiments/PREDICTION-0002/experiment.py"
+      ],
+      "report": "experiments/PREDICTION-0002/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "PREDICTION-0003",
+      "title": "PREDICTION-0003 — CONTEXT",
+      "category": "Perception and prediction",
+      "architecture": "TRINITY / TRINITY-S and controls",
+      "research_question": "Can temporal, context and associative features support robust prediction?",
+      "status": "partial",
+      "finding": "Perception succeeded, continuous prediction and adaptive recovery failed. See results/standard/decision.json and results/extended/decision.json. Independent repeated noise differs from persistent corruption.",
+      "evidence": [
+        "experiments/PREDICTION-0003/results/standard/decision.json"
+      ],
+      "data_files_found": 21,
+      "implementation": [
+        "experiments/PREDICTION-0003/experiment.py"
+      ],
+      "report": "experiments/PREDICTION-0003/report.md",
+      "mathematics": "GENESIS_CONTEXT.md"
+    },
+    {
+      "id": "PREDICTION-0003B",
+      "title": "PREDICTION-0003B",
+      "category": "Perception and prediction",
+      "architecture": "TRINITY / TRINITY-S and controls",
+      "research_question": "Can temporal, context and associative features support robust prediction?",
+      "status": "completed",
+      "finding": "Compression and readout matter. All listed paired gains positive in five seeds. Neural core fixed and labels train external readouts. results/standard/20261210-214925/decision.json.",
+      "evidence": [
+        "experiments/PREDICTION-0003B/results/standard/20261210-214925/decision.json"
+      ],
+      "data_files_found": 22,
+      "implementation": [
+        "experiments/PREDICTION-0003B/experiment.py"
+      ],
+      "report": null,
+      "mathematics": "GENESIS_CONTEXT.md"
+    }
+  ]
+}

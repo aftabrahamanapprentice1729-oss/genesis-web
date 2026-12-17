@@ -1,0 +1,33 @@
+[
+  {
+    "name": "overview",
+    "domContentLoadedMs": 114,
+    "lcpMs": 276,
+    "transferredBytes": 391421,
+    "requests": 9,
+    "overflow": 0,
+    "failed": [],
+    "errors": []
+  },
+  {
+    "name": "mobile overview",
+    "domContentLoadedMs": 34,
+    "lcpMs": 112,
+    "transferredBytes": 391421,
+    "requests": 9,
+    "overflow": 0,
+    "failed": [],
+    "errors": []
+  },
+  {
+    "name": "relay workbench",
+    "domContentLoadedMs": 37,
+    "lcpMs": 412,
+    "transferredBytes": 911027,
+    "requests": 9,
+    "overflow": 0,
+    "failed": [],
+    "errors": [],
+    "worker": "Last computation 22.10 ms"
+  }
+]

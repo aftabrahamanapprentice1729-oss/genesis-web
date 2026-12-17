@@ -1,0 +1,24 @@
+# WEB-0001 progress
+
+## Milestones 1–2 · Foundation and feasibility
+
+The companion repository was initialized separately. Porcelain, Obsidian and system preferences work across responsive layouts. The overview, scientific art, Genesis Motion primitives, search and opt-in audio are integrated. Original-kernel Pyodide feasibility was measured, and the pinned version guard prevented original checkpoint restoration in that runtime. Three data-only exports and paired reference fixtures support the browser implementation.
+
+## Milestones 3–4 · Laboratory and observatory
+
+The relay workbench fits models from observed edges, accepts the goal after learning, compares the hybrid and learned relational control, and evaluates committed open-loop or corrective plans. Local mode runs the original native frame encoder. Observe and Remember compute live. Dream, initiative and adaptation pair recorded comparisons with bounded original Python reruns. GCB-1 exposes all eight categories, individual brain seeds, matched controls, scores, primary ablations and resource summaries.
+
+## Milestone 5 · Research experience
+
+Twelve architectures have component diagrams and cited sources. The archive indexes 84 studies, 52 with cited report excerpts. Sideways combines recordings and bounded dynamics with a visitor-driven original EDEN environment. The book contains eleven mathematical chapters. The feature matrix captures scope gaps, including historical telemetry and expanded derivations.
+
+## Milestone 6 · Verification
+
+- Twelve scientific tests cover numeric and discrete parity, genuine input-dependent plans, execution and bounded feedback, and frozen catalogue integrity.
+- The archived cognition suite ran after the earlier quarantine relocation. All 36 tests passed in 12.750 s. All 32 relocation targets matched the detailed inventory and the original locations were absent. The older status report predates the relocation log.
+- The production build and subpath, representative layouts, effect preferences, routes, calculations, error/cancel paths and original Python integration were exercised in Chromium. See `docs/VERIFICATION.md`, `docs/performance.json` and `docs/screenshots/`.
+- Candidate asset structure and SHA-256 were checked. Any unknown file, changed bytes or private-path match fails the candidate checks.
+
+## Milestone 7 · Publication
+
+The website source and manual Pages workflow are ready for owner review. The research candidate list is preliminary and the original index is empty. The checklist holds the exact decision and verification sequence. Public repository creation, external upload, release tag and deployment await approval of repositories, visibility, authorship, licenses and asset redistribution.

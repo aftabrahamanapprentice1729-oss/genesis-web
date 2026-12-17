@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "ADAM",
+      "source": "src/architectures/adam.py",
+      "origin": "GEN-0005 / ADAM / EDEN",
+      "native_path": "Spiking core, refractory dynamics, homeostasis and reward control",
+      "dataset": "adam-neural-snapshot"
+    },
+    {
+      "id": "NEXUS",
+      "source": "src/architectures/nexus.py",
+      "origin": "COMPLEXUS-0001",
+      "native_path": "Random recurrent LIF with matched degree budget",
+      "dataset": "nexus-connectivity"
+    },
+    {
+      "id": "FRACTA",
+      "source": "src/architectures/fracta.py",
+      "origin": "COMPLEXUS-0001",
+      "native_path": "Hierarchical recurrent LIF; geometry screened against matched controls",
+      "dataset": "fracta-connectivity"
+    },
+    {
+      "id": "EQUINOX",
+      "source": "src/architectures/equinox.py",
+      "origin": "COMPLEXUS-0002",
+      "native_path": "Complex nonlinear oscillators with rotating recurrent state",
+      "dataset": "equinox-quiet"
+    },
+    {
+      "id": "EQUINOX-S",
+      "source": "src/architectures/equinox_s.py",
+      "origin": "MEMORIA-0002 / 0003B",
+      "native_path": "EQUINOX with signed Storkey association; degree 32 and 63",
+      "dataset": "equinox-s63-memory"
+    },
+    {
+      "id": "RATE-S",
+      "source": "src/architectures/rate_s.py",
+      "origin": "MEMORIA / PREDICTION",
+      "native_path": "First-order rate encoding with Storkey associative reconstruction",
+      "dataset": "rate-s63-memory"
+    },
+    {
+      "id": "CHRONOS",
+      "source": "src/architectures/chronos.py",
+      "origin": "CHIMERA-0002",
+      "native_path": "Two-channel multiscale rotating temporal state",
+      "dataset": "chronos-probes"
+    },
+    {
+      "id": "TRINITY-S",
+      "source": "src/architectures/trinity.py",
+      "origin": "PREDICTION-0003B / SYNAPSE",
+      "native_path": "Serial RATE and gated contextual reconstruction, then CHRONOS and EQUINOX, separate projections and quadratic fusion",
+      "dataset": "trinity-s-probes"
+    },
+    {
+      "id": "AEON",
+      "source": "src/architectures/aeon.py",
+      "origin": "EDEN-0006B",
+      "native_path": "Parallel native RATE, CHRONOS and EQUINOX with compact integration; ADAM lineage",
+      "dataset": "synthesis-workbench"
+    },
+    {
+      "id": "AEON-S",
+      "source": "src/architectures/aeon_s.py",
+      "origin": "CHIMERA-0003",
+      "native_path": "Serial sensory context and original AEON integration",
+      "dataset": "aeon-s-serial"
+    },
+    {
+      "id": "AEON-S2-K1",
+      "source": "src/architectures/aeon_s2.py",
+      "origin": "CHIMERA-0003B",
+      "native_path": "Serial context route, quadratic fusion and bridge; one presentation",
+      "dataset": "logos-aeon-s2-k1"
+    },
+    {
+      "id": "AEON-S2-K5",
+      "source": "src/architectures/aeon_s2.py",
+      "origin": "CHIMERA-0003B",
+      "native_path": "Serial sibling with five presentations in native comparison protocol",
+      "dataset": "aeon-s2-probes"
+    }
+  ],
+  "flagship": "AEON",
+  "equal_access_candidates": [
+    "AEON",
+    "TRINITY-S",
+    "AEON-S2-K1"
+  ],
+  "control_families": [
+    "Explicit history",
+    "Reservoir with memory",
+    "Learned relational"
+  ]
+}
