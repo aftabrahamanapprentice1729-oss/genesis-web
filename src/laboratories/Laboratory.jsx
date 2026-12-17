@@ -14,6 +14,7 @@ export default function Laboratory({parts}) {
     <Heading label="Cognitive Laboratory" title={lab?.name??'The Cognitive Laboratory'}>
       {lab?.description??'Run bounded experiments and inspect the evidence behind computational cognition.'}
     </Heading>
+    {(!id||id==='think')&&<p className="challenge-entrance"><a className="text-link" href={route('challenge')}>Start with the guided Thinking Challenge <Icon name="diagonal" size={16}/></a></p>}
     <nav className="lab-tabs" aria-label="Laboratories">
       {labs.map(item=><a key={item.id} aria-current={id===item.id?'page':undefined} href={route('laboratory',item.id)}>{item.name}</a>)}
     </nav>

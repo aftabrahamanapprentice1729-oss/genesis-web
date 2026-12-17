@@ -5,13 +5,18 @@ import '@fontsource-variable/inter';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/site.css';
+import '../styles/journey.css';
 import Home from './Home';
 import {Icon,Mark,Heading,Slider,useResource} from '../components/ui';
 import {route,sections,labs,titleCase} from '../data/catalog';
-import {playSound,readAudio} from '../audio';
+import {playSound,readAudio,syncAtmosphere} from '../audio';
+import {finishInk,inkFrom} from '../motion/ink';
+import owner from '../data/owner-profile';
 import {Appreciation,Magnetic,Segments,Toggle,VelocityTilt} from '../motion';
 
+const navigation=[['','Journey'],['architectures','Architectures'],['laboratory','Laboratory'],['sideways','Sideways'],['library','Research Library'],['about','About']];
 const views={
+  challenge:lazy(()=>import('../laboratories/Challenge')),
   architectures:lazy(()=>import('./Architectures')),laboratory:lazy(()=>import('../laboratories/Laboratory')),
   benchmark:lazy(()=>import('./Benchmark')),research:lazy(()=>import('./Research')),
   sideways:lazy(()=>import('./Sideways')),book:lazy(()=>import('./Book')),
@@ -27,7 +32,7 @@ function Search({dialog,active,onClose}) {
   const architecture=useResource(active?'data/ARCHITECTURE_INDEX.json':null);
   const recordings=useResource(active?'data/TRACE_INDEX.json':null);
   const collection=[
-    ...sections.map(([path,name])=>({name,type:'Section',path:route(path)})),
+    ...[...sections,['library','Research Library'],['challenge','Thinking Challenge']].map(([path,name])=>({name,type:'Section',path:route(path)})),
     ...labs.map(item=>({name:item.name,type:'Laboratory',path:route('laboratory',item.id)})),
     ...architecture.data?.items.map(item=>({name:item.id,type:'Architecture',path:route('architectures',item.id),keywords:item.native_path}))??[],
     ...studies.data?.items.map(item=>({name:item.title.includes(item.id)?item.title:`${item.id} · ${item.title}`,type:'Study',path:route('research',item.id),keywords:`${item.finding} ${item.category}`}))??[],
@@ -48,18 +53,36 @@ function Search({dialog,active,onClose}) {
   </dialog>;
 }
 
+function Library() {
+  const shelves=[
+    ['research','Research archive','Read the original studies, including partial and negative findings.'],
+    ['benchmark','GCB-1 benchmark','Compare tested systems and conventional controls on the same tasks.'],
+    ['book','Genesis Book','Follow the mathematics from a single neuron to learned planning.'],
+    ['laboratory/recordings','Recorded experiments','Inspect the underlying observations and their provenance.'],
+  ];
+  return <div className="wrap page"><Heading title="Research Library">Follow a result back to the experiment, the mathematics, or the observations behind it.</Heading>
+    <div className="research-list">{shelves.map(([path,name,description])=><a className="research-row" key={path} href={route(...path.split('/'))}><h2>{name}</h2><p>{description}</p><Icon name="diagonal"/></a>)}</div>
+  </div>;
+}
+
 function About() {
   return <div className="page wrap">
-    <Heading label="GENESIS Research Preview v0.1" title="About the observatory">Research into the computational mechanisms that let a system extract information from experience and use it later.</Heading>
+    <Heading label="Project GENESIS" title="About the observatory">A research project exploring whether simple neural activity and experience can give rise to functional cognitive behavior.</Heading>
     <div className="about-grid">
-      <section className="reading-section"><h2>From activity to action</h2><p>The project began with a spiking neuron and developed mechanisms for perception, temporal state, associative memory and bounded planning. The reference hybrid uses the AEON checkpoint, MNEMOSYNE’s persistent cue store, and NOESIS’s learned transition model and external planner.</p>
-        <a className="text-link" href={route('laboratory','think')}>Open the flagship demonstration <Icon name="diagonal"/></a></section>
-      <section className="reading-section"><h2>What the experiments measured</h2><p>GCB-1 tests finite task behavior with explicit action and goal interfaces. Integrated performance replicated across nine independently initialized checkpoints, and conventional controls tied the clean results. Consciousness, subjective experience, free will and AGI were outside the tested hypotheses.</p>
-        <a className="text-link" href={route('benchmark')}>Explore the frozen benchmark <Icon name="diagonal"/></a></section>
-      <section className="reading-section"><h2>Three ways to inspect a result</h2><p>Recorded experiments open archive data. Browser experiments run supported mathematical operations in a worker, including the relay workbench with checkpoint-derived observation frames. The original Python engine runs locally from the frozen research checkout.</p>
-        <a className="text-link" href={route('laboratory','recordings')}>Browse data and provenance <Icon name="diagonal"/></a></section>
-      <section className="reading-section"><h2>Data and preferences</h2><p>Theme, audio choices and appreciation are stored on this device. Public browser runs require no account or remote computation service. Laboratory session JSON is downloaded when requested.</p>
-        <div className="actions"><Appreciation/><a className="button secondary" href={route('motion')}>Genesis Motion showcase</a></div></section>
+      <section className="reading-section"><h2>Creator and authorship</h2>
+        <p>{owner.creator || 'The creator’s name is awaiting approval for display.'}</p>
+        {owner.affiliation&&<p>{owner.affiliation}</p>}
+        {owner.links.length>0&&<ul>{owner.links.map(({label,url})=><li key={url}><a href={url}>{label}</a></li>)}</ul>}
+        <p className="muted">Owner details can be edited locally in <code>src/data/owner-profile.js</code>.</p></section>
+      <section className="reading-section"><h2>The initial spark</h2><p>The project began with the spark hypothesis and drew inspiration from Isaac Asimov’s <i>Robot Dreams</i> and questions about artificial minds raised by Vision and Ultron. The hypothesis asked whether simple activity could develop into useful behavior through experience.</p></section>
+      <section className="reading-section"><h2>The research journey</h2><p>GENESIS explored recurrent dynamics, fractal structures, complex-valued oscillators, temporal representations, associative memory, imagination and functional reasoning.</p>
+        <a className="text-link" href={route('research')}>Browse the studies</a></section>
+      <section className="reading-section"><h2>Method and evidence</h2><p>The experiments use defined tasks, recorded evidence and conventional controls. The integrated system reached new objectives on a bounded task. The strongest controls matched the clean results. Subjective experience and general intelligence were outside the experiment.</p>
+        <a className="text-link" href={route('library')}>Open the Research Library</a></section>
+      <section className="reading-section"><h2>Credits and licensing</h2><p>GENESIS research, original procedural visuals and synthesized audio. The interface uses Inter, Instrument Serif, React and KaTeX.</p><p>{owner.license||'Project software, data and model licensing decisions are pending.'}</p>
+        <a href="./licenses/inter.txt">Inter license notice</a> · <a href="./licenses/instrument-serif.txt">Instrument Serif license notice</a></section>
+      <section className="reading-section"><h2>Preferences and project links</h2><p>Appearance and audio preferences stay on this device. Session exports are created when requested.</p>
+        <div className="actions"><Appreciation/><a className="button secondary" href={route('motion')}>Genesis Motion</a></div></section>
     </div>
   </div>;
 }
@@ -88,13 +111,15 @@ function Shell() {
   const [searchActive,setSearchActive]=useState(false);
   const dialog=useRef(null), main=useRef(null);
   const [section='']=parts;
-  const title=sections.find(([key])=>key===section)?.[1]??'Observatory';
+  const title=[...navigation,...sections,['challenge','Thinking Challenge']].find(([key])=>key===section)?.[1]??'Observatory';
+  const primarySection=['research','benchmark','book'].includes(section)?'library':section==='challenge'?'laboratory':section;
   function openSearch() {
     setMenu('');
     if(!dialog.current.open) {setSearchActive(true);dialog.current.showModal();}
   }
   useEffect(()=>{
     const hash=()=>{
+      finishInk();
       const next=getParts();
       const update=()=>{setParts(next);setMenu('');};
       if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -113,20 +138,38 @@ function Shell() {
     window.scrollTo({top:0,behavior:'instant'});
     document.title=section?`${title} · GENESIS`:'GENESIS · The Cognitive Observatory';
   },[parts,section,title]);
+  const applyTheme=(preference)=>{
+    const active=preference==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;
+    document.documentElement.dataset.theme=active;
+    document.querySelector('meta[name="theme-color"]').content=active==='dark'?'#171f29':'#f6f4ef';
+  };
   useEffect(()=>{
     const preference=matchMedia('(prefers-color-scheme: dark)');
-    const apply=()=>{
-      const active=theme==='system'?(preference.matches?'dark':'light'):theme;
-      document.documentElement.dataset.theme=active;
-      document.querySelector('meta[name="theme-color"]').content=active==='dark'?'#171f29':'#f6f4ef';
-    };
-    apply();localStorage.setItem('genesis-theme',theme);preference.addEventListener('change',apply);
-    return ()=>preference.removeEventListener('change',apply);
-  },[theme]);
-  useEffect(()=>{localStorage.setItem('genesis-audio',JSON.stringify(audio));},[audio]);
+    const sync=()=>{finishInk();applyTheme(localStorage.getItem('genesis-theme')??'system');};
+    preference.addEventListener('change',sync);
+    return ()=>preference.removeEventListener('change',sync);
+  },[]);
+  const chooseTheme=(key,element)=>{
+    finishInk();
+    localStorage.setItem('genesis-theme',key);
+    setTheme(key);
+    const dark=key==='dark'||(key==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+    if((document.documentElement.dataset.theme==='dark')!==dark)inkFrom(element,dark,()=>applyTheme(key));
+    else applyTheme(key);
+    setMenu('');
+    playSound(audio,'theme');
+  };
+  useEffect(()=>{
+    const resume=()=>syncAtmosphere(readAudio(),true);
+    window.addEventListener('pointerdown',resume,{once:true});
+    window.addEventListener('keydown',resume,{once:true});
+    return ()=>{window.removeEventListener('pointerdown',resume);window.removeEventListener('keydown',resume);};
+  },[]);
   const setSound=(key,value)=>{
     const next={...audio,[key]:value};setAudio(next);
-    if(key==='enabled'&&value||key==='volume')playSound(next,'confirm');
+    localStorage.setItem('genesis-audio',JSON.stringify(next));
+    syncAtmosphere(next,true);
+    if(key==='interfaceVolume')playSound(next,'confirm');
   };
   const toggle=target=>setMenu(menu===target?'':target);
   const View=views[section];
@@ -135,7 +178,7 @@ function Shell() {
     <header className="site-header"><div className="wrap navbar">
       <a className="wordmark" href={route()} aria-label="GENESIS overview"><Mark/><span>GENESIS</span></a>
       <nav className={`main-nav ${menu==='nav'?'nav-open':''}`} aria-label="Primary">
-        {sections.map(([key,name])=><a key={key} href={route(key)} aria-current={section===key?'page':undefined} onClick={()=>{setMenu('');playSound(audio,'select');}}>{name}</a>)}
+        {navigation.map(([key,name])=><a key={key} href={route(key)} aria-current={primarySection===key?'page':undefined} onClick={()=>{setMenu('');playSound(audio,'select');}}>{name}</a>)}
       </nav>
       <div className="utilities">
         <button className="icon-button search-trigger" aria-label="Search" title="Search (Ctrl or ⌘ K)" onClick={openSearch}><Icon name="search"/></button>
@@ -143,15 +186,18 @@ function Shell() {
           <button className="icon-button" onClick={()=>toggle('theme')} aria-label="Theme settings" title="Theme" aria-expanded={menu==='theme'}><Icon name="sun"/></button>
           {menu==='theme'&&<div className="origin-menu"><h2>Appearance</h2>
             { [['system','System preference'],['light','Porcelain · light'],['dark','Obsidian · dark']].map(([key,name])=>
-              <button key={key} aria-pressed={theme===key} onClick={()=>{setTheme(key);setMenu('');playSound(audio,'theme');}}>{theme===key?'✓ ':''}{name}</button>)}</div>}
+              <button key={key} aria-pressed={theme===key} onClick={event=>chooseTheme(key,event.currentTarget)}>{theme===key?'✓ ':''}{name}</button>)}</div>}
         </div>
         <div className="utility">
           <button className="icon-button audio-trigger" onClick={()=>toggle('audio')} aria-label="Audio settings" title="Audio" aria-expanded={menu==='audio'}><Icon name="audio"/></button>
-          {menu==='audio'&&<div className="origin-menu audio-menu"><h2>Genesis Audio</h2><Toggle checked={audio.enabled} onChange={value=>setSound('enabled',value)}>Enable audio</Toggle>
+          {menu==='audio'&&<div className="origin-menu audio-menu"><h2>Genesis Atmosphere</h2><Toggle checked={audio.enabled} onChange={value=>setSound('enabled',value)}>Enable audio</Toggle>
             <Toggle checked={audio.muted} onChange={value=>setSound('muted',value)}>Mute all</Toggle>
+            <Toggle checked={audio.ambient} onChange={value=>setSound('ambient',value)}>Ambient soundscape</Toggle>
             <Toggle checked={audio.interface} onChange={value=>setSound('interface',value)}>Interface feedback</Toggle>
             <Toggle checked={audio.scientific} onChange={value=>setSound('scientific',value)}>Scientific sonification</Toggle>
             <Slider label="Master volume" value={audio.volume} min={0} max={1} step={.05} onChange={value=>setSound('volume',value)}>{Math.round(audio.volume*100)}%</Slider>
+            <Slider label="Ambient volume" value={audio.ambientVolume} min={0} max={1} step={.05} onChange={value=>setSound('ambientVolume',value)}>{Math.round(audio.ambientVolume*100)}%</Slider>
+            <Slider label="Interface sound volume" value={audio.interfaceVolume} min={0} max={1} step={.05} onChange={value=>setSound('interfaceVolume',value)}>{Math.round(audio.interfaceVolume*100)}%</Slider>
           </div>}
         </div>
         <button className="icon-button menu-trigger" onClick={()=>toggle('nav')} aria-label="Navigation menu" aria-expanded={menu==='nav'}><Icon name={menu==='nav'?'close':'menu'}/></button>
@@ -160,11 +206,11 @@ function Shell() {
     <Search dialog={dialog} active={searchActive} onClose={()=>setSearchActive(false)}/>
     <main id="main" ref={main} tabIndex="-1" key={parts.join('/')} className="route-frame">
       <Suspense fallback={<div className="wrap page skeleton" role="status">Loading {title}<i/><i/></div>}>
-        {section===''?<Home/>:section==='about'?<About/>:section==='motion'?<MotionPage/>:View?<View parts={parts}/>:<div className="wrap page"><Heading title="This page is unavailable"/><a href={route()}>Return to Overview</a></div>}
+        {section===''?<Home/>:section==='about'?<About/>:section==='library'?<Library/>:section==='motion'?<MotionPage/>:View?<View parts={parts}/>:<div className="wrap page"><Heading title="This page is unavailable"/><a href={route()}>Return to Overview</a></div>}
       </Suspense>
     </main>
     <footer className="site-footer"><div className="wrap footer-inner"><div><a className="wordmark" href={route()}><Mark/>GENESIS</a><p>Computational cognition research · Preview v0.1</p></div>
-      <div className="footer-links"><a href={route('about')}>About</a><a href={route('research')}>Research</a><a href={route('motion')}>Genesis Motion</a></div></div></footer>
+      <div className="footer-links"><a href={route('about')}>About</a><a href={route('library')}>Research Library</a><a href={route('motion')}>Genesis Motion</a></div></div></footer>
   </>;
 }
 

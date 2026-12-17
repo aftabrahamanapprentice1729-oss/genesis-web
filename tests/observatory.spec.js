@@ -8,7 +8,7 @@ test.beforeEach(async ({page})=>{
 test('Overview renders at four widths and restores theme, audio and keyboard search',async({page})=>{
   await page.goto('./');
   await expect(page.getByRole('heading',{name:'What does it take to think?'})).toBeVisible();
-  await expect(page.getByText('Research Preview v0.1',{exact:true})).toBeVisible();
+  await expect(page.getByText('GENESIS RESEARCH PREVIEW',{exact:true})).toBeVisible();
   for(const width of [1920,1366,768,390]){
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);

@@ -22,3 +22,11 @@ Twelve architectures have component diagrams and cited sources. The archive inde
 ## Milestone 7 · Publication
 
 The website source and manual Pages workflow are ready for owner review. The research candidate list is preliminary and the original index is empty. The checklist holds the exact decision and verification sequence. Public repository creation, external upload, release tag and deployment await approval of repositories, visibility, authorship, licenses and asset redistribution.
+
+## WEB-0002A · Experience, atmosphere and discovery
+
+The Journey now introduces the spark hypothesis through a spatial scene, then follows experience, memory, imagination, thinking and discovery. The six primary destinations group archival material under the Research Library while preserving established hash links. The new Thinking Challenge calls the existing relay worker for learning, planning, matched comparison and execution. The expert Think route remains the deeper scientific entry point.
+
+Genesis Ink reveals the destination theme from the selected theme control. Genesis Atmosphere adds continuous, opt-in procedural harmony and independent volume controls. The About page uses an editable owner profile with authorship and licensing pending.
+
+Production build, 12 scientific checks and 13 Chromium tests passed. Two optional local Python cases were outside this frontend run. Desktop and mobile screenshots and a mid-transition capture were inspected. See [WEB-0002A implementation and verification](docs/WEB-0002A.md).
