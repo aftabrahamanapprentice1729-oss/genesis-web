@@ -214,3 +214,4 @@ export default function CoreExhibit({architecture,item,note}){
     </div>
   </section>;
 }
+// done
