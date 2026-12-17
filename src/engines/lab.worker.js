@@ -1,4 +1,11 @@
 import { associate, compare, fitTransitions, lif, oscillator, posterior, receding, replayMemory, runEvaluator } from './core.js';
+import {runEden} from './eden.js';
+
+async function eden(modelUrl, world, seed, energy) {
+  const response = await fetch(modelUrl);
+  if (!response.ok) throw new Error('EDEN checkpoint data unavailable.');
+  return {...runEden(await response.json(), world, energy), seed};
+}
 
 async function evaluate(url, world, mode, source, actions) {
   const routes = await evaluatorRoutes(url, world);
@@ -16,7 +23,7 @@ async function evaluatorRoutes(url, world) {
   return (await response.json()).worlds[world].routes;
 }
 
-const operations = {associate, compare, evaluate, feedback, fitTransitions, lif, oscillator, posterior, replayMemory};
+const operations = {associate, compare, eden, evaluate, feedback, fitTransitions, lif, oscillator, posterior, replayMemory};
 self.onmessage = async ({data}) => {
   try {
     const started = performance.now();

@@ -56,3 +56,7 @@ The Journey opens on a full-width interactive canvas with separate porcelain day
 Manrope, Geist and JetBrains Mono are served locally with their notices. About lists Mir Aftab Rahaman (Jackwardveni), B.Tech Artificial Intelligence, IIT Gandhinagar, and records the project licensing decisions as pending. The [art direction captures](docs/screenshots/art-direction/) include desktop and touch layouts.
 
 The production build and 12 scientific regression checks passed. Across the production run and targeted reruns, all 28 Chromium cases passed, including two native Python cases run against the existing service on its configured development origin. The new font notices are included in the verified static asset inventory.
+
+## Public EDEN
+
+EDEN defaults to browser inference for AEON, AEON-S, AEON-S2-K1, AEON-S2-K5 and ADAM. The same six world seeds and food energy settings are available across models. The original Python adapter and six labeled recorded sessions remain available. See [EDEN model scope and parity](docs/EDEN.md).

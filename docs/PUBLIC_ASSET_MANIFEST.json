@@ -1314,6 +1314,179 @@
       "source": "installed dependency license notice"
     },
     {
+      "path": "public/models/eden-adam.json",
+      "bytes": 14394,
+      "sha256": "f4c15d3510cb15bb02f9f3142e40a85d7c8997f16d93e34978713fcb622df397",
+      "shape": {
+        "objects": 3,
+        "numeric_or_boolean": 1113,
+        "arrays": 59,
+        "strings": 3
+      },
+      "top_level_fields": [
+        "adam",
+        "architecture",
+        "checkpoint"
+      ],
+      "source": "trusted original EDEN checkpoint numerical derivative"
+    },
+    {
+      "path": "public/models/eden-aeon-s.json",
+      "bytes": 586315,
+      "sha256": "684281a30723b635d4e240764407179063bc894b9f15a80dddcdeae8144054ee",
+      "shape": {
+        "objects": 10,
+        "arrays": 1363,
+        "numeric_or_boolean": 34320,
+        "strings": 3
+      },
+      "top_level_fields": [
+        "adam",
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "encoder",
+        "equinox",
+        "features",
+        "forecast",
+        "influence",
+        "memory",
+        "presentations",
+        "rate",
+        "residual",
+        "sensors",
+        "signs"
+      ],
+      "source": "trusted original EDEN checkpoint numerical derivative"
+    },
+    {
+      "path": "public/models/eden-aeon-s2-k1.json",
+      "bytes": 1480016,
+      "sha256": "b58d0694b3985bae4698a135d132579961606089d2a2630405ec4447b7ac41c3",
+      "shape": {
+        "objects": 10,
+        "arrays": 1599,
+        "numeric_or_boolean": 77040,
+        "strings": 3
+      },
+      "top_level_fields": [
+        "adam",
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "encoder",
+        "equinox",
+        "features",
+        "forecast",
+        "influence",
+        "memory",
+        "presentations",
+        "rate",
+        "residual",
+        "sensors",
+        "signs"
+      ],
+      "source": "trusted original EDEN checkpoint numerical derivative"
+    },
+    {
+      "path": "public/models/eden-aeon-s2-k5.json",
+      "bytes": 1479894,
+      "sha256": "b4858ac7a3f58962c594862e8f0cc30d7515b0c598c28aab0ab1cdd1fbdf0df9",
+      "shape": {
+        "objects": 10,
+        "arrays": 1599,
+        "numeric_or_boolean": 77040,
+        "strings": 3
+      },
+      "top_level_fields": [
+        "adam",
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "encoder",
+        "equinox",
+        "features",
+        "forecast",
+        "influence",
+        "memory",
+        "presentations",
+        "rate",
+        "residual",
+        "sensors",
+        "signs"
+      ],
+      "source": "trusted original EDEN checkpoint numerical derivative"
+    },
+    {
+      "path": "public/models/eden-aeon.json",
+      "bytes": 586292,
+      "sha256": "a1db523bcbcb0eea85d89bd7041d2c18a77625599e1fd09ac3c5cec353e86321",
+      "shape": {
+        "objects": 10,
+        "arrays": 1363,
+        "numeric_or_boolean": 34320,
+        "strings": 3
+      },
+      "top_level_fields": [
+        "adam",
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "encoder",
+        "equinox",
+        "features",
+        "forecast",
+        "influence",
+        "memory",
+        "presentations",
+        "rate",
+        "residual",
+        "sensors",
+        "signs"
+      ],
+      "source": "trusted original EDEN checkpoint numerical derivative"
+    },
+    {
+      "path": "public/models/eden-recordings.json",
+      "bytes": 382983,
+      "sha256": "b86490502c8fbcdce174ba9aec8ecd9a6e44da4822ff3df36bf4c4f0fc831e2a",
+      "shape": {
+        "objects": 1599,
+        "strings": 24,
+        "numeric_or_boolean": 59788,
+        "arrays": 14061
+      },
+      "top_level_fields": [
+        "ADAM",
+        "AEON",
+        "AEON-S",
+        "AEON-S2-K1",
+        "AEON-S2-K5",
+        "continuation"
+      ],
+      "source": "original Python EDEN inference recordings"
+    },
+    {
+      "path": "public/models/eden-worlds.json",
+      "bytes": 3018,
+      "sha256": "6ccf8942b965cec38c673ee18c76605fb01ae02a017202411cc4d3b1e7c5607e",
+      "shape": {
+        "objects": 19,
+        "numeric_or_boolean": 240,
+        "strings": 24,
+        "arrays": 78
+      },
+      "top_level_fields": [
+        "42",
+        "46000",
+        "47000",
+        "47001",
+        "47002",
+        "47003"
+      ],
+      "source": "original Python EDEN initial world definitions"
+    },
+    {
       "path": "public/models/relay-evaluator.json",
       "bytes": 308,
       "sha256": "d421d8163d69ba05110d440335caf47bc32f73e66a3df70a018179c86e1f0b26",

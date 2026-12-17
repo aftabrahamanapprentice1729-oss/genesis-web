@@ -19,3 +19,5 @@
 @media(max-width:560px){.live-graphics{min-height:0}.live-reading strong{font-size:clamp(1.1rem,5vw,1.75rem)}.live-reading span{font-size:.72rem}.live-memory{padding-inline:.7rem;gap:.55rem}}
 .neural-live .osc-scene{min-height:clamp(280px,36vw,510px)}
 @media(max-width:560px){.neural-live .osc-scene{min-height:0}}
+.eden-selectors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.55fr);gap:.5rem 1rem;margin-bottom:.65rem}
+@media(max-width:650px){.eden-selectors{grid-template-columns:1fr}}

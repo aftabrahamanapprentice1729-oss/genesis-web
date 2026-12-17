@@ -121,6 +121,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Unsupported benchmark protocol")
             return research.rerun(protocol, bounded(payload["seed"], 1, 99999))
         if self.path == "/api/autonomous":
+            if "architecture" in payload:
+                from .eden import load_agent, prepare_agent, run_agent
+
+                keys(payload, "architecture seed food_energy")
+                name = payload["architecture"]
+                seed = bounded(payload["seed"], 1, 99999)
+                food = bounded(payload["food_energy"], 6, 24)
+                brain, checkpoint = load_agent(research.root, name)
+                prepare_agent(brain, name, seed, food)
+                return run_agent(brain, name, checkpoint, seed, 300)
             keys(payload, "steps food_energy")
             return research.autonomous_eden(bounded(payload["steps"], 1, 80),
                                             bounded(payload["food_energy"], 6, 24))
