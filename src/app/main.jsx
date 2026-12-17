@@ -79,10 +79,10 @@ function About() {
         <a className="text-link" href={route('research')}>Browse the studies</a></section>
       <section className="reading-section"><h2>Method and evidence</h2><p>The experiments use defined tasks, recorded evidence and conventional controls. The integrated system reached new objectives on a bounded task. The strongest controls matched the clean results. Subjective experience and general intelligence were outside the experiment.</p>
         <a className="text-link" href={route('library')}>Open the Research Library</a></section>
-      <section className="reading-section"><h2>Credits and licensing</h2><p>Original GENESIS visuals and synthesized audio accompany the research. The interface uses Manrope, Geist, JetBrains Mono, React and KaTeX.</p><p>{owner.license||'Licensing decisions for the project software, research data and model checkpoints are pending.'}</p>
+      <section className="reading-section"><h2>Credits and licensing</h2><p>Original GENESIS visuals and synthesized audio accompany the research. The interface uses Manrope, Geist, JetBrains Mono, React, KaTeX and Three.js.</p><p>{owner.license||'Licensing decisions for the project software, research data and model checkpoints are pending.'}</p>
         <p><a href="./licenses/project-mit.txt">MIT license</a> · <a href="./licenses/project-cc-by-4.0.txt">CC BY 4.0 attribution notice</a></p>
         <details><summary>Third-party license notices</summary>
-          <ul>{[['manrope','Manrope'],['geist','Geist'],['jetbrains-mono','JetBrains Mono'],['react','React'],['react-dom','React DOM'],['katex','KaTeX']].map(([id,name])=><li key={id}><a href={`./licenses/${id}.txt`}>{name}</a></li>)}</ul>
+          <ul>{[['manrope','Manrope'],['geist','Geist'],['jetbrains-mono','JetBrains Mono'],['react','React'],['react-dom','React DOM'],['katex','KaTeX'],['three','Three.js']].map(([id,name])=><li key={id}><a href={`./licenses/${id}.txt`}>{name}</a></li>)}</ul>
         </details></section>
       <section className="reading-section"><h2>Preferences and project links</h2><p>Appearance and audio preferences stay on this device. Session exports are created when requested.</p>
         <div className="actions"><Appreciation/><a className="button secondary" href={route('motion')}>Genesis Motion</a></div></section>

@@ -2,7 +2,7 @@ import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {Icon} from '../components/ui';
 import {Magnetic} from '../motion';
 import {route} from '../data/catalog';
-const Spatial=lazy(()=>import('./Spatial'));
+const Spatial=lazy(()=>import('../graphics/Sculpture'));
 
 const entrances=[
   ['architectures','Architectures','Meet the systems behind the experiments.','layers'],
