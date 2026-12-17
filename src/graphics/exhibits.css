@@ -7,3 +7,6 @@
 :root[data-theme=dark] .exhibit-canvas{background:radial-gradient(ellipse at 45% 28%,#293f4a,#172431 72%,#131d28)}
 .exhibit-canvas-controls{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
 .exhibit-canvas-note{color:var(--muted);font-size:.83rem}
+.eden-canvas{border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:12px}
+.eden-canvas .eden-world{position:absolute;inset:0}
+.eden-spatial .exhibit-canvas-controls button[aria-pressed=true]{border-color:var(--accent)}

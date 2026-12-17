@@ -1,8 +1,10 @@
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {ResourceState,Select,Slider,Table,useResource} from '../components/ui';
 import {asset} from '../data/catalog';
 import {useEngine} from '../engines/useEngine';
 import './simulation.css';
+
+const EdenWorld=lazy(()=>import('../graphics/EdenWorld'));
 
 const directions=['North','East','South','West'];
 const frozen=['AEON','AEON-S','AEON-S2-K1','AEON-S2-K5','ADAM'];
@@ -52,6 +54,7 @@ export default function Autonomous(){
  const complete=episode!==null&&index===episode.steps.length;
  const advancing=playing&&episode!==null&&!complete;
  const frame=index?episode.steps[index-1]:initial;
+ const worldFallback=frame?<World frame={frame} walls={initial.walls} speed={speed}/>:null;
  const counts=[0,0,0,0];
  for(let i=0;i<index;i++) counts[episode.steps[i].action]++;
 
@@ -120,7 +123,9 @@ export default function Autonomous(){
    </Select>}
   </div>
   <div className="osc-layout">
-   {frame?<World frame={frame} walls={initial.walls} speed={speed}/>:<ResourceState resource={resource}/>}
+   {frame?<Suspense fallback={worldFallback}>
+    <EdenWorld frame={frame} walls={initial.walls} speed={speed} fallback={worldFallback}/>
+   </Suspense>:<ResourceState resource={resource}/>}
    <div className="osc-controls"><h3>Observe a lifetime</h3>
     {isRecorded&&<p>These decisions were computed by Python and saved for playback.</p>}
     {!isRecorded&&<p>{provenance}</p>}
