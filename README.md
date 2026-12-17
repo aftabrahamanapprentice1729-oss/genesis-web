@@ -1,4 +1,4 @@
-# PROJECT GENESIS — Research Preview v0.1
+# PROJECT GENESIS — Research Preview v0.2
 
 The Cognitive Observatory provides a scientific archive, bounded browser experiments and a separately launched loopback integration with the original Python research.
 

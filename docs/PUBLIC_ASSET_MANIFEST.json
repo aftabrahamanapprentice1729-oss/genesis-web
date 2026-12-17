@@ -1,5 +1,5 @@
 {
-  "state": "candidate-awaiting-owner-approval",
+  "state": "owner-approved-website-release",
   "files": [
     {
       "path": "public/assets/genesis.svg",
