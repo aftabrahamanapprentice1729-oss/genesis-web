@@ -1447,6 +1447,152 @@
       "source": "trusted original EDEN checkpoint numerical derivative"
     },
     {
+      "path": "public/models/eden-chronos.json",
+      "bytes": 121427,
+      "sha256": "4ec6a543dbc734b0de06562bdb307b71e1480e8da7619e193b921652a0edfb48",
+      "shape": {
+        "objects": 4,
+        "arrays": 365,
+        "numeric_or_boolean": 8966,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "controller",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
+      "path": "public/models/eden-equinox-s.json",
+      "bytes": 260040,
+      "sha256": "0770539378cee95634c507b62969e3cbce3ab1c5a1d9624ad2d7b632a2b81e90",
+      "shape": {
+        "objects": 5,
+        "arrays": 563,
+        "numeric_or_boolean": 15497,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "calibration",
+        "checkpoint",
+        "controller",
+        "equinox",
+        "memory",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
+      "path": "public/models/eden-equinox.json",
+      "bytes": 121851,
+      "sha256": "eb5071afc0733502e942705cdfac0af542ca009b0067f7e8502736fd9be23647",
+      "shape": {
+        "objects": 4,
+        "numeric_or_boolean": 8969,
+        "arrays": 239,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "controller",
+        "equinox",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
+      "path": "public/models/eden-extension-evidence.json",
+      "bytes": 16809,
+      "sha256": "9e238b0867dd150c34711541b0e410f85527be088f6a994dc4af9573679f726b",
+      "shape": {
+        "objects": 116,
+        "arrays": 4,
+        "strings": 228,
+        "numeric_or_boolean": 700
+      },
+      "top_level_fields": [
+        "protocol",
+        "runs"
+      ],
+      "source": "post-v0.1 standalone EDEN Python evaluation evidence"
+    },
+    {
+      "path": "public/models/eden-fracta.json",
+      "bytes": 117525,
+      "sha256": "5552e597bec85b68fc88b88d27f419af707cfd85eee0522ba61468e68e94246a",
+      "shape": {
+        "objects": 4,
+        "numeric_or_boolean": 8781,
+        "arrays": 236,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "controller",
+        "lif",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
+      "path": "public/models/eden-nexus.json",
+      "bytes": 117501,
+      "sha256": "483c1bc03c84fc252fc565b45f8b666a5daa17b696e9a0493641c985835b3365",
+      "shape": {
+        "objects": 4,
+        "numeric_or_boolean": 8781,
+        "arrays": 236,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "controller",
+        "lif",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
+      "path": "public/models/eden-rate-s.json",
+      "bytes": 274114,
+      "sha256": "849d19ff54af99140f4fb875bf15cda9625b9d87b2eef6788fc83d3d785a3c6f",
+      "shape": {
+        "objects": 5,
+        "arrays": 301,
+        "numeric_or_boolean": 12870,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "controller",
+        "encoder",
+        "memory",
+        "rate",
+        "readout",
+        "sensors",
+        "signs"
+      ],
+      "source": "post-v0.1 standalone EDEN numerical readout and native core"
+    },
+    {
       "path": "public/models/eden-recordings.json",
       "bytes": 382983,
       "sha256": "b86490502c8fbcdce174ba9aec8ecd9a6e44da4822ff3df36bf4c4f0fc831e2a",
@@ -1465,6 +1611,34 @@
         "continuation"
       ],
       "source": "original Python EDEN inference recordings"
+    },
+    {
+      "path": "public/models/eden-trinity-s.json",
+      "bytes": 1221468,
+      "sha256": "868f418e5a26261cbbe77b5478c6a85465a3c8215fe8573fd19ae2b37f7269e0",
+      "shape": {
+        "objects": 9,
+        "arrays": 1002,
+        "numeric_or_boolean": 64057,
+        "strings": 5
+      },
+      "top_level_fields": [
+        "architecture",
+        "checkpoint",
+        "chronos",
+        "controller",
+        "encoder",
+        "equinox",
+        "features",
+        "gateDistance",
+        "memory",
+        "presentations",
+        "rate",
+        "sensors",
+        "signs",
+        "weights"
+      ],
+      "source": "trusted archived EDEN-0007 checkpoint numerical derivative"
     },
     {
       "path": "public/models/eden-worlds.json",

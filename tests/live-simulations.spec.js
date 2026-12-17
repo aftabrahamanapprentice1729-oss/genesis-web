@@ -47,7 +47,7 @@ test('Public EDEN computes two policies on the same seed with every local engine
  const actions=page.getByText(/Actions taken/);
  await expect(world).toBeVisible();
  await expect(actions).toHaveText('Actions taken 0');
- await expect(models.locator('option[value="TRINITY-S"]')).toBeDisabled();
+ await expect(models.locator('option').filter({hasText:'TRINITY-S'})).toBeEnabled();
  await start.click();
  await expect(page.getByText(/Chose (North|East|South|West)/)).toBeVisible({timeout:10000});
  await page.getByRole('button',{name:'Pause',exact:true}).click();
@@ -72,6 +72,25 @@ test('Public EDEN computes two policies on the same seed with every local engine
  await page.getByLabel('World seed').selectOption('47001');
  await expect(comparison).toHaveCount(0);
  expect(localRequests).toEqual([]);
+});
+
+test('EDEN runs archived TRINITY and all six experimental readouts',async({page})=>{
+ await page.goto('./#/sideways/eden');
+ const models=page.getByLabel('EDEN architecture');
+ const start=page.getByRole('button',{name:'Start',exact:true});
+ for(const [model,label] of [
+  ['TRINITY-S','Archived EDEN-0007 policy'],
+  ...['NEXUS','FRACTA','EQUINOX','EQUINOX-S','RATE-S','CHRONOS']
+    .map(name=>[name,'Post-v0.1 experimental readout']),
+ ]){
+  await models.selectOption(model);
+  await expect(page.getByText(label,{exact:true})).toBeVisible();
+  const requested=page.waitForResponse(response=>response.url().endsWith(`/models/eden-${model.toLowerCase()}.json`));
+  await start.click();
+  expect((await requested).ok()).toBeTruthy();
+  await page.getByRole('button',{name:'Show final result'}).click({timeout:10000});
+  await expect(page.getByRole('row',{name:new RegExp(`^${model} `)})).toBeVisible();
+ }
 });
 
 test('EDEN recorded mode plays genuine saved Python frames separately',async({page})=>{

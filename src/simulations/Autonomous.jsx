@@ -5,16 +5,8 @@ import {useEngine} from '../engines/useEngine';
 import './simulation.css';
 
 const directions=['North','East','South','West'];
-const architectures=['AEON','AEON-S','AEON-S2-K1','AEON-S2-K5','ADAM'];
-const unavailable={
- NEXUS:'Standalone recurrent spiking system without an EDEN action readout.',
- FRACTA:'Standalone fractal spiking system without an EDEN action readout.',
- EQUINOX:'Oscillator dynamics without an EDEN action policy.',
- 'EQUINOX-S':'Oscillatory associative memory without an EDEN action policy.',
- 'RATE-S':'Rate and associative dynamics without an EDEN action policy.',
- CHRONOS:'Temporal encoding without an EDEN action policy.',
- 'TRINITY-S':'The frozen checkpoint predicts symbols and has no movement policy.',
-};
+const frozen=['AEON','AEON-S','AEON-S2-K1','AEON-S2-K5','ADAM'];
+const experimental=['NEXUS','FRACTA','EQUINOX','EQUINOX-S','RATE-S','CHRONOS'];
 const modes={
  browser:'Live browser simulation · checkpoint-derived',
  native:'Native Python execution · optional local engine',
@@ -50,6 +42,9 @@ export default function Autonomous(){
  const [food,setFood]=useState(18);
  const [results,setResults]=useState({});
  const isRecorded=mode==='recorded';
+ const original=frozen.includes(architecture);
+ const provenance=original?'Original frozen EDEN policy':
+  architecture==='TRINITY-S'?'Archived EDEN-0007 policy':'Post-v0.1 experimental readout';
  const recordings=useResource(isRecorded?'models/eden-recordings.json':null);
  const resource=isRecorded?recordings:worlds;
  const world=isRecorded?recordings.data?.[recording]?.initial:worlds.data?.[seed];
@@ -108,14 +103,17 @@ export default function Autonomous(){
   </div>
   <div className="eden-selectors">
    {isRecorded?<Select label="Recorded session" value={recording} onChange={value=>change(setRecording,value)}>
-    {architectures.map(name=><option key={name} value={name}>{name} · world 47000</option>)}
+    {frozen.map(name=><option key={name} value={name}>{name} · world 47000</option>)}
     <option value="continuation">AEON · original checkpoint continuation</option>
    </Select>:<Select label="EDEN architecture" value={architecture} onChange={value=>change(setArchitecture,value)}>
-    {architectures.map(name=><option key={name}>{name}</option>)}
-    {Object.keys(unavailable).map(name=><option key={name} value={name} disabled>{name} · unavailable</option>)}
+    <optgroup label="Original frozen EDEN policies">{frozen.map(name=><option key={name}>{name}</option>)}</optgroup>
+    <optgroup label="Archived EDEN-0007 policy" disabled={mode==='native'}><option>TRINITY-S</option></optgroup>
+    <optgroup label="Post-v0.1 experimental readouts" disabled={mode==='native'}>
+     {experimental.map(name=><option key={name}>{name}</option>)}
+    </optgroup>
    </Select>}
    <Select label="Execution mode" value={mode} onChange={value=>change(setMode,value)}>
-    {Object.entries(modes).map(([id,label])=><option key={id} value={id}>{label}</option>)}
+    {Object.entries(modes).map(([id,label])=><option key={id} value={id} disabled={id==='native'&&!original}>{label}</option>)}
    </Select>
    {!isRecorded&&<Select label="World seed" value={seed} onChange={value=>change(setSeed,value)}>
     {Object.keys(worlds.data??{}).map(value=><option key={value}>{value}</option>)}
@@ -125,6 +123,7 @@ export default function Autonomous(){
    {frame?<World frame={frame} walls={initial.walls} speed={speed}/>:<ResourceState resource={resource}/>}
    <div className="osc-controls"><h3>Observe a lifetime</h3>
     {isRecorded&&<p>These decisions were computed by Python and saved for playback.</p>}
+    {!isRecorded&&<p>{provenance}</p>}
     <div className="actions">
      <button className="primary" disabled={!world||engine.busy} onClick={start}>{engine.busy?'Computing…':'Start'}</button>
      <button className="secondary" disabled={!episode||complete} onClick={()=>setPlaying(!playing)}>{advancing?'Pause':'Resume'}</button>
@@ -163,10 +162,9 @@ export default function Autonomous(){
   <details><summary>Policy provenance and comparison limits</summary>
    <p>Browser Start computes a new lifetime in a Web Worker, then shows the computed steps at the chosen speed. The browser ports the frozen numerical policies and EDEN food, collision, sensing and energy rules. Six world seeds carry NumPy-compatible random streams.</p>
    <p>Matched runs begin with 60 energy, six food items and a 300-step age limit. Juvenile support is disabled. AEON variants carry recurrent and associative state from age-600 checkpoints trained with brain seed 46 in world 47000. ADAM uses archived EDEN-0005C juvenile weights from brain seed 42 and world 45000, with fresh electrical state. AEON routes sensory features in parallel. AEON-S uses a serial memory pathway. AEON-S2 uses gated serial processing with one or five presentations. These individual runs cannot establish model superiority.</p>
-   {episode&&<p>Checkpoint <code className="checksum">{episode.checkpoint.path} · SHA-256 {episode.checkpoint.sha256}</code></p>}
-  </details>
-  <details><summary>Unavailable architecture policies</summary>
-   <dl>{Object.entries(unavailable).map(([name,reason])=><div key={name}><dt>{name}</dt><dd>{reason}</dd></div>)}</dl>
+   <p>TRINITY-S here uses the archived EDEN-0007 common controller and serial TRINITY core. NEXUS, FRACTA, EQUINOX, EQUINOX-S, RATE-S, and CHRONOS carry new movement readouts fitted to the same teacher demonstrations. Each experimental readout acts on its own core's activity. Only the original frozen agents are exposed through the optional local Python service.</p>
+   <p><a href={asset('models/eden-extension-evidence.json')} download>Download the post-v0.1 held-out results</a></p>
+   {episode&&<p>{episode.checkpoint.kind??'Checkpoint'} <code className="checksum">{episode.checkpoint.path} · SHA-256 {episode.checkpoint.sha256}</code></p>}
   </details>
  </section>;
 }

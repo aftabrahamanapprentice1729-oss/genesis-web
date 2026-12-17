@@ -1,4 +1,4 @@
-// Inference port for the frozen ADAM and AEON developmental policies.
+// Inference port for EDEN's frozen policies and standalone readout extension.
 const dot = (left, right) => left.reduce((sum, value, index) => sum + value * right[index], 0);
 const norm = values => Math.sqrt(dot(values, values));
 const normalized = (values, minimum) => values.map(value => value / minimum);
@@ -14,9 +14,7 @@ const project = (values, matrix) => {
 const clip = (value, low, high) => Math.min(high, Math.max(low, value));
 const bipolar = value => value >= 0 ? 1 : -1;
 
-function adamFeatures(state, observation, energy, ate) {
-  const fraction = clip(energy / 100, 0, 1);
-  const input = rows(state.input, [...observation, 0, 0, 0]).map(value => .05 + .35 * value);
+function lifWindow(state, input) {
   const counts = new Float64Array(input.length);
   const spikes = new Float64Array(input.length);
   for (let tick = 0; tick < state.window / state.dt; tick++) {
@@ -36,7 +34,13 @@ function adamFeatures(state, observation, energy, ate) {
     }
     state.current = state.current.map((value, i) => value * state.synapticDecay + dot(state.synapses[i], spikes));
   }
-  const rates = counts.map(count => clip(count * 1000 / state.window / 200, 0, 1));
+  return counts;
+}
+
+function adamFeatures(state, observation, energy, ate) {
+  const fraction = clip(energy / 100, 0, 1);
+  const input = rows(state.input, [...observation, 0, 0, 0]).map(value => .05 + .35 * value);
+  const rates = lifWindow(state, input).map(count => clip(count * 1000 / state.window / 200, 0, 1));
   const direct = normalized(observation, Math.max(norm(observation), 1e-12));
   const recurrent = normalized(rates, Math.max(norm(rates), 1e-12));
   return [...direct, ...recurrent.map(value => .5 * value), .5 * fraction, .5 * Number(fraction < .30), .5 * Number(ate)];
@@ -67,10 +71,11 @@ function sensoryCurrent(value) {
   return (.08 + .36) / 2 + (.36 - .08) / 2 * value;
 }
 
-function equinox(state, pattern) {
-  const drive = pattern.map(value => .035 * sensoryCurrent(value) / .28);
+function equinox(state, current, collect = false) {
+  const drive = current.map(value => .035 * value / .28);
   let re = Float64Array.from(state.real), im = Float64Array.from(state.imaginary);
   let nextRe = new Float64Array(re.length), nextIm = new Float64Array(im.length);
+  const average = collect ? new Float64Array(2 * re.length) : null;
   for (let tick = 0; tick < state.steps; tick++) {
     for (let i = 0; i < re.length; i++) {
       const row = state.connectivity[i];
@@ -87,33 +92,52 @@ function equinox(state, pattern) {
     }
     [re, nextRe] = [nextRe, re];
     [im, nextIm] = [nextIm, im];
+    if (average && (tick + 1) % state.interval === 0) {
+      for (let i = 0; i < re.length; i++) {
+        average[i] += re[i];
+        average[i + re.length] += im[i];
+      }
+    }
   }
   state.real = re;
   state.imaginary = im;
-  return [...re, ...im];
+  return average ? average.map(value => value / (state.steps / state.interval)) : [...re, ...im];
+}
+
+function rateWindow(rate, pattern) {
+  const drive = pattern.map(value => (1 - rate.decay) * sensoryCurrent(value));
+  for (let tick = 0; tick < 5; tick++) {
+    rate.state = rate.state.map((value, i) => rate.decay * value + drive[i]);
+  }
+  return rate.state;
+}
+
+function encodeRate(state, encoder) {
+  const input = state.map((value, i) => (value - encoder.mean[i]) / encoder.std[i]);
+  return project([...input, 1], encoder.weights).map(bipolar);
+}
+
+function recall(memory, cue) {
+  let recalled = cue;
+  for (let tick = 0; tick < 4; tick++) {
+    recalled = rows(memory, recalled).map((value, i) => bipolar(value + .35 * cue[i]));
+  }
+  return recalled;
 }
 
 function rateCode(model, pattern) {
-  const drive = pattern.map(value => (1 - model.rate.decay) * sensoryCurrent(value));
   const votes = new Int8Array(pattern.length);
-  const encoder = model.encoder;
   for (let presentation = 0; presentation < model.presentations; presentation++) {
-    for (let tick = 0; tick < 5; tick++) {
-      model.rate.state = model.rate.state.map((value, i) => model.rate.decay * value + drive[i]);
-    }
-    const input = model.rate.state.map((value, i) => (value - encoder.mean[i]) / encoder.std[i]);
-    project([...input, 1], encoder.weights).forEach((value, i) => { votes[i] += bipolar(value); });
+    encodeRate(rateWindow(model.rate, pattern), model.encoder).forEach((value, i) => { votes[i] += value; });
   }
   const cue = Array.from(votes, bipolar);
   if (!model.memory) return cue;
-  let recalled = cue;
-  for (let tick = 0; tick < 4; tick++) {
-    recalled = rows(model.memory, recalled).map((value, i) => bipolar(value + .35 * cue[i]));
-  }
+  const recalled = recall(model.memory, cue);
   const field = rows(model.memory, recalled);
   const alignment = dot(field, recalled) / Math.max(norm(field) * norm(recalled), 1e-12);
   const distance = recalled.filter((value, i) => value !== cue[i]).length / cue.length;
-  return alignment >= .8 && distance <= (model.features.bridge ? .125 : .30) ? recalled : cue;
+  const limit = model.gateDistance ?? (model.features.bridge ? .125 : .30);
+  return alignment >= .8 && distance <= limit ? recalled : cue;
 }
 
 const standardize = (values, model, limit) => values.map((value, i) =>
@@ -124,19 +148,26 @@ function reducePca(values, model) {
     .map((value, i) => clip(value / model.scale[i], -6, 6));
 }
 
-function residualFeatures(model, observation) {
-  const pattern = model.sensors.map((sensor, i) => (2 * observation[sensor] - 1) * model.signs[i]);
-  const code = rateCode(model, pattern);
-  const stimulus = model.architecture === 'AEON' ? pattern : code;
-  const c = chronos(model.chronos, stimulus);
-  const e = equinox(model.equinox, stimulus);
-  const f = model.features;
+const sensoryPattern = (model, observation) =>
+  model.sensors.map((sensor, i) => (2 * observation[sensor] - 1) * model.signs[i]);
+
+function fusionFeatures(f, c, e, clipLimit) {
   const compressed = [...reducePca(c, f.chronos), ...reducePca(e, f.equinox)];
   const expanded = [...compressed];
   for (let i = 0; i < compressed.length; i++) {
     for (let j = i; j < compressed.length; j++) expanded.push(compressed[i] * compressed[j]);
   }
-  const projected = project(standardize(expanded, f, f.bridge ? 8 : 6), f.projection);
+  return project(standardize(expanded, f, clipLimit), f.projection);
+}
+
+function residualFeatures(model, observation) {
+  const pattern = sensoryPattern(model, observation);
+  const code = rateCode(model, pattern);
+  const stimulus = model.architecture === 'AEON' ? pattern : code;
+  const c = chronos(model.chronos, stimulus);
+  const e = equinox(model.equinox, stimulus.map(sensoryCurrent));
+  const f = model.features;
+  const projected = fusionFeatures(f, c, e, f.bridge ? 8 : 6);
   const z = f.bridge
     ? project(projected, f.bridge).map(Math.tanh)
     : [...normalized(projected.map(Math.tanh), Math.sqrt(48)),
@@ -144,7 +175,50 @@ function residualFeatures(model, observation) {
   return normalized(z, Math.max(1, norm(z)));
 }
 
+function trinityActionValues(model, observation, energy, ate) {
+  const forwarded = rateCode(model, sensoryPattern(model, observation));
+  const c = chronos(model.chronos, forwarded);
+  const e = equinox(model.equinox, forwarded.map(sensoryCurrent));
+  const fused = fusionFeatures(model.features, c, e, 8);
+  const body = [...normalized(observation, Math.max(norm(observation), 1e-12)),
+    .5 * energy / 100, .5 * Number(energy < 30), .5 * Number(ate)];
+  const features = normalized(fused, Math.max(1, norm(fused))).map(value => .5 * value);
+  const padding = Array(model.weights[0].length - body.length - features.length).fill(0);
+  return rows(model.weights, [...body, ...features, ...padding]);
+}
+
+function standaloneFeatures(model, pattern) {
+  if (model.lif) {
+    const counts = lifWindow(model.lif, pattern.map(sensoryCurrent));
+    return [...counts.map(count => count / 20), ...model.lif.voltage.map(v => (v + 70) / 15)];
+  }
+  if (model.chronos) return chronos(model.chronos, pattern);
+  if (model.rate) {
+    const raw = rateWindow(model.rate, pattern);
+    return [...raw, ...recall(model.memory, encodeRate(raw, model.encoder))];
+  }
+  if (model.architecture === 'EQUINOX') return equinox(model.equinox, pattern.map(sensoryCurrent));
+  const prior = model.previousActivity ?? Array(pattern.length).fill(0);
+  const current = rows(model.memory, prior).map((value, i) =>
+    clip(sensoryCurrent(pattern[i]) + .025 * Math.tanh(value), 0, .50));
+  const average = equinox(model.equinox, current, true);
+  const {scale, center, direction} = model.calibration;
+  model.previousActivity = pattern.map((_, i) =>
+    clip((average[i] / scale[i][0] - center[i][0]) * direction[i][0] +
+         (average[i + pattern.length] / scale[i][1] - center[i][1]) * direction[i][1], -1, 1));
+  return [...model.equinox.real, ...model.equinox.imaginary, ...model.previousActivity];
+}
+
+function extensionActionValues(model, observation) {
+  const raw = standaloneFeatures(model, sensoryPattern(model, observation));
+  const readout = model.readout;
+  const p = project(normalized(raw, Math.max(1, norm(raw))), readout.projection);
+  return project([...standardize(p, readout, 8), 1], readout.weights);
+}
+
 export function edenActionValues(model, observation, energy, ate) {
+  if (model.controller === 'trinity-archived') return trinityActionValues(model, observation, energy, ate);
+  if (model.controller === 'extension-ridge') return extensionActionValues(model, observation);
   const x = adamFeatures(model.adam, observation, energy, ate);
   const base = rows(model.adam.weights, x);
   if (!model.residual) return base;

@@ -6,7 +6,7 @@ import {runEden} from '../src/engines/eden.js';
 
 const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url)));
 const worlds = await json('../public/models/eden-worlds.json');
-const cases = await json('./eden-parity.json');
+const cases = [...await json('./eden-parity.json'), ...await json('./eden-extension-parity.json')];
 const models = new Map();
 for (const {architecture} of cases) {
   if (!models.has(architecture)) models.set(architecture, await json(`../public/models/eden-${architecture.toLowerCase()}.json`));

@@ -60,3 +60,5 @@ The production build and 12 scientific regression checks passed. Across the prod
 ## Public EDEN
 
 EDEN defaults to browser inference for AEON, AEON-S, AEON-S2-K1, AEON-S2-K5 and ADAM. The same six world seeds and food energy settings are available across models. The original Python adapter and six labeled recorded sessions remain available. See [EDEN model scope and parity](docs/EDEN.md).
+
+The [post-v0.1 extension](docs/EDEN_EXTENSION.md) adds six standalone experimental readouts and the archived EDEN-0007 TRINITY-S policy. The new policies were fitted and evaluated in an independent extension using the frozen research code. The 42 new browser reference cases passed full-trajectory and action-value parity.
