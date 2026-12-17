@@ -3,20 +3,48 @@ import {Download,Heading,Icon,ResourceState,useResource} from '../components/ui'
 import Equation from '../components/Equation';
 import {architectureNotes,mechanisms} from '../data/architectures';
 import {route} from '../data/catalog';
+import CoreExhibit from '../architectures/CoreExhibit';
+import Pathway from '../architectures/Pathway';
+import ProfileEvidence from '../architectures/ProfileEvidence';
+import {cores} from '../architectures/topology';
+import '../styles/cores.css';
 
 function Diagram({paths}) {
   const [selected,setSelected]=useState(paths[0][0]);
   const [label,equation,meaning]=mechanisms[selected];
   return <section className="instrument lab-instrument">
-    <span className="mode">Conceptual structure diagram</span><h2>Follow the signal</h2>
-    <p>Choose a component to inspect the governing update and what its variables represent.</p>
+    <span className="mode">Conceptual structure diagram</span><h2>Explore the components</h2>
     <div className="signal-diagram" aria-label="Architecture signal paths">
       {paths.map((branch,i)=><ol className="signal-path" key={branch.join(':')} aria-label={`Signal path ${i+1}`}>
         {branch.map(id=><li key={id}><button aria-pressed={id===selected} onClick={()=>setSelected(id)}>{mechanisms[id][0]}</button></li>)}
       </ol>)}
     </div>
-    <h3>{label}</h3><Equation>{equation}</Equation><p>{meaning}</p>
+    <h3>{label}</h3><p>{meaning}</p><details><summary>Mathematics</summary><Equation>{equation}</Equation></details>
   </section>;
+}
+
+function Collection({items}){
+  const progression=[
+    ['Spikes and structure',['ADAM','NEXUS','FRACTA']],
+    ['Continuous and temporal dynamics',['RATE-S','EQUINOX','EQUINOX-S','CHRONOS']],
+    ['Contextual integration',['AEON-S','AEON-S2-K1','AEON-S2-K5']],
+  ];
+  return <>
+    <div className="core-showcase">
+      {Object.entries(cores).map(([id,core])=><a key={id} href={route('architectures',id)} className="core-feature">
+        <div className="core-stage" aria-hidden="true"><Pathway architecture={id} core={core}/></div>
+        <div className="core-feature-copy"><span className="mode">{core.tag}</span><h2 style={{viewTransitionName:`architecture-${id}`}}>{id}</h2>
+          <p>{core.description}</p><span className="text-link">Explore the core <Icon name="diagonal" size={16}/></span></div>
+      </a>)}
+    </div>
+    {progression.map(([label,ids])=><section className="core-collection" key={label}>
+      <h2>{label}</h2><div className="research-list">{ids.map(id=>{
+        const item=items.find(row=>row.id===id);
+        return <a key={id} href={route('architectures',id)} className="research-row"><h2 style={{viewTransitionName:`architecture-${id}`}}>{id}</h2><p>{item.native_path}</p><Icon name="diagonal"/></a>;
+      })}</div>
+    </section>)}
+    <Download path="data/ARCHITECTURE_INDEX.json">Architecture index</Download>
+  </>;
 }
 
 export default function Architectures({parts}) {
@@ -25,26 +53,24 @@ export default function Architectures({parts}) {
   if(!data.data)return <div className="wrap page"><ResourceState resource={data}/></div>;
   const current=data.data.items.find(item=>item.id===parts[1]);
   const note=architectureNotes[current?.id];
+  const core=cores[current?.id];
   const candidates=['AEON','TRINITY-S','AEON-S2-K1'];
-  return <div className="wrap page">
-    <Heading label="Architecture library" transition={current?`architecture-${current.id}`:undefined} title={current?.id??'Architectures of cognition'}>{current?.native_path??'Explore the native paths from recurrent spikes to contextual integration.'}</Heading>
+  const checkpoints=release.data?.checkpoints?.filter(row=>row.candidate===current?.id||row.architecture===current?.id||row.path?.toUpperCase().includes(current?.id))??[];
+  return <div className="wrap page core-page">
+    {current&&<a className="text-link core-back" href={route('architectures')}>All architectures</a>}
+    <Heading label={core?.tag??'GENESIS architecture library'} transition={current?`architecture-${current.id}`:undefined}
+      title={current?.id??'Living neural cores'}>{core?.description??current?.native_path??'Send a signal through an architecture and follow how it becomes a prediction or action.'}</Heading>
     {current?<>
-      <a className="text-link" href={route('architectures')}>All architectures</a>
-      <div className="metadata-grid"><div><h3>Origin</h3><p>{current.origin}</p></div><div><h3>Native dimensions</h3><p>{note.dimensions}</p></div>
-        <div><h3>Research motivation</h3><p>{note.motivation}</p></div><div><h3>Evidence boundary</h3><p>{note.limits}</p></div></div>
-      <Diagram key={current.id} paths={note.paths}/>
-      <section className="instrument lab-instrument"><h2>Sources and experiments</h2><p>Implementation <code>{current.source}</code></p>
+      {core?<CoreExhibit key={current.id} architecture={current.id} item={current} note={note}/>:
+        <><ProfileEvidence key={current.id} item={current} note={note}/><Diagram key={current.id} paths={note.paths}/></>}
+      <section className="instrument lab-instrument"><h2>Sources and experiments</h2>
+        <p>{note.motivation}</p><p>Origin {current.origin}. {note.dimensions} {note.limits}</p>
+        <p>Implementation <code>{current.source}</code></p>
         <div className="actions"><a className="button primary" href={candidates.includes(current.id)?route('laboratory','think','live',current.id):route('sideways',note.lab)}>Open laboratory <Icon name="diagonal"/></a>
           <a className="button secondary" href={route('laboratory','recordings',current.dataset)}>Inspect recording</a></div>
-        {!!release.data?.checkpoints?.filter(row=>row.candidate===current.id||row.architecture===current.id||row.path?.toUpperCase().includes(current.id)).length&&
-          <details><summary>Release checkpoint identities</summary>
-            {release.data.checkpoints.filter(row=>row.candidate===current.id||row.architecture===current.id||row.path?.toUpperCase().includes(current.id))
-              .map(row=><p key={row.sha256}><code className="checksum">{row.checkpoint_file} · seed {row.brain_seed} · {row.sha256}</code></p>)}
-          </details>}
+        {checkpoints.length>0&&<details><summary>Release checkpoint identities</summary>
+          {checkpoints.map(row=><p key={row.sha256}><code className="checksum">{row.checkpoint_file} · seed {row.brain_seed} · {row.sha256}</code></p>)}</details>}
       </section>
-    </>:<div className="research-list">{data.data.items.map(item=><a key={item.id} href={route('architectures',item.id)} className="research-row">
-      <h2 style={{viewTransitionName:`architecture-${item.id}`}}>{item.id}</h2><p>{item.native_path}</p><Icon name="diagonal"/></a>)}
-      <Download path="data/ARCHITECTURE_INDEX.json">Architecture index</Download>
-    </div>}
+    </>:<Collection items={data.data.items}/>}
   </div>;
 }

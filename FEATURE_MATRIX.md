@@ -3,7 +3,7 @@
 | Area | Available locally | Coverage limits |
 |---|---|---|
 | Overview | Eight editorial chapters, conceptual hero, live LIF and GCB-1 comparison | Evidence in linked recordings and panels |
-| Architectures | 12 profiles, component equations, source records and interactive native pathways | Full initialization and parameter inventories vary by model. Cross-model synchronized whole-network telemetry is unavailable |
+| Architectures | 12 profiles. AEON and TRINITY-S source-derived animated conduits, component inspection, guide, recorded endpoint playback, checkpoint-derived browser input and evidence. Other profiles reuse architecture-specific handoff exhibits | Signal flow is explanatory, with separate recorded playback. Full-fidelity interactive telemetry for every stage and model remains unavailable |
 | Observe | Bayesian acquisition, noise, erasure, distractor, abstention, evidence table and recorded comparisons | Standalone channel demo. Native reconstruction and calibrated benchmark cases are recorded |
 | Remember | Fresh native frame inspection, persistent, slow-decay, overwrite and one-hot associative retrieval | Continuous native delay, explicit history and learned relevance comparisons use archived studies |
 | Imagine and Think | Three checkpoint-derived browser encoders, native local Python encoders, learned ridge and relational planners, new goals, branch inspection, execution and separate browser feedback | Clean discrete workbench. Browser inputs use a bounded frame vocabulary. History/reservoir comparisons are available in benchmark scorecards |

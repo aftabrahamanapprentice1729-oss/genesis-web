@@ -30,3 +30,9 @@ The Journey now introduces the spark hypothesis through a spatial scene, then fo
 Genesis Ink reveals the destination theme from the selected theme control. Genesis Atmosphere adds continuous, opt-in procedural harmony and independent volume controls. The About page uses an editable owner profile with authorship and licensing pending.
 
 Production build, 12 scientific checks and 13 Chromium tests passed. Two optional local Python cases were outside this frontend run. Desktop and mobile screenshots and a mid-transition capture were inspected. See [WEB-0002A implementation and verification](docs/WEB-0002A.md).
+
+## WEB-0002B · Living neural cores
+
+The library now leads with interactive AEON and TRINITY-S structures derived from the creator’s original SVGs. AEON preserves the parallel processors and separate ADAM value route. TRINITY-S shows encoded input and gated context upstream of CHRONOS and EQUINOX. Each flagship supports timed guided flow, component inspection, recorded endpoint playback and checkpoint-derived browser frame processing. Other profiles link to or embed existing architecture-specific evidence. Scientific data and execution implementations remain in place.
+
+The build, 12 scientific checks and seven focused Chromium checks passed. The moving pulses, offscreen suspension and both visual themes were inspected, along with the mobile layout and a recorded animation. See [WEB-0002B implementation and verification](docs/WEB-0002B.md).
