@@ -64,6 +64,6 @@ test('Mobile architecture remains viewport-contained and opens the actual connec
   await expect(page.getByRole('heading',{name:'EQUINOX',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
   await page.goto('./#/architectures/NEXUS');
-  await page.getByText('Open an architecture-specific exhibit',{exact:true}).click();
+  await page.getByText('Research evidence',{exact:true}).click();
   await expect(page.getByLabel('Inspect recorded node')).toBeVisible();
 });

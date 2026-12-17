@@ -37,10 +37,14 @@ The library now leads with interactive AEON and TRINITY-S structures derived fro
 
 The build, 12 scientific checks and seven focused Chromium checks passed. The moving pulses, offscreen suspension and both visual themes were inspected, along with the mobile layout and a recorded animation. See [WEB-0002B implementation and verification](docs/WEB-0002B.md).
 
-## WEB-0002C · Interactive simulations in progress
+## WEB-0002C · Interactive neural laboratories
 
 EQUINOX now has a live twelve-state educational oscillator simulation using the original Euler-then-rotation equation, adjustable growth, frequency, coupling and stimulus, plus a parallel uncoupled comparison. The autonomous Sideways EDEN experience runs the original checkpointed AEON policy through a separate local engine process on port 8766 and plays its resulting observations and actions. Existing manual EDEN control remains available. EQUINOX is reachable from the AEON and TRINITY component inspectors.
 
-Remaining work includes individual live ADAM, CHRONOS, RATE-S, NEXUS, FRACTA and EQUINOX-S simulations and their direct component links, browser-based validated autonomous execution, and further visual refinement. The autonomous local implementation evaluates a bounded 80-step segment before playback. Learning is disabled and no online server sessions are retained.
+ADAM now exposes excitation, inhibition and spike threshold through a three-cell teaching circuit. NEXUS and FRACTA run a live refractory spiking model on their exported 64-node positions and signed connections. CHRONOS shows how four isolated time constants retain a pulse. RATE-S and EQUINOX-S can learn a visitor-selected pattern and attempt to recover hidden cells from a partial cue. Their displays report the current computed match count. EQUINOX-S shows the underlying oscillator phase as well.
 
-Verification completed with `pnpm build` and `GENESIS_TEST_AUTONOMOUS=1 pnpm test:browser tests/live-simulations.spec.js` (2 passed). Screenshots are in `docs/screenshots/web-0002c/`.
+The architecture diagrams link to the live mechanisms and allow comparison between the NEXUS and FRACTA networks. Mathematics and archived evidence remain available on each lab page. The teaching circuits isolate a subset of the native behavior, with separate provenance and coverage descriptions.
+
+The existing local EDEN implementation evaluates a bounded 80-step segment before playback with learning disabled. Browser-only autonomous EDEN and synchronized whole-model telemetry remain separate work.
+
+The production build and all 12 scientific regression tests passed. The neural lab, core and existing live-simulation Chromium suites passed 12 tests, with the optional local EDEN case skipped in this run. The earlier EQUINOX and local autonomous EDEN run passed both focused browser tests. The EQUINOX-S touch controls and viewport fit were checked at 390 px. See the [browser captures](docs/screenshots/web-0002c/).
