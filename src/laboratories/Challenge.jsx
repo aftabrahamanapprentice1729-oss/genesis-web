@@ -1,9 +1,10 @@
-import {useState} from 'react';
+import {lazy,Suspense,useState} from 'react';
 import {asset,percent,route} from '../data/catalog';
 import {Heading,ResourceState,Select,useResource} from '../components/ui';
 import {Exhibit} from '../components/Exhibit';
 import {useEngine} from '../engines/useEngine';
 
+const BranchSpace=lazy(()=>import('../graphics/BranchSpace'));
 const station = i => `Station ${String(i+1).padStart(2,'0')}`;
 const moves = actions => actions.map(a=>a?'B':'A').join(' → ');
 const stations = Array.from({length:12},(_,i)=>i);
@@ -24,9 +25,11 @@ export default function Challenge() {
   const [cue,setCue]=useState(0);
   const [forecast,setForecast]=useState(null);
   const [actual,setActual]=useState(null);
+  const [path,setPath]=useState(null);
   const rows=data.data?.worlds[0].rows;
   const examples=rows?.filter(row=>row[0]===cue&&row[1]!==start).slice(0,3)??[];
   const winner=forecast?.ridge.branches.find(branch=>branch.actions.join('')===forecast.ridge.best.join(''));
+  const inspected=forecast?.ridge.branches.find(branch=>branch.actions.join('')===path)??winner;
   const alternatives=forecast?.ridge.branches.filter(branch=>branch!==winner).sort((a,b)=>b.score-a.score).slice(0,2);
   function change(set,value){
     engine.cancel();set(value);setForecast(null);setActual(null);
@@ -35,12 +38,13 @@ export default function Challenge() {
     if(await engine.run('fitTransitions',[rows,'ridge']))setTrained(true);
   }
   async function plan(){
-    setForecast(null);setActual(null);
+    setForecast(null);setActual(null);setPath(null);
     const frames=[`cue:${cue}`,'filler:0','filler:1','filler:0','filler:1',`object:${start}`];
     const next=await engine.run('compare',[data.data.models.AEON,rows,frames,4,goal,'persistent']);
     if(next)setForecast(next);
   }
   async function execute(){
+    setPath(null);
     const url=new URL(asset('models/relay-evaluator.json'),location.href).href;
     const next=await engine.run('evaluate',[url,0,cue,start,winner.actions]);
     if(next)setActual(next);
@@ -74,6 +78,10 @@ export default function Challenge() {
           {winner&&<div className="challenge-stage" aria-live="polite">
             <h3>The chosen route</h3>
             <p>{forecast.ridge.branches.length} possible sequences evaluated. Selected actions <strong>{moves(winner.actions)}</strong>.</p>
+            <Suspense fallback={<div className="exhibit-canvas branch-canvas"/>}>
+              <BranchSpace branches={forecast.ridge.branches} branch={inspected} source={start}
+                actual={inspected===winner?actual:null} onSelect={setPath} format={station}/>
+            </Suspense>
             <RouteLine label="Prediction" steps={winner.symbols} start={start}/>
             <details><summary>See two alternatives</summary><ul>{alternatives.map(branch=><li key={branch.actions.join('')}>{moves(branch.actions)} · ends at {station(branch.symbols.at(-1))} · {percent(branch.score)} modeled destination probability</li>)}</ul></details>
             {!actual&&<button className="primary" disabled={engine.busy} onClick={execute}>Run the chosen route</button>}

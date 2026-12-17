@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {lazy,Suspense,useState} from 'react';
 import {asset, route, percent} from '../data/catalog';
 import {Coordinates, Bars} from '../components/figures';
 import {Download, Icon, ResourceState, Select, Slider, Table, useResource} from '../components/ui';
@@ -6,6 +6,7 @@ import {RunButton, Segments, Timeline} from '../motion';
 import {useEngine} from '../engines/useEngine';
 import {playSound, readAudio} from '../audio';
 
+const BranchSpace=lazy(()=>import('../graphics/BranchSpace'));
 const alphabet = n => Array.from({length:n},(_,i)=>i);
 const armOptions = [['persistent','Frame-aware persistence'],['slow_decay','Slow decay'],['always_write','Always write']];
 const labCommand = 'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../Genesis/.venv/bin/python -m local_engine.server ../Genesis';
@@ -185,7 +186,11 @@ export default function Relay({imagine=false,initialArchitecture}) {
         <Plans family="Learned relational control" result={result.graph} selected={picked.graph} onSelect={id=>selectBranch('graph',id)}/>
       </div>
       <Segments label="Inspect branch from" options={ [['ridge','Hybrid branch'],['graph','Relational branch']] } value={family} onChange={selectBranch}/>
-      <Trajectory branch={branch} source={source} actual={actual}/>
+      <Suspense fallback={<div className="exhibit-canvas branch-canvas"/>}>
+        <BranchSpace branches={result[family].branches} branch={branch} source={source} actual={actual}
+          onSelect={id=>selectBranch(family,id)} showSelect={false}/>
+      </Suspense>
+      <details><summary>2D trajectory</summary><Trajectory branch={branch} source={source} actual={actual}/></details>
       <details><summary>Per-step predictions and terminal object distribution</summary>
         <Table caption="Predicted step outcomes" rows={branch.symbols.map((object,i)=>({Step:i+1,Action:branch.actions[i]?'B':'A',Predicted:object,Actual:actual?.[i],Agreement:actual?String(actual[i]===object):null}))}
           columns={['Step','Action','Predicted','Actual','Agreement']}/>

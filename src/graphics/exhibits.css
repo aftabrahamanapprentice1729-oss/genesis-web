@@ -15,3 +15,9 @@
 .canvas-message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem}
 .spatial-switches{padding:.4rem .65rem;margin:0}
 .spatial-switches button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.branch-exhibit>.field{max-width:24rem}
+.branch-canvas{height:clamp(265px,36vw,465px);background:radial-gradient(ellipse at 43% 36%,#e0e6df,#becacb 90%)}
+:root[data-theme=dark] .branch-canvas{background:radial-gradient(ellipse at 40% 25%,#2d4357,#111d2d 76%)}
+.branch-legend span{font-size:.78rem;color:var(--muted);display:inline-flex;gap:.36rem;align-items:center}
+.branch-legend i{display:block;background:#388f76;width:10px;height:10px;border-radius:50%}
+.branch-legend span+span i{background:#cb7c40}
