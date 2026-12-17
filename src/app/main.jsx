@@ -69,9 +69,9 @@ function About() {
   return <div className="page wrap">
     <Heading title="About the observatory">GENESIS began with a question about what simple neural activity could become through experience.</Heading>
     <div className="about-grid">
-      <section className="reading-section about-creator"><h2>Creator</h2>
-        <p><strong>{owner.creator}</strong></p>
-        {owner.affiliation&&<p>{owner.affiliation}</p>}
+      <section className="reading-section about-creator"><h2>Creator and author</h2>
+        <p><strong>By {owner.creator}</strong></p>
+        {owner.affiliation&&<p>{owner.affiliation}. Affiliation is listed for biographical context.</p>}
         {owner.links.length>0&&<ul>{owner.links.map(({label,url})=><li key={url}><a href={url}>{label}</a></li>)}</ul>}
       </section>
       <section className="reading-section"><h2>The initial spark</h2><p>The project began with the spark hypothesis and drew inspiration from Isaac Asimov’s <i>Robot Dreams</i> and questions about artificial minds raised by Vision and Ultron. The hypothesis asked whether simple activity could develop into useful behavior through experience.</p></section>
@@ -138,7 +138,7 @@ function Shell() {
   },[]);
   useEffect(()=>{
     window.scrollTo({top:0,behavior:'instant'});
-    document.title=section?`${title} · GENESIS`:'GENESIS · The Cognitive Observatory';
+    document.title=section?`${title} · ${owner.release}`:owner.release;
   },[parts,section,title]);
   const applyTheme=(preference)=>{
     const active=preference==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;
@@ -211,7 +211,7 @@ function Shell() {
         {section===''?<Home/>:section==='about'?<About/>:section==='library'?<Library/>:section==='motion'?<MotionPage/>:View?<View parts={parts}/>:<div className="wrap page"><Heading title="This page is unavailable"/><a href={route()}>Return to Overview</a></div>}
       </Suspense>
     </main>
-    <footer className="site-footer"><div className="wrap footer-inner"><div><a className="wordmark" href={route()}><Mark/>GENESIS</a><p>Computational cognition research · Preview v0.1</p></div>
+    <footer className="site-footer"><div className="wrap footer-inner"><div><a className="wordmark" href={route()}><Mark/>GENESIS</a><p>{owner.release}</p><p>By {owner.creator} · {owner.copyright}</p></div>
       <div className="footer-links"><a href={route('about')}>About</a><a href={route('library')}>Research Library</a><a href={route('motion')}>Genesis Motion</a></div></div></footer>
   </>;
 }

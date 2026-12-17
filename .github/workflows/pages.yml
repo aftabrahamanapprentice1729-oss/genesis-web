@@ -15,6 +15,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v4
@@ -24,14 +27,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/verify_public.mjs
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        run: node scripts/verify_public.mjs --approved
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:browser
-      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
-        run: node scripts/verify_public.mjs --approved
       - uses: actions/configure-pages@v5
+        id: pages
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        env:
+          GENESIS_PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/set-pages-metadata.mjs
       - uses: actions/upload-pages-artifact@v4
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         with:

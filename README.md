@@ -1,6 +1,10 @@
-# GENESIS · The Cognitive Observatory
+# PROJECT GENESIS — Research Preview v0.1
 
-A companion website for GENESIS Research Preview v0.1. It provides a scientific archive, bounded browser experiments and a separately launched loopback integration with the original Python research.
+The Cognitive Observatory provides a scientific archive, bounded browser experiments and a separately launched loopback integration with the original Python research.
+
+Created and authored by **Mir Aftab Rahaman (Jackwardveni)**. Academic affiliation is listed for biographical context: B.Tech Artificial Intelligence, IIT Gandhinagar.
+
+© 2026 Mir Aftab Rahaman. Project licensing is pending explicit owner approval.
 
 ## Quick start
 
