@@ -20,7 +20,7 @@ export function useEngine() {
 
   useEffect(() => () => cancel('', false), []);
 
-  function run(operation, args, endpoint = '') {
+  function run(operation, args, endpoint = '', port = 8765) {
     cancel();
     setBusy(true);
     setElapsed(null);
@@ -46,7 +46,7 @@ export function useEngine() {
         worker.onerror = () => finish({error: 'The browser worker could not complete the request.'});
         worker.postMessage({operation, args});
       } else {
-        fetch(`http://127.0.0.1:8765/api/${endpoint}`, {
+        fetch(`http://127.0.0.1:${port}/api/${endpoint}`, {
           method: 'POST', signal: controller.signal,
           headers: {'Content-Type': 'application/json'}, body: JSON.stringify(args),
         }).then(response => response.json()).then(finish).catch(() => {

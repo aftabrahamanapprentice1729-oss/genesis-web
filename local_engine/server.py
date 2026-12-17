@@ -120,6 +120,10 @@ class Handler(BaseHTTPRequestHandler):
             if protocol not in ("dream", "initiative", "adaptation"):
                 raise ValueError("Unsupported benchmark protocol")
             return research.rerun(protocol, bounded(payload["seed"], 1, 99999))
+        if self.path == "/api/autonomous":
+            keys(payload, "steps food_energy")
+            return research.autonomous_eden(bounded(payload["steps"], 1, 80),
+                                            bounded(payload["food_energy"], 6, 24))
         if self.path == "/api/eden":
             from src.environment.eden import Eden
             keys(payload, "seed actions")
@@ -142,15 +146,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("research", type=Path)
     parser.add_argument("--origin", default="http://127.0.0.1:5173")
+    parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
+    if not 1024 <= args.port <= 65535:
+        parser.error("--port must be between 1024 and 65535")
     origin = urlsplit(args.origin)
     if origin.scheme != "http" or origin.hostname not in ("127.0.0.1", "localhost") or not origin.port or origin.path or origin.query or origin.fragment or origin.username:
         parser.error("--origin must be an exact HTTP loopback origin with port")
     research = Research(args.research)
-    with HTTPServer(("127.0.0.1", 8765), Handler) as server:
+    with HTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.origin = args.origin
         server.research = research
-        print("Original GENESIS engine listening at http://127.0.0.1:8765", flush=True)
+        print(f"Original GENESIS engine listening at http://127.0.0.1:{args.port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

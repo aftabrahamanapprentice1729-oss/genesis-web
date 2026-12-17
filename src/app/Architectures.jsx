@@ -8,6 +8,7 @@ import Pathway from '../architectures/Pathway';
 import ProfileEvidence from '../architectures/ProfileEvidence';
 import {cores} from '../architectures/topology';
 import '../styles/cores.css';
+import Equinox from '../simulations/Equinox';
 
 function Diagram({paths}) {
   const [selected,setSelected]=useState(paths[0][0]);
@@ -61,7 +62,7 @@ export default function Architectures({parts}) {
     <Heading label={core?.tag??'GENESIS architecture library'} transition={current?`architecture-${current.id}`:undefined}
       title={current?.id??'Living neural cores'}>{core?.description??current?.native_path??'Send a signal through an architecture and follow how it becomes a prediction or action.'}</Heading>
     {current?<>
-      {core?<CoreExhibit key={current.id} architecture={current.id} item={current} note={note}/>:
+      {current.id==='EQUINOX'?<Equinox/>:core?<CoreExhibit key={current.id} architecture={current.id} item={current} note={note}/>:
         <><ProfileEvidence key={current.id} item={current} note={note}/><Diagram key={current.id} paths={note.paths}/></>}
       <section className="instrument lab-instrument"><h2>Sources and experiments</h2>
         <p>{note.motivation}</p><p>Origin {current.origin}. {note.dimensions} {note.limits}</p>

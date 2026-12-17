@@ -201,6 +201,7 @@ export default function CoreExhibit({architecture,item,note}){
       <div><Select label="Inspect component" value={selected} onChange={focusComponent}>
         {core.nodes.map(node=><option key={node.id} value={node.id}>{node.label}</option>)}
       </Select>
+      {['equinox','chronos','rate','memory','adam'].includes(selected)&&<p><a className="button secondary small" href={route('architectures',({equinox:'EQUINOX',chronos:'CHRONOS',rate:'RATE-S',memory:'RATE-S',adam:'ADAM'})[selected])}>Experiment with this mechanism</a></p>}
       <p className="mode">{node.subtitle}</p><h2>{node.label}</h2><p>{what}</p></div>
       <div key={selected} className="core-explanation">
         {mode==='measured'&&sample&&<Sample sample={sample} id={selected}/>}

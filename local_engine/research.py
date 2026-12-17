@@ -28,6 +28,7 @@ class Research:
         self.definition = json.loads((self.root / "benchmarks/gcb1/definition.json").read_text())
         self.worlds = self.definition["workbenches"]
         self.memory = {}
+        self.parents = {}
         self.sources = {}
         self.world = world
         for name, internal in NAMES.items():
@@ -48,6 +49,7 @@ class Research:
             memory = EventMemory(encoder, decoder, config["slow_decay"])
             memory.gate_validation()
             self.memory[name] = memory
+            self.parents[name] = parent
             self.sources[name] = {"path": PATHS[internal], "sha256": digest, "brainSeed": pin["brain_seed"]}
 
     def frame_vocab(self):
@@ -147,3 +149,33 @@ class Research:
                     "budget": budget, "correct": correct, "cases": cases}
                    for (method, variant, condition, budget), (correct, cases) in groups.items()]
         return {"seed": seed, "protocol": protocol, "scores": results, "traces": demo[protocol] if protocol in demo else []}
+
+    def autonomous_eden(self, steps, food_energy):
+        from copy import deepcopy
+        from src.architectures._context import RuntimeBudget
+
+        brain = deepcopy(self.parents["AEON"])
+        world = brain.world
+        world.FOOD_ENERGY = food_energy
+        events = []
+        original = world.transition
+
+        def transition(action):
+            before = world.observe().tolist()
+            result = original(action)
+            events.append({"action": int(action), "position": list(world.position),
+                           "food": [list(item) for item in sorted(world.food)],
+                           "energy": float(world.energy), "age": int(world.age),
+                           "alive": bool(world.alive), "done": bool(world.done),
+                           "observation": before, "ate": bool(result["ate"]),
+                           "collisions": int(world.collisions)})
+            return result
+
+        initial = {"position": list(world.position), "food": [list(item) for item in sorted(world.food)],
+                   "walls": [list(item) for item in sorted(world.walls)], "energy": float(world.energy),
+                   "age": int(world.age), "alive": bool(world.alive), "done": bool(world.done),
+                   "observation": world.observe().tolist()}
+        world.transition = transition
+        brain.advance(steps, False, RuntimeBudget(8))
+        return {"initial": initial, "steps": events, "checkpoint": self.sources["AEON"],
+                "food_energy": food_energy, "learning": False}

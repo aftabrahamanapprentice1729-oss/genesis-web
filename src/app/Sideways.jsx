@@ -4,6 +4,7 @@ import {useEngine} from '../engines/useEngine';
 import {route,titleCase} from '../data/catalog';
 import Dynamics from '../laboratories/Dynamics';
 import Recorded from '../laboratories/Recorded';
+import Autonomous from '../simulations/Autonomous';
 
 const datasets=['adam-neural-snapshot','adam-training','nexus-connectivity','fracta-connectivity','equinox-quiet',
   'equinox-s63-memory','rate-s63-memory','rate-reconstruction','chronos-state','chronos-probes','trinity-s-probes',
@@ -60,7 +61,7 @@ export default function Sideways({parts}) {
       ['equinox-quiet','EQUINOX and RATE-S','Inspect trajectories, associative weights and reconstruction.'],['sideways-development','Developmental records','Read observed lifespan and physiology summaries.'],
       ['eden','EDEN Navigation','Run the original seeded environment using the local Python engine.']].map(([key,title,desc])=>
       <a key={key} className="research-row" href={route('sideways',key)}><h2>{title}</h2><p>{desc}</p><Icon name="diagonal"/></a>)}</div>}
-    {id==='lif'&&<Dynamics key="lif"/>}{id==='rotation'&&<Dynamics key="oscillator" type="oscillator"/>}{id==='eden'&&<Eden/>}
+    {id==='lif'&&<Dynamics key="lif"/>}{id==='rotation'&&<Dynamics key="oscillator" type="oscillator"/>}{id==='eden'&&<><Autonomous/><details><summary>Manual EDEN control</summary><Eden/></details></>}
     {id&&!['lif','rotation','eden'].includes(id)&&<Recorded id={id} ids={datasets} link={path}/>}
   </div>;
 }
