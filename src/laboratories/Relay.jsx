@@ -131,14 +131,17 @@ export default function Relay({imagine=false,initialArchitecture}) {
     <div className="stage-grid">
       <section className="stage"><h3>1. Learn from real transitions</h3>
         {view==='guided'&&<p>The model fits only the displayed training observations. The goal becomes available after the observation stage.</p>}
-        <Select label="Architecture" value={architecture} onChange={value=>{clearLearning();setArchitecture(value);}}>
-          {Object.keys(data.data.models).map(name=><option key={name}>{name}</option>)}</Select>
-        <Select label="Execution mode" value={mode} onChange={value=>{clearLearning();setMode(value);}}>
-          <option value="browser">Browser · checkpoint-derived frames</option><option value="local">Local Python · native frames</option></Select>
-        {mode==='local'&&<details><summary>Start the local Python service</summary><code className="block-code">{labCommand}</code></details>}
-        <Select label="World seed" value={world} onChange={value=>{clearLearning();setWorld(Number(value));}}>
-          {data.data.worlds.map((item,i)=><option key={item.seed} value={i}>{item.seed}</option>)}</Select>
-        <Slider label="Training transitions" min={1} max={72} value={budget} onChange={value=>{clearLearning();setBudget(value);}}/>
+        <details className="exhibit-settings">
+          <summary>Model and training settings</summary>
+          <Select label="Architecture" value={architecture} onChange={value=>{clearLearning();setArchitecture(value);}}>
+            {Object.keys(data.data.models).map(name=><option key={name}>{name}</option>)}</Select>
+          <Select label="Execution mode" value={mode} onChange={value=>{clearLearning();setMode(value);}}>
+            <option value="browser">Browser · checkpoint-derived frames</option><option value="local">Local Python · native frames</option></Select>
+          {mode==='local'&&<details><summary>Start the local Python service</summary><code className="block-code">{labCommand}</code></details>}
+          <Select label="World seed" value={world} onChange={value=>{clearLearning();setWorld(Number(value));}}>
+            {data.data.worlds.map((item,i)=><option key={item.seed} value={i}>{item.seed}</option>)}</Select>
+          <Slider label="Training transitions" min={1} max={72} value={budget} onChange={value=>{clearLearning();setBudget(value);}}/>
+        </details>
         <button className="secondary" onClick={learn} disabled={engine.busy}>Learn transitions</button>
         {learned&&<p className="stage-status" role="status">{learned.rows.length} observed transitions fitted.</p>}
       </section>

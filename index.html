@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#f5f0e7">
   <meta name="description" content="Explore neural dynamics, memory and bounded planning through the experiments of Project GENESIS.">
   <meta property="og:title" content="GENESIS · The Cognitive Observatory">
   <meta property="og:description" content="What does it take to think? Explore the GENESIS Research Preview.">
@@ -16,6 +16,9 @@
       document.documentElement.dataset.theme = preference === 'system'
         ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
         : preference;
+      if (document.documentElement.dataset.theme === 'dark') {
+        document.querySelector('meta[name="theme-color"]').content = '#171922';
+      }
     } catch {}
   </script>
   <title>GENESIS · The Cognitive Observatory</title>

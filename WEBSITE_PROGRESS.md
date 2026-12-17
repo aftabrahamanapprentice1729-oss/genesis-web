@@ -48,3 +48,11 @@ The architecture diagrams link to the live mechanisms and allow comparison betwe
 The existing local EDEN implementation evaluates a bounded 80-step segment before playback with learning disabled. Browser-only autonomous EDEN and synchronized whole-model telemetry remain separate work.
 
 The production build and all 12 scientific regression tests passed. The neural lab, core and existing live-simulation Chromium suites passed 12 tests, with the optional local EDEN case skipped in this run. The earlier EQUINOX and local autonomous EDEN run passed both focused browser tests. The EQUINOX-S touch controls and viewport fit were checked at 390 px. See the [browser captures](docs/screenshots/web-0002c/).
+
+## Art direction reset
+
+The Journey opens on a full-width interactive canvas with separate porcelain daylight and graphite night compositions. The existing conceptual spark expands into its spatial network on demand. The Thinking Challenge leads with observed station connections, and the architecture pathways and live simulation displays anchor their pages. Growth, coupling, recurrent stimulus, recall, training and survival settings sit in disclosures beside the relevant controls.
+
+Manrope, Geist and JetBrains Mono are served locally with their notices. About lists Mir Aftab Rahaman (Jackwardveni), B.Tech Artificial Intelligence, IIT Gandhinagar, and records the project licensing decisions as pending. The [art direction captures](docs/screenshots/art-direction/) include desktop and touch layouts.
+
+The production build and 12 scientific regression checks passed. Across the production run and targeted reruns, all 28 Chromium cases passed, including two native Python cases run against the existing service on its configured development origin. The new font notices are included in the verified static asset inventory.

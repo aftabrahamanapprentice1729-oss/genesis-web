@@ -159,15 +159,6 @@ export default function CoreExhibit({architecture,item,note}){
       </div>
       <span className="mode">{mode==='guide'?'Explanatory signal flow':mode==='measured'?'Recorded native observations':'Checkpoint-derived browser representation'}</span>
     </div>
-    <div className="core-controls">
-      {mode!=='browser'&&<div className="actions">
-        {mode==='guide'&&<button className="primary" onClick={start}><Icon name="pulse"/> Send a signal</button>}
-        <button className="secondary" onClick={play} disabled={mode==='measured'&&!samples.length}>{playing?'Pause':'Play'}</button>
-        <button className="secondary" onClick={step} disabled={mode==='measured'&&!samples.length}>Step</button>
-        <button className="secondary" onClick={reset}>Reset</button>
-        <Select label="Playback speed" value={speed} onChange={value=>setSpeed(Number(value))}>{[.5,1,2].map(x=><option key={x} value={x}>{x}×</option>)}</Select>
-      </div>}
-    </div>
     <p className="core-scroll-hint">Scroll sideways to follow the full pathway.</p>
     <div className="core-stage">
       <div className="core-viewport" tabIndex="0" aria-label="Scrollable architecture diagram">
@@ -178,6 +169,13 @@ export default function CoreExhibit({architecture,item,note}){
         <span><i className="tone-memory"/> Association</span><span><i className="tone-fusion"/> Fusion</span><span><i className="tone-output"/> Readout</span></div>
     </div>
     <div className="core-controls">
+      {mode!=='browser'&&<div className="actions">
+        {mode==='guide'&&<button className="primary" onClick={start}><Icon name="pulse"/> Send a signal</button>}
+        <button className="secondary" onClick={play} disabled={mode==='measured'&&!samples.length}>{playing?'Pause':'Play'}</button>
+        <button className="secondary" onClick={step} disabled={mode==='measured'&&!samples.length}>Step</button>
+        <button className="secondary" onClick={reset}>Reset</button>
+        <Select label="Playback speed" value={speed} onChange={value=>setSpeed(Number(value))}>{[.5,1,2].map(x=><option key={x} value={x}>{x}×</option>)}</Select>
+      </div>}
       {mode==='guide'&&<div className="core-guide"><p role="status">{guided?(cue??'Follow one observation through the original pathways.'):explain(stage)}</p>
         <button className="secondary small" onClick={()=>setGuided(value=>!value)}>{guided?'Explore freely':'Show guided explanation'}</button>
         {guided&&<a href={route('architectures',group)}>Follow the same idea in {group} <Icon name="diagonal" size={14}/></a>}

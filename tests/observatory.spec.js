@@ -8,7 +8,8 @@ test.beforeEach(async ({page})=>{
 test('Overview renders at four widths and restores theme, audio and keyboard search',async({page})=>{
   await page.goto('./');
   await expect(page.getByRole('heading',{name:'What does it take to think?'})).toBeVisible();
-  await expect(page.getByText('GENESIS RESEARCH PREVIEW',{exact:true})).toBeVisible();
+  await expect(page.getByText('One active point',{exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Try the Thinking Challenge'})).toBeVisible();
   for(const width of [1920,1366,768,390]){
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
@@ -124,6 +125,7 @@ test('Selected WCAG AA rules pass for overview and laboratory in both themes',as
 test('Local Python computes original frame encoding and EDEN responds',async({page})=>{
   test.skip(!process.env.GENESIS_TEST_LOCAL,'Set GENESIS_TEST_LOCAL=1 with the original service running and origin port 4173');
   await page.goto('./#/laboratory/think');
+  await page.getByText('Model and training settings',{exact:true}).click();
   await page.getByLabel('Execution mode').selectOption('local');
   await page.getByRole('button',{name:'Learn transitions'}).click();
   await page.getByRole('button',{name:'Present observations'}).click();
@@ -132,6 +134,7 @@ test('Local Python computes original frame encoding and EDEN responds',async({pa
   await page.getByRole('button',{name:'Execute selected branch'}).click();
   await expect(page.getByText(/Goal (reached|missed) · Actual object/)).toBeVisible();
   await page.goto('./#/sideways/eden');
+  await page.getByText('Manual EDEN control',{exact:true}).click();
   await page.getByRole('button',{name:'Initialize episode'}).click();
   await page.getByRole('button',{name:'North',exact:true}).click();
   await expect(page.getByText(/Step 1 \/ 30/)).toBeVisible();

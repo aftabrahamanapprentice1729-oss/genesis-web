@@ -42,20 +42,22 @@ export default function Equinox(){
    <p>Each point is a complex state. Its angle shows phase and its distance from the center shows amplitude. Adjust the environment and watch the states respond.</p></div>
   <div className="osc-layout"><div className="osc-scene">
    <canvas ref={canvas} width="900" height="700" aria-label="Live complex states in a numerical oscillator simulation"/>
-   <div className="osc-scene-label"><span>COMPLEX PLANE</span><span>REAL →</span></div>
-   <div className="osc-reading"><span>FOCUSED STATE</span><strong>{amplitude.toFixed(3)}</strong><small>amplitude · step {tick}</small></div>
+   <div className="osc-scene-label"><span>Complex plane</span><span>Real axis →</span></div>
+   <div className="osc-reading"><strong>{amplitude.toFixed(3)}</strong><small>amplitude · step {tick}</small></div>
   </div><div className="osc-controls">
    <h3>Shape the dynamics</h3>
    <Slider label="Rotation frequency" min={1} max={24} step={1} value={frequency} onChange={setFrequency}>{frequency} Hz</Slider>
    <p>How quickly each state turns.</p>
-   <Slider label="Growth or damping" min={-.025} max={.008} step={.001} value={growth} onChange={setGrowth}>{growth.toFixed(3)} / ms</Slider>
-   <p>{growth<0?'Negative growth draws the state inward.':'Positive growth lets the state build until nonlinear damping balances it.'}</p>
-   <Slider label="Coupling" min={0} max={.025} step={.001} value={coupling} onChange={setCoupling}>{coupling.toFixed(3)}</Slider>
-   <p>{coupling===0?'Each state evolves independently.':'Each state receives input from its two neighbors.'}</p>
    <Slider label="External stimulus" min={0} max={1} step={.05} value={stimulus} onChange={setStimulus}>{stimulus.toFixed(2)}</Slider>
    <p>The stimulus drives the highlighted state.</p>
    <label className="toggle"><input type="checkbox" checked={compare} onChange={event=>{setCompare(event.target.checked);compareRef.current=event.target.checked;draw();}}/><span aria-hidden="true"><i/></span> Show uncoupled comparison</label><p>Outlined points follow the same initial states without coupling.</p>
    <div className="actions"><button className="primary" onClick={()=>setRunning(!running)}>{running?'Pause':'Resume'}</button><button className="secondary" onClick={()=>{setRunning(false);step();}}>Step</button><button className="secondary" onClick={reset}>Reset</button></div>
+   <details className="exhibit-settings"><summary>Growth and coupling</summary>
+     <Slider label="Growth or damping" min={-.025} max={.008} step={.001} value={growth} onChange={setGrowth}>{growth.toFixed(3)} / ms</Slider>
+     <p>{growth<0?'Negative growth draws the state inward.':'Positive growth lets the state build until nonlinear damping balances it.'}</p>
+     <Slider label="Coupling" min={0} max={.025} step={.001} value={coupling} onChange={setCoupling}>{coupling.toFixed(3)}</Slider>
+     <p>{coupling===0?'Each state evolves independently.':'Each state receives input from its two neighbors.'}</p>
+   </details>
   </div></div>
   <details><summary>Explore the mathematics</summary><p>Each millisecond, z is updated with (μ − 0.04|z|²)z + cKz + u, then rotated by exp(iωΔt). This twelve-unit educational population uses ring coupling and a user-selected common frequency. The frozen EQUINOX network has 64 units and its own connectivity and frequencies.</p></details>
   <details onToggle={e=>{if(e.currentTarget.open)setEvidence(true);}}><summary>Research evidence</summary>{evidence&&<DatasetView id="equinox-quiet"/>}</details>

@@ -1,9 +1,9 @@
 import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
-import '@fontsource-variable/inter';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/site.css';
 import '../styles/journey.css';
 import Home from './Home';
@@ -67,20 +67,22 @@ function Library() {
 
 function About() {
   return <div className="page wrap">
-    <Heading label="Project GENESIS" title="About the observatory">A research project exploring whether simple neural activity and experience can give rise to functional cognitive behavior.</Heading>
+    <Heading title="About the observatory">GENESIS began with a question about what simple neural activity could become through experience.</Heading>
     <div className="about-grid">
-      <section className="reading-section"><h2>Creator and authorship</h2>
-        <p>{owner.creator || 'The creator’s name is awaiting approval for display.'}</p>
+      <section className="reading-section about-creator"><h2>Creator</h2>
+        <p><strong>{owner.creator}</strong></p>
         {owner.affiliation&&<p>{owner.affiliation}</p>}
         {owner.links.length>0&&<ul>{owner.links.map(({label,url})=><li key={url}><a href={url}>{label}</a></li>)}</ul>}
-        <p className="muted">Owner details can be edited locally in <code>src/data/owner-profile.js</code>.</p></section>
+      </section>
       <section className="reading-section"><h2>The initial spark</h2><p>The project began with the spark hypothesis and drew inspiration from Isaac Asimov’s <i>Robot Dreams</i> and questions about artificial minds raised by Vision and Ultron. The hypothesis asked whether simple activity could develop into useful behavior through experience.</p></section>
       <section className="reading-section"><h2>The research journey</h2><p>GENESIS explored recurrent dynamics, fractal structures, complex-valued oscillators, temporal representations, associative memory, imagination and functional reasoning.</p>
         <a className="text-link" href={route('research')}>Browse the studies</a></section>
       <section className="reading-section"><h2>Method and evidence</h2><p>The experiments use defined tasks, recorded evidence and conventional controls. The integrated system reached new objectives on a bounded task. The strongest controls matched the clean results. Subjective experience and general intelligence were outside the experiment.</p>
         <a className="text-link" href={route('library')}>Open the Research Library</a></section>
-      <section className="reading-section"><h2>Credits and licensing</h2><p>GENESIS research, original procedural visuals and synthesized audio. The interface uses Inter, Instrument Serif, React and KaTeX.</p><p>{owner.license||'Project software, data and model licensing decisions are pending.'}</p>
-        <a href="./licenses/inter.txt">Inter license notice</a> · <a href="./licenses/instrument-serif.txt">Instrument Serif license notice</a></section>
+      <section className="reading-section"><h2>Credits and licensing</h2><p>Original GENESIS visuals and synthesized audio accompany the research. The interface uses Manrope, Geist, JetBrains Mono, React and KaTeX.</p><p>{owner.license||'Licensing decisions for the project software, research data and model checkpoints are pending.'}</p>
+        <details><summary>Third-party license notices</summary>
+          <ul>{[['manrope','Manrope'],['geist','Geist'],['jetbrains-mono','JetBrains Mono'],['react','React'],['react-dom','React DOM'],['katex','KaTeX']].map(([id,name])=><li key={id}><a href={`./licenses/${id}.txt`}>{name}</a></li>)}</ul>
+        </details></section>
       <section className="reading-section"><h2>Preferences and project links</h2><p>Appearance and audio preferences stay on this device. Session exports are created when requested.</p>
         <div className="actions"><Appreciation/><a className="button secondary" href={route('motion')}>Genesis Motion</a></div></section>
     </div>
@@ -141,7 +143,7 @@ function Shell() {
   const applyTheme=(preference)=>{
     const active=preference==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;
     document.documentElement.dataset.theme=active;
-    document.querySelector('meta[name="theme-color"]').content=active==='dark'?'#171f29':'#f6f4ef';
+    document.querySelector('meta[name="theme-color"]').content=active==='dark'?'#171922':'#f5f0e7';
   };
   useEffect(()=>{
     const preference=matchMedia('(prefers-color-scheme: dark)');

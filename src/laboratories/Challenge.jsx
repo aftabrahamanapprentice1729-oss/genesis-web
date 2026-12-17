@@ -48,10 +48,6 @@ export default function Challenge() {
   return <div className="wrap page challenge-page">
     <Heading label="Cognitive Laboratory" title="The Thinking Challenge">Can a system find its way to a destination it learns about only after practice?</Heading>
     <div className="challenge-layout">
-      <aside className="challenge-sidebar"><p className="mode">Browser · checkpoint-derived AEON representations</p>
-        <h2>The relay</h2><p>There are twelve stations. Actions A and B send you to different stations. An earlier signal tells the system which set of routes is in use.</p>
-        <a className="text-link" href={route('laboratory','think')}>Explore the Science</a>
-      </aside>
       <Exhibit title="Find a destination" description="Give the system examples of how the stations connect. Then set a destination and see what it does."
         understanding={actual&&<><p>{actual.at(-1)===goal?`The selected route reached ${station(goal)}.`:`The route ended at ${station(actual.at(-1))}, instead of your goal at ${station(goal)}.`}
           {' '}{actual.every((i,index)=>i===winner.symbols[index])?'Every predicted station matched the trip.':'Some predicted stations differed from the trip.'}</p>
@@ -63,7 +59,7 @@ export default function Challenge() {
           <p><a href={route('laboratory','think')}>Inspect state and model settings</a> · <a href={route('benchmark','THK')}>See the frozen benchmark</a></p></>}>
         {!data.data?<ResourceState resource={data}/>:<>
           {!trained?<div className="challenge-stage"><h3>Learn from examples</h3>
-            <ol className="examples">{examples.map(([mode,from,action,to],i)=><li key={i}>{station(from)} <span>{action?'B':'A'}</span> {station(to)}</li>)}</ol>
+            <ol className="examples">{examples.map(([,from,action,to],i)=><li key={i}><strong>{station(from)}</strong><span aria-label={`Action ${action?'B':'A'}`}>{action?'B':'A'}</span><strong>{station(to)}</strong></li>)}</ol>
             <button className="primary" disabled={engine.busy} onClick={learn}>{engine.busy?'Learning…':'Learn the routes'}</button>
           </div>:<div className="challenge-stage"><p role="status">{rows.length} observed transitions fitted.</p>
             <Select label="Your destination" value={goal} onChange={v=>change(setGoal,Number(v))}>{options}</Select>
@@ -86,6 +82,11 @@ export default function Challenge() {
           {engine.error&&<p className="notice" role="alert">{engine.error}</p>}
         </>}
       </Exhibit>
+      <aside className="challenge-sidebar">
+        <h2>The relay</h2><p>Actions A and B connect twelve stations. An earlier signal tells the system which set of routes is in use.</p>
+        <a className="text-link" href={route('laboratory','think')}>Explore the Science</a>
+        <details><summary>Computation source</summary><p>The browser uses checkpoint-derived AEON representations.</p></details>
+      </aside>
     </div>
   </div>;
 }

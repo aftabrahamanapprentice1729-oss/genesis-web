@@ -47,9 +47,9 @@ function Eden() {
 export default function Sideways({parts}) {
   const [,id]=parts;
   const path=id=>{window.location.hash=route('sideways',id);};
-  return <div className="wrap page">
-    <Heading label="Supplementary research" title={id?(['lif','rotation','eden'].includes(id)?{lif:'Neural excitability',rotation:'Rotating state',eden:'EDEN navigation'}[id]:titleCase(id)):'Sideways'}>
-      The neural dynamics, topology and developmental worlds that grew alongside the cognition research.
+  return <div className="wrap page sideways-page">
+    <Heading label={id?'Sideways':undefined} title={id?(['lif','rotation','eden'].includes(id)?{lif:'Neural excitability',rotation:'Rotating state',eden:'EDEN navigation'}[id]:titleCase(id)):'Sideways'}>
+      {id==='eden'?null:'The neural dynamics, topology and developmental worlds that grew alongside the cognition research.'}
     </Heading>
     <nav className="lab-tabs" aria-label="Sideways experiments">
       {[['lif','Spiking neuron'],['rotation','Rotating state'],['nexus-connectivity','Connectivity'],['equinox-quiet','Complex dynamics'],

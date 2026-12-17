@@ -79,6 +79,11 @@ function Simulation({name,model}) {
   const [running,setRunning]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [target,setTarget]=useState(0);
   const [evidence,setEvidence]=useState(false);
+  const splitControls=networks.has(name)?0:memory?1:controls.length;
+  const renderControl=([key,label,min,max,step,,unit,explanation])=><div key={key}>
+    <Slider label={label} min={min} max={max} step={step} value={settings[key]} onChange={value=>setSettings(v=>({...v,[key]:value}))}>{settings[key]} {unit}</Slider>
+    <p>{explanation}</p>
+  </div>;
   const scene=useRef(null);
   const visible=useRef(true);
   const remaining=useRef(0);
@@ -132,10 +137,7 @@ function Simulation({name,model}) {
           <option value="cross">Cross</option><option value="frame">Frame</option></Select>}
         {model.kind==='spikes'&&<Select label="Stimulated cell" value={target} onChange={value=>setTarget(Number(value))}>
           {model.nodes.map((_,i)=><option key={i} value={i}>Cell {i+1}</option>)}</Select>}
-        {controls.map(([key,label,min,max,step,initial,unit,explanation])=><div key={key}>
-          <Slider label={label} min={min} max={max} step={step} value={settings[key]} onChange={value=>setSettings(v=>({...v,[key]:value}))}>{settings[key]} {unit}</Slider>
-          <p>{explanation}</p>
-        </div>)}
+        {controls.slice(0,splitControls).map(renderControl)}
         <button className="primary" onClick={()=>{
           if(memory)setState(s=>({...s,matrix:storePattern(s.matrix,code),stored:s.stored+1}));
           else {remaining.current=burstLength;setState(s=>advance(s,1,1));remaining.current-=1;}
@@ -146,6 +148,10 @@ function Simulation({name,model}) {
           <button className="secondary" onClick={()=>{setRunning(false);remaining.current=0;setState(model.reset());}}>Reset</button>
         </div>
         <p data-testid="neural-observation" className="live-observation">{observation}</p>
+        {splitControls<controls.length&&<details className="exhibit-settings">
+          <summary>{memory?'Recall settings':'Stimulus settings'}</summary>
+          {controls.slice(splitControls).map(renderControl)}
+        </details>}
       </div>
     </div>
     <details><summary>Explore the mathematics</summary><Equation>{mechanisms[content.mechanism][1]}</Equation><p>{mechanisms[content.mechanism][2]}</p>

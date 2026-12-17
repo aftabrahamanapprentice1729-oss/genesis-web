@@ -5,6 +5,7 @@ for(const name of ['ADAM','NEXUS','FRACTA']){
     await page.goto(`./#/architectures/${name}`);
     await page.getByRole('button',{name:'Pause',exact:true}).click();
     await page.getByRole('button',{name:'Reset',exact:true}).click();
+    if(name!=='ADAM')await page.getByText('Stimulus settings',{exact:true}).click();
     await page.getByRole('slider',{name:'Inhibitory drive'}).fill('0');
     await page.getByRole('button',{name:'Send pulse'}).click();
     await page.getByRole('button',{name:'Resume',exact:true}).click();

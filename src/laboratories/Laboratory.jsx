@@ -10,8 +10,8 @@ export default function Laboratory({parts}) {
   const lab=labs.find(item=>item.id===id);
   const recorded = Boolean(recording&&recording!=='live')||['dream','initiative','recordings'].includes(id);
   const change = name=>{window.location.hash=route('laboratory',id,name);};
-  return <div className="wrap page">
-    <Heading label="Cognitive Laboratory" title={lab?.name??'The Cognitive Laboratory'}>
+  return <div className="wrap page laboratory-page">
+    <Heading label={lab?'Cognitive Laboratory':undefined} title={lab?.name??'The Cognitive Laboratory'}>
       {lab?.description??'Run bounded experiments and inspect the evidence behind computational cognition.'}
     </Heading>
     {(!id||id==='think')&&<p className="challenge-entrance"><a className="text-link" href={route('challenge')}>Start with the guided Thinking Challenge <Icon name="diagonal" size={16}/></a></p>}

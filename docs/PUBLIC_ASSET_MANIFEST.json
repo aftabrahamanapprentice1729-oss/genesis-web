@@ -1254,6 +1254,12 @@
       "source": "website-handoff/data/trinity-s-probes.json"
     },
     {
+      "path": "public/licenses/geist.txt",
+      "bytes": 4486,
+      "sha256": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+      "source": "installed dependency license notice"
+    },
+    {
       "path": "public/licenses/instrument-serif.txt",
       "bytes": 4532,
       "sha256": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74",
@@ -1266,9 +1272,21 @@
       "source": "installed dependency license notice"
     },
     {
+      "path": "public/licenses/jetbrains-mono.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "source": "installed dependency license notice"
+    },
+    {
       "path": "public/licenses/katex.txt",
       "bytes": 1107,
       "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/manrope.txt",
+      "bytes": 4386,
+      "sha256": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
       "source": "installed dependency license notice"
     },
     {
