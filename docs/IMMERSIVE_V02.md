@@ -19,3 +19,20 @@ Scenes initialize when visible, stop drawing offscreen or in hidden tabs, and ad
 pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+## Spatial science
+
+- **AEON and TRINITY-S:** The spatial view uses the existing component graph and guided stage timeline. Pick a module, focus the camera, or separate the layers. The animated signal explains the architecture. Measured archive values and browser input remain in the existing inspectors.
+- **Thinking Challenge and relay workbench:** Branches are generated from the planner's predicted states and action prefixes. The selected trajectory can be replayed, with a separately styled track for the observed result. The scene displays up to 34 branches at once. The selector and workbench retain all computed alternatives.
+- **EQUINOX, CHRONOS and ADAM:** Complex coordinates, trails, membrane voltage and spike markers come from the existing educational laboratory state. Spatial and 2D views share the same inputs, controls and readouts. The EQUINOX phase view scales both populations together as the signal grows.
+
+## Local validation
+
+```sh
+pnpm build
+pnpm test
+pnpm test:browser tests/immersive.spec.js tests/cores.spec.js tests/discovery.spec.js tests/live-simulations.spec.js tests/neural-labs.spec.js tests/observatory.spec.js
+node scripts/verify_public.mjs
+```
+
+WebGL behavior is reproducible in Chromium with SwiftShader. Confirm physical GPU frame times on representative devices during visual review. Native Python browser tests are opt-in. The public EDEN tests use the browser workers. The v0.1 deployment and its release approval are independent of this development branch.

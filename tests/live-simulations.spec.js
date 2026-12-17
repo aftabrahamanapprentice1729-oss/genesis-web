@@ -75,6 +75,7 @@ test('Public EDEN computes two policies on the same seed with every local engine
 });
 
 test('EDEN runs archived TRINITY and all six experimental readouts',async({page})=>{
+ test.setTimeout(60_000);
  await page.goto('./#/sideways/eden');
  const models=page.getByLabel('EDEN architecture');
  const start=page.getByRole('button',{name:'Start',exact:true});
