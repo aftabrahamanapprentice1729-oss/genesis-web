@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {ResourceState,Select,Slider,useResource} from '../components/ui';
 import {mechanisms} from '../data/architectures';
 import Equation from '../components/Equation';
@@ -6,6 +6,9 @@ import {DatasetView} from '../laboratories/Recorded';
 import {adam,archivedNetwork,associativeModel,chronos,isHidden,pattern,storePattern} from './neuralModels';
 import {labContent} from './neuralContent';
 import './simulation.css';
+
+const PhaseSpace=lazy(()=>import('../graphics/MathSpace').then(module=>({default:module.PhaseSpace})));
+const AdamSpace=lazy(()=>import('../graphics/MathSpace').then(module=>({default:module.AdamSpace})));
 
 const networks = new Set(['NEXUS','FRACTA']);
 const memories = new Set(['RATE-S','EQUINOX-S']);
@@ -79,6 +82,7 @@ function Simulation({name,model}) {
   const [running,setRunning]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [target,setTarget]=useState(0);
   const [evidence,setEvidence]=useState(false);
+  const [spatial,setSpatial]=useState(true);
   const splitControls=networks.has(name)?0:memory?1:controls.length;
   const renderControl=([key,label,min,max,step,,unit,explanation])=><div key={key}>
     <Slider label={label} min={min} max={max} step={step} value={settings[key]} onChange={value=>setSettings(v=>({...v,[key]:value}))}>{settings[key]} {unit}</Slider>
@@ -123,16 +127,27 @@ function Simulation({name,model}) {
   if(memory)observation=`${state.stored} writes to memory. ${restored} of ${hidden} hidden cells currently match the selected pattern. A dim cell has weak activation.`;
   else if(retained)observation=`Amplitude from shortest to longest timescale is ${retained.map(v=>v.toFixed(3)).join(', ')}. The 320 ms state generally changes more slowly than the 10 ms state.`;
   else observation=`Cell ${target+1} is at ${state.voltage[target].toFixed(1)} mV with ${state.current[target].toFixed(3)} nA of recurrent current. A spike occurs at −55 mV, then the cell resets to −70 mV.`;
+  const diagram=retained?<TemporalScene state={state} model={model}/>:
+    <SpikeScene state={state} model={model} target={target} setTarget={setTarget}/>;
+  const spatialAvailable=name==='ADAM'||name==='CHRONOS';
+  const spatialScene=retained?<PhaseSpace temporal values={state.values} tick={state.time} fallback={diagram}/>:
+    <AdamSpace model={model} state={state} target={target} setTarget={setTarget} fallback={diagram}/>;
   return <section id="live-neural-lab" tabIndex={-1} className="osc-lab neural-live">
     <header className="osc-intro"><span className="mode">{content.scope}</span><h2>{content.question}</h2><p>{content.intro}</p></header>
     <div className="osc-layout">
       <div className="osc-scene live-scene" ref={scene}>
         <div className="live-hud"><span>{name}</span><span>{running?'Running':'Paused'} · {state.time.toFixed(1)} ms</span></div>
         {memory?<MemoryScene state={state} settings={settings} complex={name==='EQUINOX-S'}/>:
-          retained?<TemporalScene state={state} model={model}/>:<SpikeScene state={state} model={model} target={target} setTarget={setTarget}/>}
+          spatial&&spatialAvailable?<Suspense fallback={diagram}>{spatialScene}</Suspense>:diagram}
         <div className="live-reading"><strong>{reading}</strong><span>{label}</span></div>
       </div>
       <div className="osc-controls">
+        {spatialAvailable&&<>
+          <button className="secondary" onClick={()=>setSpatial(value=>!value)}>{spatial?'Show 2D diagram':'Show spatial diagram'}</button>
+          {spatial&&<p>{retained
+            ?`The discs show ${model.scales.slice(0,-1).join(', ')} and ${model.scales.at(-1)} ms states from left to right. Trails show recent positions.`
+            :'Electrode height follows membrane voltage. A travelling bead marks a recent simulated spike.'}</p>}
+        </>}
         {memory&&<Select label="Cue pattern" value={settings.cue} onChange={cue=>setSettings(v=>({...v,cue}))}>
           <option value="cross">Cross</option><option value="frame">Frame</option></Select>}
         {model.kind==='spikes'&&<Select label="Stimulated cell" value={target} onChange={value=>setTarget(Number(value))}>

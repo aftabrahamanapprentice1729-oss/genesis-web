@@ -5,6 +5,7 @@ import './exhibits.css';
 function disposeScene(scene){
  const resources=new Set();
  scene.traverse(node=>{
+  if(node.isInstancedMesh)resources.add(node);
   if(node.geometry)resources.add(node.geometry);
   for(const material of [].concat(node.material??[])){
    resources.add(material);
@@ -123,7 +124,8 @@ export default function ThreeViewport({build,inputs,fallback,unavailable=fallbac
   };
  },[build]);
 
- return <div className={`three-viewport ${className}`} data-renderer={status} role={label?'img':undefined} aria-label={label}>
+ const accessibleLabel=status==='ready'?label:undefined;
+ return <div className={`three-viewport ${className}`} data-renderer={status} role={accessibleLabel?'img':undefined} aria-label={accessibleLabel}>
   <div className="three-surface" ref={host}/>
   {status==='fallback'?unavailable:status==='pending'?fallback:null}
  </div>;

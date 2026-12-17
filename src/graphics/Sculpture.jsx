@@ -110,7 +110,7 @@ function buildSculpture(){
    if(Math.abs(revealed-stage)<.002)revealed=stage;
    if(!reduced&&stage>0)sweep+=dt*.21;
    const narrow=width<=700;
-   const distance=(narrow?15.3:11.9)-revealed*.78;
+   const distance=(narrow?17.1:11.9)-revealed*(narrow?.52:.78);
    camera.position.z=mix(camera.position.z||distance,distance,amount);
    camera.position.x=mix(camera.position.x,(reduced||!pointer.active?0:pointer.x)*.4,amount);
    camera.position.y=mix(camera.position.y,(reduced||!pointer.active?0:pointer.y)*.25,amount);

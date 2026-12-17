@@ -21,3 +21,6 @@
 .branch-legend span{font-size:.78rem;color:var(--muted);display:inline-flex;gap:.36rem;align-items:center}
 .branch-legend i{display:block;background:#388f76;width:10px;height:10px;border-radius:50%}
 .branch-legend span+span i{background:#cb7c40}
+.phase-canvas{height:clamp(260px,34vw,490px);background:radial-gradient(ellipse at 50% 34%,#324f62,#142533 85%);overflow:hidden}
+.osc-scene .three-surface>canvas{min-height:0;object-fit:fill}
+.phase-canvas .live-graphics{position:absolute;inset:0;height:100%}
