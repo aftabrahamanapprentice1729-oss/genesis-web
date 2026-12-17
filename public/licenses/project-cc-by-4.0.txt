@@ -1,0 +1,14 @@
+PROJECT GENESIS — Research Preview v0.1
+Copyright © 2026 Mir Aftab Rahaman (Jackwardveni).
+
+Original research data, experimental results, documentation, checkpoint-derived
+assets, parity fixtures, artwork and architecture diagrams included in this
+release are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Credit Mir Aftab Rahaman (Jackwardveni), identify PROJECT GENESIS, retain the
+license link, and indicate changes when redistributing adapted material.
+
+Software source is licensed separately under MIT. Third-party materials
+retain their own terms and attribution. This notice covers the website release
+and its approved artifacts.

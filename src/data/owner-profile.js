@@ -5,5 +5,5 @@ export default {
   release: 'PROJECT GENESIS — Research Preview v0.1',
   copyright: '© 2026 Mir Aftab Rahaman',
   links: [],
-  license: '',
+  license: 'Original software source is MIT licensed. The original research data, results, documentation, checkpoint-derived assets, parity fixtures, artwork, and architecture diagrams in this release are CC BY 4.0.',
 };

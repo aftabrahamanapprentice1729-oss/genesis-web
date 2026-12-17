@@ -4,7 +4,7 @@ The Cognitive Observatory provides a scientific archive, bounded browser experim
 
 Created and authored by **Mir Aftab Rahaman (Jackwardveni)**. Academic affiliation is listed for biographical context: B.Tech Artificial Intelligence, IIT Gandhinagar.
 
-© 2026 Mir Aftab Rahaman. Project licensing is pending explicit owner approval.
+© 2026 Mir Aftab Rahaman (Jackwardveni). Original software source is [MIT licensed](LICENSE). The original research data, results, documentation, checkpoint-derived assets, parity fixtures, artwork, and architecture diagrams in this website release are [CC BY 4.0](public/licenses/project-cc-by-4.0.txt). Third-party materials retain their [own notices](public/licenses/).
 
 ## Quick start
 

@@ -1,5 +1,5 @@
 {
-  "state": "candidate-awaiting-owner-approval",
+  "state": "owner-approved-website-release",
   "files": [
     {
       "path": "public/assets/genesis.svg",
@@ -1288,6 +1288,18 @@
       "bytes": 4386,
       "sha256": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
       "source": "installed dependency license notice"
+    },
+    {
+      "path": "public/licenses/project-cc-by-4.0.txt",
+      "bytes": 715,
+      "sha256": "c6e6a82a8597beb0c648bebf5afb4aacfb6fd92413ca736e74bbe3c38553330c",
+      "source": "owner-approved website release license notice"
+    },
+    {
+      "path": "public/licenses/project-mit.txt",
+      "bytes": 1089,
+      "sha256": "0ca5d703b5cd0a79edda82c98477ec0988433912f9db07ee03f751dba29dd79e",
+      "source": "owner-approved website release license notice"
     },
     {
       "path": "public/licenses/react-dom.txt",
