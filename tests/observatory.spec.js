@@ -94,7 +94,7 @@ test('Recorded deep links, benchmark controls, architecture and book routes work
   await page.getByLabel('Method or control').selectOption('relational');
   await expect(page.getByRole('table',{name:'Archived THK scores'}).getByRole('cell',{name:'relational',exact:true}).first()).toBeVisible();
   await page.goto('./#/architectures/TRINITY-S');
-  await page.getByRole('button',{name:'Familiarity gate',exact:true}).click();
+  await page.getByLabel('Inspect component').selectOption('gate');
   await page.getByText('Mathematics and dimensions',{exact:true}).click();
   await expect(page.getByText('M is a separate signed associative matrix',{exact:false})).toBeVisible();
   await page.goto('./#/book/planning');

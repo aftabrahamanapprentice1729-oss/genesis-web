@@ -3,6 +3,7 @@ import {expect,test} from '@playwright/test';
 test('AEON has parallel lanes, sends a visible moving signal, and steps or resets',async({page})=>{
   await page.goto('./#/architectures/AEON');
   await expect(page.getByRole('heading',{name:'AEON',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'2D diagram',exact:true}).click();
   await expect(page.getByRole('button',{name:'Original ADAM',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Send a signal'}).click();
   const pulse=page.locator('[data-pulse="2"]');
@@ -24,6 +25,7 @@ test('AEON has parallel lanes, sends a visible moving signal, and steps or reset
 test('TRINITY gates the input before CHRONOS, exposes math and reads native archive values',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('./#/architectures/TRINITY-S');
+  await page.getByRole('button',{name:'2D diagram',exact:true}).click();
   await expect(page.getByRole('button',{name:'Familiarity gate',exact:true})).toBeVisible();
   const step=page.getByRole('button',{name:'Step',exact:true});
   for(let i=0;i<5;i++)await step.click();

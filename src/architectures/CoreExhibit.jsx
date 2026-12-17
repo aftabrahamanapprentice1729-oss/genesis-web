@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {percent,route} from '../data/catalog';
 import {Icon,ResourceState,Select,useResource} from '../components/ui';
 import {Coordinates} from '../components/figures';
@@ -10,6 +10,7 @@ import {cores} from './topology';
 import {equationFor,inspection} from './inspection';
 import reference from './reference-art.json';
 
+const CoreSpatial=lazy(()=>import('../graphics/CoreSpatial'));
 const STEP_MS=780;
 const RECORD_MS=480;
 const sampleFields={chronos:'chronos',equinox:'equinox',rate:'rate',fusion:'native'};
@@ -46,9 +47,14 @@ function Sample({sample,id}){
 export default function CoreExhibit({architecture,item,note}){
   const core=cores[architecture];
   const graph=useRef(null);
+  const viewport=useRef(null);
   const [stage,setStage]=useState(-1);
   const [selected,setSelected]=useState('input');
   const [mode,setMode]=useState('guide');
+  const [diagram,setDiagram]=useState(false);
+  const [exploded,setExploded]=useState(false);
+  const [focusSelected,setFocusSelected]=useState(false);
+  const showSpatial=mode==='guide'&&!diagram;
   const [guided,setGuided]=useState(true);
   const [playing,setPlaying]=useState(false);
   const [speed,setSpeed]=useState(1);
@@ -73,7 +79,7 @@ export default function CoreExhibit({architecture,item,note}){
     if(!playing||mode==='browser')return;
     const svg=graph.current;
     const byId=new Map(core.nodes.map(node=>[node.id,node]));
-    const paths=[...svg.querySelectorAll('[data-pulse]')].map(pulse=>{
+    const paths=[...(svg?.querySelectorAll('[data-pulse]')??[])].map(pulse=>{
       const edge=core.links[Number(pulse.dataset.pulse)];
       const path=pulse.parentNode.querySelector('.pipe-inner');
       return {pulse,path,length:path.getTotalLength(),to:byId.get(edge.to).stage,from:byId.get(edge.from).stage};
@@ -105,15 +111,15 @@ export default function CoreExhibit({architecture,item,note}){
       onscreen=entry.isIntersecting;last=0;
       if(!onscreen){cancelAnimationFrame(raf);raf=0;}else queue();
     });
-    observer.observe(svg);
+    observer.observe(viewport.current);
     const visibility=()=>{last=0;queue();};
     document.addEventListener('visibilitychange',visibility);
     return ()=>{
       observer.disconnect();cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange',visibility);
-      if(guideDone.current||!svg.isConnected)paths.forEach(({pulse})=>pulse.setAttribute('visibility','hidden'));
+      if(guideDone.current||!svg?.isConnected)paths.forEach(({pulse})=>pulse.setAttribute('visibility','hidden'));
     };
-  },[playing,mode,speed,samples.length,core]);
+  },[playing,mode,speed,samples.length,core,showSpatial]);
 
   function hidePulses(){graph.current?.querySelectorAll('[data-pulse]').forEach(pulse=>pulse.setAttribute('visibility','hidden'));}
   function reset(){
@@ -159,11 +165,22 @@ export default function CoreExhibit({architecture,item,note}){
       </div>
       <span className="mode">{mode==='guide'?'Explanatory signal flow':mode==='measured'?'Recorded native observations':'Checkpoint-derived browser representation'}</span>
     </div>
-    <p className="core-scroll-hint">Scroll sideways to follow the full pathway.</p>
+    {!showSpatial&&<p className="core-scroll-hint">Scroll sideways to follow the full pathway.</p>}
     <div className="core-stage">
-      <div className="core-viewport" tabIndex="0" aria-label="Scrollable architecture diagram">
-        <Pathway ref={graph} architecture={architecture} core={core} stage={mode==='guide'?stage:-1}
-          selected={selected} choose={setSelected} measured={mode==='measured'?id=>signedValues(sample,id):undefined}/>
+      {mode==='guide'&&<div className="exhibit-canvas-controls spatial-switches">
+        <button className="secondary small" aria-pressed={showSpatial} onClick={()=>setDiagram(false)}>Spatial view</button>
+        <button className="secondary small" aria-pressed={!showSpatial} onClick={()=>setDiagram(true)}>2D diagram</button>
+        {showSpatial&&<>
+          <button className="secondary small" aria-pressed={focusSelected} onClick={()=>setFocusSelected(v=>!v)}>Focus selected</button>
+          <button className="secondary small" aria-pressed={exploded} onClick={()=>setExploded(v=>!v)}>Separate layers</button>
+        </>}
+      </div>}
+      <div className="core-viewport" ref={viewport} tabIndex={showSpatial?undefined:0} aria-label={showSpatial?undefined:'Scrollable architecture diagram'}>
+        {showSpatial?<Suspense fallback={<div className="architecture-canvas exhibit-canvas"/>}>
+          <CoreSpatial core={core} selected={selected} choose={id=>{setSelected(id);setFocusSelected(true);}}
+            stage={stage} progress={progress} playing={playing} exploded={exploded} focusSelected={focusSelected}/>
+        </Suspense>:<Pathway ref={graph} architecture={architecture} core={core} stage={mode==='guide'?stage:-1}
+          selected={selected} choose={setSelected} measured={mode==='measured'?id=>signedValues(sample,id):undefined}/>}
       </div>
       <div className="core-key"><span><i className="tone-time"/> Temporal</span><span><i className="tone-osc"/> Complex state</span>
         <span><i className="tone-memory"/> Association</span><span><i className="tone-fusion"/> Fusion</span><span><i className="tone-output"/> Readout</span></div>

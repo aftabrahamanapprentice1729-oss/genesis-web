@@ -10,3 +10,8 @@
 .eden-canvas{border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:12px}
 .eden-canvas .eden-world{position:absolute;inset:0}
 .eden-spatial .exhibit-canvas-controls button[aria-pressed=true]{border-color:var(--accent)}
+.architecture-canvas{background:radial-gradient(ellipse at 45% 45%,#d6e1d9,#a3b6b6);height:clamp(320px,44vw,570px)}
+:root[data-theme=dark] .architecture-canvas{background:radial-gradient(ellipse at 45% 30%,#294454,#111c2a 76%)}
+.canvas-message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem}
+.spatial-switches{padding:.4rem .65rem;margin:0}
+.spatial-switches button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
