@@ -36,3 +36,11 @@ node scripts/verify_public.mjs
 ```
 
 WebGL behavior is reproducible in Chromium with SwiftShader. Confirm physical GPU frame times on representative devices during visual review. Native Python browser tests are opt-in. The public EDEN tests use the browser workers. The v0.1 deployment and its release approval are independent of this development branch.
+
+## Spherical neural cores
+
+The individual exhibits use the existing validated EDEN browser exports. ADAM uses the frozen 24-unit survival checkpoint. CHRONOS, EQUINOX, EQUINOX-S and RATE-S use the existing 64-unit post-v0.1 exports and their original numerical kernels. The spherical positions are a deterministic embedding of unit indices. Every inner connection comes from a nonzero signed weight. The outer glass and rings give depth and orientation.
+
+Send Spark supplies one of three supported EDEN observation vectors with no world update, learning or new weights. ADAM displays spike events aggregated over two native steps. CHRONOS renders its real and imaginary temporal components separately. The oscillator cores show complex phase and amplitude. EQUINOX-S separates oscillator coupling and associative feedback, and RATE-S separates sensory activation and associative retrieval. The input windows and measured values are unchanged by playback speed.
+
+The integrated spheres use their own AEON and archived TRINITY EDEN checkpoint parameters, with the original SVG component graph for the explanatory spline sequence. Checkpoint states and scores are computed. The illustrated pathway timing is pedagogical. The original 2D symbol architecture, measured observations and browser-input modes remain available. Selecting a vessel focuses its internal core without launching an additional renderer.

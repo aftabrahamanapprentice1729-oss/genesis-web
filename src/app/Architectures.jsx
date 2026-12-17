@@ -1,3 +1,5 @@
+import StandaloneCore from '../architectures/StandaloneCore';
+import {standaloneCores} from '../architectures/coreTelemetry';
 import {useState} from 'react';
 import {Download,Heading,Icon,ResourceState,useResource} from '../components/ui';
 import Equation from '../components/Equation';
@@ -73,6 +75,7 @@ export default function Architectures({parts}) {
     <Heading label={core?.tag??'GENESIS architecture library'} transition={current?`architecture-${current.id}`:undefined}
       title={current?.id??'Living neural cores'}>{core?.description??current?.native_path??'Send a signal through an architecture and follow how it becomes a prediction or action.'}</Heading>
     {current?<>
+      {standaloneCores.has(current.id)&&<StandaloneCore key={current.id} name={current.id}/>}
       {current.id==='EQUINOX'?<Equinox/>:core?<CoreExhibit key={current.id} architecture={current.id} item={current} note={note}/>:
         <>{labContent[current.id]?<NeuralLab key={current.id} name={current.id}/>:<ProfileEvidence key={current.id} item={current} note={note}/>}<Diagram key={current.id} paths={note.paths} architecture={current.id}/></>}
       <section className="instrument lab-instrument"><h2>Sources and experiments</h2>

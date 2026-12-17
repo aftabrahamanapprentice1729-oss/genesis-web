@@ -13,8 +13,8 @@ async function webgl(page,selector){
 test('The homepage reveals the sculpture and EDEN renders its live world',async({page})=>{
  await page.goto('./');
  await webgl(page,'.origin-webgl');
- await page.getByRole('button',{name:'Follow the spark'}).click();
- await page.getByRole('button',{name:'Reveal the network'}).click();
+
+
  await expect(page.getByText('Interconnected activity',{exact:true})).toBeVisible();
  await page.goto('./#/sideways/eden');
  await webgl(page,'.eden-canvas');
@@ -71,7 +71,7 @@ test('EDEN and the homepage stay usable with WebGL disabled',async({page})=>{
  });
  await page.goto('./');
  await expect(page.locator('.origin-webgl')).toHaveAttribute('data-renderer','fallback');
- await page.getByRole('button',{name:'Follow the spark'}).click();
+
  await page.goto('./#/sideways/eden');
  const viewport=page.locator('.eden-canvas');
  await viewport.scrollIntoViewIfNeeded();

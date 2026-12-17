@@ -148,7 +148,7 @@ function buildSculpture(){
   }};
 }
 
-export default function Sculpture({stage}){
+export default function Sculpture({stage,onPresented}){
  return <ThreeViewport className="origin-webgl" label="Conceptual neural sculpture" build={buildSculpture}
-  inputs={{stage}} unavailable={<SpatialFallback stage={stage}/>}/>;
+  inputs={{stage}} onPresented={onPresented} unavailable={<SpatialFallback stage={stage}/>}/>;
 }

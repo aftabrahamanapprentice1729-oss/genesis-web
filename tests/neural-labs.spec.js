@@ -38,9 +38,9 @@ for(const name of ['RATE-S','EQUINOX-S']){
   test(`${name} fills hidden cells after learning a pattern`,async({page})=>{
     await page.goto(`./#/architectures/${name}`);
     await page.getByRole('button',{name:'Reset',exact:true}).click();
-    await page.getByRole('button',{name:'Resume',exact:true}).click();
     await expect(page.locator('.live-reading strong')).toHaveText('0 / 24');
     await page.getByRole('button',{name:'Store pattern'}).click();
+    await page.getByRole('button',{name:'Resume',exact:true}).click();
     await expect(page.locator('.live-reading strong')).toHaveText(/^[1-9]\d* \/ 24$/);
     await page.getByLabel('Cue pattern').selectOption('frame');
     await page.getByRole('slider',{name:'Hidden cells'}).fill('32');

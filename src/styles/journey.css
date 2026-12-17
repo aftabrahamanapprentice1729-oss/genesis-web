@@ -50,9 +50,7 @@ html.ink-running::view-transition-new(root){clip-path:var(--ink-front);z-index:1
 .origin-caption{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;
   border-top:1px solid var(--scene-line);padding-block:1rem;color:var(--scene-muted)}
 .origin-caption strong,.origin-caption span{display:block}.origin-caption strong{font-size:.92rem;font-weight:650;color:var(--scene-ink)}.origin-caption span{font-size:.77rem}
-.origin-button{display:inline-flex;align-items:center;justify-content:space-between;gap:.7rem;border:1px solid var(--scene-line);border-radius:4px;
-  padding:.55rem .75rem;background:var(--scene-button);color:var(--scene-ink);font-size:.84rem;transition:background .2s,border-color .2s}
-.origin-button:hover{background:var(--scene-horizon);border-color:var(--scene-muted)}.origin-button:focus-visible,.journey-hero a:focus-visible{outline-color:var(--scene-ink)}
+.journey-hero a:focus-visible{outline-color:var(--scene-ink)}
 .journey-story,.journey-discovery{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,5vw,6rem);padding-block:clamp(2.3rem,5vw,5rem);border-top:1px solid var(--line)}
 .journey h2{font-size:clamp(2rem,3.85vw,3.8rem);max-width:14ch;text-wrap:balance}
 .story-head h2,.thinking-inner h2{margin-top:.17em}

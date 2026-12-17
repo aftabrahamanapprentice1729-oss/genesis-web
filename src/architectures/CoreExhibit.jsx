@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {percent,route} from '../data/catalog';
 import {Icon,ResourceState,Select,useResource} from '../components/ui';
 import {Coordinates} from '../components/figures';
@@ -7,6 +7,7 @@ import {playSound,readAudio} from '../audio';
 import {useEngine} from '../engines/useEngine';
 import Pathway from './Pathway';
 import {cores} from './topology';
+import {coreDescriptors,coreModelPath,inputs,observeSpark} from './coreTelemetry';
 import {equationFor,inspection} from './inspection';
 import reference from './reference-art.json';
 
@@ -54,6 +55,10 @@ export default function CoreExhibit({architecture,item,note}){
   const [diagram,setDiagram]=useState(false);
   const [exploded,setExploded]=useState(false);
   const [focusSelected,setFocusSelected]=useState(false);
+  const [spark,setSpark]=useState(Object.keys(inputs)[0]);
+  const [result,setResult]=useState(null);
+  const topology=useResource(mode==='guide'&&!diagram?coreModelPath(architecture):null);
+  const specs=useMemo(()=>topology.data?coreDescriptors(topology.data):null,[topology.data]);
   const showSpatial=mode==='guide'&&!diagram;
   const [guided,setGuided]=useState(true);
   const [playing,setPlaying]=useState(false);
@@ -123,10 +128,12 @@ export default function CoreExhibit({architecture,item,note}){
 
   function hidePulses(){graph.current?.querySelectorAll('[data-pulse]').forEach(pulse=>pulse.setAttribute('visibility','hidden'));}
   function reset(){
-    setPlaying(false);progress.current=0;guideDone.current=false;setStage(-1);setSampleIndex(0);setFrame(null);engine.cancel();hidePulses();
+    setPlaying(false);progress.current=0;guideDone.current=false;setStage(-1);setSampleIndex(0);setFrame(null);setResult(null);engine.cancel();hidePulses();
   }
   function start(){
-    reset();setStage(0);setPlaying(true);playSound(readAudio(),'start');
+    reset();
+    if(showSpatial&&topology.data)setResult(observeSpark(structuredClone(topology.data),spark));
+    setStage(0);setPlaying(true);playSound(readAudio(),'start');
   }
   function play(){
     if(playing){setPlaying(false);return;}
@@ -163,7 +170,7 @@ export default function CoreExhibit({architecture,item,note}){
           <button key={key} aria-pressed={mode===key} className="secondary small"
             onClick={()=>{reset();setMode(key);}}>{label}</button>)}
       </div>
-      <span className="mode">{mode==='guide'?'Explanatory signal flow':mode==='measured'?'Recorded native observations':'Checkpoint-derived browser representation'}</span>
+      <span className="mode">{mode==='guide'?(showSpatial?'Explanatory pathways · checkpoint-derived core activity':'Explanatory signal flow'):mode==='measured'?'Recorded native observations':'Checkpoint-derived browser representation'}</span>
     </div>
     {!showSpatial&&<p className="core-scroll-hint">Scroll sideways to follow the full pathway.</p>}
     <div className="core-stage">
@@ -176,10 +183,10 @@ export default function CoreExhibit({architecture,item,note}){
         </>}
       </div>}
       <div className="core-viewport" ref={viewport} tabIndex={showSpatial?undefined:0} aria-label={showSpatial?undefined:'Scrollable architecture diagram'}>
-        {showSpatial?<Suspense fallback={<div className="architecture-canvas exhibit-canvas"/>}>
-          <CoreSpatial core={core} selected={selected} choose={id=>{setSelected(id);setFocusSelected(true);}}
+        {showSpatial?(specs?<Suspense fallback={<div className="architecture-canvas exhibit-canvas"/>}>
+          <CoreSpatial core={core} specs={specs} traces={result?.traces} selected={selected} choose={id=>{setSelected(id);setFocusSelected(true);}}
             stage={stage} progress={progress} playing={playing} exploded={exploded} focusSelected={focusSelected}/>
-        </Suspense>:<Pathway ref={graph} architecture={architecture} core={core} stage={mode==='guide'?stage:-1}
+        </Suspense>:<div className="architecture-canvas"><ResourceState resource={topology}/></div>):<Pathway ref={graph} architecture={architecture} core={core} stage={mode==='guide'?stage:-1}
           selected={selected} choose={setSelected} measured={mode==='measured'?id=>signedValues(sample,id):undefined}/>}
       </div>
       <div className="core-key"><span><i className="tone-time"/> Temporal</span><span><i className="tone-osc"/> Complex state</span>
@@ -187,12 +194,19 @@ export default function CoreExhibit({architecture,item,note}){
     </div>
     <div className="core-controls">
       {mode!=='browser'&&<div className="actions">
-        {mode==='guide'&&<button className="primary" onClick={start}><Icon name="pulse"/> Send a signal</button>}
+        {showSpatial&&<Select label="Integrated spark input" value={spark} onChange={setSpark}>
+          {Object.keys(inputs).map(value=><option key={value}>{value}</option>)}</Select>}
+        {mode==='guide'&&<button className="primary" disabled={showSpatial&&!specs} onClick={start}>
+          <Icon name="pulse"/> {showSpatial?'Send Spark':'Send a signal'}</button>}
         <button className="secondary" onClick={play} disabled={mode==='measured'&&!samples.length}>{playing?'Pause':'Play'}</button>
         <button className="secondary" onClick={step} disabled={mode==='measured'&&!samples.length}>Step</button>
         <button className="secondary" onClick={reset}>Reset</button>
         <Select label="Playback speed" value={speed} onChange={value=>setSpeed(Number(value))}>{[.5,1,2].map(x=><option key={x} value={x}>{x}×</option>)}</Select>
       </div>}
+      {showSpatial&&<p className="exhibit-canvas-note">Spline timing illustrates the original SVG pathways. The spheres show computed EDEN-checkpoint states. {architecture==='TRINITY-S'&&'This uses the archived survival readout. The original symbol-prediction schematic remains available.'}</p>}
+      {showSpatial&&result&&<p data-testid="integrated-spark-result" className="exhibit-canvas-note">
+        Computed EDEN action scores (N / E / S / W) · {result.output.map(value=>value.toFixed(4)).join(' / ')}
+      </p>}
       {mode==='guide'&&<div className="core-guide"><p role="status">{guided?(cue??'Follow one observation through the original pathways.'):explain(stage)}</p>
         <button className="secondary small" onClick={()=>setGuided(value=>!value)}>{guided?'Explore freely':'Show guided explanation'}</button>
         {guided&&<a href={route('architectures',group)}>Follow the same idea in {group} <Icon name="diagonal" size={14}/></a>}

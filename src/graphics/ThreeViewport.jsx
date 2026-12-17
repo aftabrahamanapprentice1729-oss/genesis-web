@@ -16,9 +16,12 @@ function disposeScene(scene){
 }
 
 /** The renderer owns presentation state only. Models enter as read-only scene inputs. */
-export default function ThreeViewport({build,inputs,fallback,unavailable=fallback,className='',label}){
+export default function ThreeViewport({build,inputs,fallback,unavailable=fallback,className='',label,onPresented}){
  const host=useRef(null), latest=useRef(inputs), wake=useRef(null);
  const [status,setStatus]=useState('pending');
+ useEffect(()=>{
+  if(status!=='pending')onPresented?.(true);
+ },[status,onPresented]);
  useEffect(()=>{
   latest.current=inputs;
   wake.current?.();

@@ -14,17 +14,25 @@ const entrances=[
 function Origin() {
   const [stage,setStage]=useState(0);
   const [ready,setReady]=useState(false);
+  const [presented,setPresented]=useState(false);
   const scene=useRef(null);
   useEffect(()=>{
     const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setReady(true);observer.disconnect();}});
     observer.observe(scene.current);
     return ()=>observer.disconnect();
   },[]);
+  useEffect(()=>{
+    if(!presented)return;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    if(motion.matches){setStage(2);return;}
+    const connect=setTimeout(()=>setStage(1),620);
+    const reveal=setTimeout(()=>setStage(2),1940);
+    return ()=>{clearTimeout(connect);clearTimeout(reveal);};
+  },[presented]);
   return <figure className="origin-field" ref={scene}>
-    {ready&&<Suspense fallback={null}><Spatial stage={stage}/></Suspense>}
+    {ready&&<Suspense fallback={null}><Spatial stage={stage} onPresented={setPresented}/></Suspense>}
     <figcaption className="origin-caption wrap">
       <div><strong aria-live="polite">{['One active point','Connections','Interconnected activity'][stage]}</strong><span>Conceptual visualization</span></div>
-      <button className="origin-button" onClick={()=>setStage(value=>(value+1)%3)}>{['Follow the spark','Reveal the network','Return to the spark'][stage]} <Icon name="arrow" size={16}/></button>
     </figcaption>
   </figure>;
 }

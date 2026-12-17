@@ -25,3 +25,24 @@
 .osc-scene .three-surface>canvas{min-height:0;object-fit:fill}
 .osc-scene .phase-canvas>canvas{min-height:0}
 .phase-canvas .live-graphics{position:absolute;inset:0;height:100%}
+.sphere-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,295px);gap:clamp(1rem,3vw,2.45rem);align-items:center}
+.sphere-stage,.architecture-canvas{position:relative;isolation:isolate;background:radial-gradient(ellipse at 46% 42%,#233c54 0%,#151f34 48%,#101624 83%);color:#e9edf9;overflow:hidden;border:1px solid #3c4b65}
+:root[data-theme=dark] .architecture-canvas{background:radial-gradient(ellipse at 47% 40%,#253e55,#101724 83%)}
+.sphere-stage{border-radius:clamp(12px,2vw,22px);box-shadow:0 18px 42px #0c18352c}
+.sphere-stage::before,.architecture-canvas::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#a7c8f415 1px,transparent 1px),linear-gradient(90deg,#a7c8f415 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse,#0004 8%,#000 66%,transparent 98%)}
+.neural-sphere{height:clamp(400px,48vw,625px);position:relative}
+.sphere-id{position:absolute;inset:clamp(.9rem,2.5vw,1.8rem) auto auto clamp(.9rem,2.5vw,1.8rem);z-index:1;pointer-events:none}
+.sphere-id h2{font-size:clamp(1.15rem,2vw,1.86rem);margin:.15rem 0;font-weight:690}
+.sphere-id p,.sphere-id .mode{font-size:.72rem;color:#b5c8e0;margin:0}
+.sphere-orbit{display:flex;gap:.34rem;position:absolute;z-index:2;bottom:.9rem;right:.9rem}
+.sphere-orbit button{background:#18263a;color:#eff4ff;border-color:#627897;padding:.34rem .62rem}
+.sphere-exhibit{margin:1.4rem 0 3.4rem}
+.sphere-controls>p{margin:0 0 1.1rem;color:var(--muted);max-width:38ch}
+.sphere-controls .actions{margin:.75rem 0}
+.sphere-sample{display:block;font:500 .81rem var(--mono);color:var(--muted);margin:.65rem 0}
+.sphere-inspection{margin-top:.85rem;overflow-wrap:anywhere}
+.sphere-inspection .field{max-width:20rem}
+@media(max-width:740px){
+ .sphere-console{grid-template-columns:1fr}
+ .neural-sphere{height:clamp(345px,74vw,490px)}
+}

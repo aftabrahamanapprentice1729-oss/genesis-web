@@ -45,8 +45,8 @@ test('Reduced motion switches without ink and the spatial exhibit fits mobile',a
   await (await appearance(page,/Obsidian/)).click();
   await expect(page.locator('html')).not.toHaveClass(/ink-running/);
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
-  await page.getByRole('button',{name:'Follow the spark'}).click();
-  await page.getByRole('button',{name:'Reveal the network'}).click();
+
+
   await expect(page.getByText('Interconnected activity',{exact:true})).toBeVisible();
   await expect(page.locator('.origin-webgl, .spatial-canvas').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
